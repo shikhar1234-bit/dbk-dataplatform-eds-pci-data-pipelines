@@ -1,0 +1,17 @@
+{
+    "GCP_PROJECT": "dbk-dataplatform-allegacy-poc",
+    "GCE_REGION": "us-west2",
+    "CLUSTER_NAME": "composer-cluster-b",
+    "MASTER_NUM_INSTANCES": "1",
+    "MASTER_MACHINE_TYPE_URI": "n1-standard-2",
+    "WORKER_NUM_INSTANCES": "2",
+    "WORKER_MACHINE_TYPE_URI": "n1-standard-2",
+    "MIDAS_DAG_ID": "midas-data-pipeline",
+    "OUTPUT_BUCKET_PREFIX": "gs://dbk-dataplatform-allegacy-poc-us-dataproc-output-",
+    "GCS_CODE": "gs://dbk-dataplatform-allegacy-poc-us-pyspark-jobs",
+    "SUBNETWORK_URI": "https://www.googleapis.com/compute/v1/projects/dbk-dataplatform-allegacy-poc/regions/us-west2/subnetworks/primary-uswest2",
+    "CFS_SOURCE_DIR": "/home/rcf2",
+    "LOAN_DI_SOURCE_DIR": "/",
+    "ENABLE_CFS": true,
+    "ENABLE_LD": true
+}

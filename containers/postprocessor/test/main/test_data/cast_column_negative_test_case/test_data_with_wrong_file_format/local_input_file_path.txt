@@ -1,0 +1,4 @@
+student_name: ayushi, sclass: 8, joining_date: 2000/11/06
+student_name: rohan, sclass: 9, joining_date: 1999/12/06
+student_name: lokesh, sclass: 10, joining_date: 1998/10/07
+student_name: shaswat, sclass: 6, joining_date: 2002/10/09

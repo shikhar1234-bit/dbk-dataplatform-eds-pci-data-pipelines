@@ -1,0 +1,106 @@
+[
+    {
+        "omaha_cardholder": {
+            "pre_process_config": {},
+            "post_process_config": {
+                "obfuscate_columns": [
+                    {
+                        "column_name": "CHD_ACCOUNT_NUMBER",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "CHD_CHECKING_ACCT_NO",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "CHD_CROSS_REFERENCE_ACCT_NO",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "CHD_SAVINGS_ACCT_NO",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "CHD_SOC_SECURITY_NO",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "CHD_SECONDARY_SOC_SEC_NO",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    }
+                ],
+                "input_data": {
+                    "format": "CSV",
+                    "delimiter": "|",
+                    "header": true
+                },
+                "output_data": {
+                    "format": "CSV",
+                    "delimiter": "|",
+                    "header": true,
+                    "coalesce": true
+                }
+            }
+        }
+    },
+    {
+        "omaha_transaction": {
+            "pre_process_config": {},
+            "post_process_config": {
+                "obfuscate_columns": [
+                    {
+                        "column_name": "RDT_CHD_ACCOUNT_NUMBER",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "RDT_MRCH_ACCOUNT_NUMBER",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    }
+                ],
+                "input_data": {
+                    "format": "CSV",
+                    "delimiter": "|",
+                    "header": true
+                },
+                "output_data": {
+                    "format": "CSV",
+                    "delimiter": "|",
+                    "header": true,
+                    "coalesce": true
+                }
+            }
+        }
+    }
+]

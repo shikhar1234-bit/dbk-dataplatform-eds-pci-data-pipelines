@@ -1,0 +1,18 @@
+{
+    "cast_columns": [
+        {
+            "column_name": "student_name",
+            "column_type": "str"
+        },
+        {
+            "column_name": "sclass",
+            "column_type": "int"
+        }
+    ],
+    "input": {
+        "format": "NEWLINE_DELIMITED_JSON"
+    },
+    "output": {
+        "format": "NEWLINE_DELIMITED_JSON"
+    }
+}

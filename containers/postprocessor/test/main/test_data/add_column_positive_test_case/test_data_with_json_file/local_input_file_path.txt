@@ -1,0 +1,4 @@
+{"name": "Tom", "age": 20}
+{"name": "Joseph", "age": 21}
+{"name": "Krish", "age": 19}
+{"name": "John", "age": 18}

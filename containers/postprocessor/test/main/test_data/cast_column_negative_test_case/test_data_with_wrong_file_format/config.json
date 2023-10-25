@@ -1,0 +1,24 @@
+{
+    "cast_columns": [
+        {
+            "column_name": "student_name",
+            "column_type": "str"
+        },
+        {
+            "column_name": "sclass",
+            "column_type": "int"
+        },
+        {
+            "column_name": "joining_date",
+            "column_type": "date",
+            "format": "%Y/%m/%d",
+            "default_value": "2020-12-09"
+        }
+    ],
+    "input_data": {
+        "format": "TXT"
+    },
+    "output_data": {
+        "format": "PARQUET"
+    }
+}

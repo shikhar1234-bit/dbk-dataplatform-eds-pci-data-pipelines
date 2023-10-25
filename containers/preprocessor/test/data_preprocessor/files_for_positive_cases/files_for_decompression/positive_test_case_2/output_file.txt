@@ -1,0 +1,5 @@
+{
+ 'name':['Rohan','Ankita','Levis'],
+ 'dept': ['Marketing','Sales','Technology'],
+ 'id': [11,23,45]
+}

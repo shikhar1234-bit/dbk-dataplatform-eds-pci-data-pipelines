@@ -1,0 +1,17 @@
+{
+    "GCP_PROJECT": "dbk-eds-fi-test",
+    "GCE_REGION": "us-west2",
+    "CLUSTER_NAME": "composer-cluster-b",
+    "MASTER_NUM_INSTANCES": "1",
+    "MASTER_MACHINE_TYPE_URI": "n1-standard-2",
+    "WORKER_NUM_INSTANCES": "2",
+    "WORKER_MACHINE_TYPE_URI": "n1-standard-2",
+    "MIDAS_DAG_ID": "midas-data-pipeline",
+    "OUTPUT_BUCKET_PREFIX": "gs://dbk-eds-fi-test-us-dataproc-output-",
+    "GCS_CODE": "gs://dbk-eds-fi-test-us-pyspark-jobs",
+    "SUBNETWORK_URI": "https://www.googleapis.com/compute/v1/projects/dbk-eds-fi-test/regions/us-west2/subnetworks/primary-uswest2",
+    "CFS_SOURCE_DIR": "/Home/",
+    "LOAN_DI_SOURCE_DIR": "/Home/",
+    "ENABLE_CFS": false,
+    "ENABLE_LD": false
+}

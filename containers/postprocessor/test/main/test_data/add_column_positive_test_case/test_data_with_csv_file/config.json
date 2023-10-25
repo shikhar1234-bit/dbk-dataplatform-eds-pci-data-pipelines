@@ -1,0 +1,25 @@
+{
+    "add_columns": [
+        {
+            "column_name": "dag_id",
+            "column_type": "str",
+            "column_value": "test_dag_id"
+        },
+        {
+            "column_name": "report_date",
+            "column_type": "date",
+            "column_value": "2022-10-21"
+        },
+        {
+            "column_name": "internal_snapshot_date",
+            "column_type": "timestamp",
+            "column_value": "2022-10-21 08:20:47.745596"
+        }
+    ],
+    "input": {
+        "format": "CSV"
+    },
+    "output": {
+        "format": "PARQUET"
+    }
+}

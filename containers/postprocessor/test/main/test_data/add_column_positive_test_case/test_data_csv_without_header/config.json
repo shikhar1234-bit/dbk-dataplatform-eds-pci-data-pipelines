@@ -1,0 +1,16 @@
+{
+    "add_columns": [
+        {
+            "column_name": "id",
+            "column_type": "int",
+            "column_value": "1"
+        }
+    ],
+    "input": {
+        "format": "CSV",
+        "header": false
+    },
+    "output": {
+        "format": "PARQUET"
+    }
+}
