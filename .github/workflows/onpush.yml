@@ -1,9 +1,8 @@
-name: Deploy Pipeline to Non-prod Envs
+name: Deploy PCI Pipeline to Non-prod Envs
 on:
   push:
     branches:
       - "develop"
-      - "sandbox"
       - "qal"
 
 permissions:
@@ -16,14 +15,7 @@ jobs:
       - name: Checkout the DE pipeline code 
         uses: actions/checkout@v3
 
-      - uses: Stockopedia/action-get-changed-files@v1  #? new change added to get folder name
-        id: get_changed
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          ignore: "**/.github" # glob
-          foldersOnly: true 
-
-      - name: GCP OIDC Auth
+      - name: GCP OIDC Auth ##need to be updated
         uses: google-github-actions/auth@v1
         with:
           workload_identity_provider: 'projects/336148836355/locations/global/workloadIdentityPools/github-oidc-pool/providers/github-oidc-provider'
@@ -32,131 +24,64 @@ jobs:
       - name: gcloud Auth
         uses: google-github-actions/setup-gcloud@v1
 
-      - name: Checkout config repo   
-        uses: actions/checkout@v3
-        with:
-          repository:  ncr-digital-banking/dbk-dataplatform-eds-infra
-          token: ${{ secrets.eds_datapipeline_config_read }} 
-          path: config-repo 
-          ref: main
-
-      - name: Prepare config files
-        id: prepConfig
+      - name: Prepare environment
+        id: prepenv
         run: |
-          ls ${{ github.workspace }}
-          cd ${{ github.workspace }}/config-repo
           if [ ${{ github.ref }} == 'refs/heads/develop' ]; then
             echo "environment=dev" >> $GITHUB_OUTPUT
-            config_files=$(find configs -type f -name "dev.json")
           else
             env=$(echo ${{ github.ref }} | awk -F/ '{print $NF}')
             echo "environment=$env" >> $GITHUB_OUTPUT
-            config_files=$(find configs -type f -name "$env.json")
           fi
-          echo "List of configs gathered - $config_files"
-          echo "config_files=$config_files" >> $GITHUB_ENV
 
+      - name: Import environment variables
+        id: import-env
+        shell: bash
+        run: |
+            mkdir tmp
+            cat envvars/pci/${{ steps.prepenv.outputs.environment }}.env | grep -v "^#" | sed '/^[[:space:]]*$/d'> tmp/.env
+            while read line; do
+                echo "$line" >> $GITHUB_ENV
+            done < tmp/.env
 
-      - name: Get changed files for cloud funtions  for midas   #? changed cf for midas
-        id: changed-cf-midas                                                #! change 1
-        if: ${{ contains(steps.get_changed.outputs.changed, 'midas') }}
+      - name: Get changed files for cloud funtions
+        id: changed-cf
         uses: tj-actions/changed-files@v35
         with:
-          files: midas/cloud_functions/**     #! change 2
+          files: pci/cloud_functions/**
           dir_names: true
-          dir_names_max_depth: 2
+          dir_names_max_depth: 3
   
-      - name: Deploy cloud functions for midas  #? deploy cf for midas
-        if:  ${{ steps.changed-cf-midas.outputs.all_changed_files != '' && contains(steps.get_changed.outputs.changed, 'midas') }}  #! change 3
+      - name: Deploy cloud functions
+        if:  ${{ steps.changed-cf.outputs.all_changed_files != '' }}
         run: |
-          for config_file in ${{ env.config_files }}; do
-            echo "Reading config file - $config_file"
-            config=$(<"${{ github.workspace }}/config-repo/$config_file")
+            project_id=${{ env.projectId }}
 
-            env=$(echo $config | jq '.env')
-            if [[ $env == 'non-prod' && ${{ github.ref }} == 'refs/heads/main' ]]; then
-              continue
-            fi
-            project_suffix=$(echo $config | jq -r '.project_suffix')
-            project_id="dbk-eds-$project_suffix"
-
-            for file in ${{ steps.changed-cf-midas.outputs.all_changed_files }};do     #! change 4
+            for file in ${{ steps.changed-cf.outputs.all_changed_files }};do
               vendor=$(echo $file | awk -F/ '{print$2}')
-              is_enabled=$(echo $config | jq ".vendors.enable_$vendor")
-              if [ -d "midas/cloud_functions/$vendor" ] && [[ $is_enabled == "true" ]]; then   #! change 5
+              if [ -d "pci/cloud_functions/$vendor" ]; then
                 echo "Deploying cloud functions to project $project_id for $vendor"
                 gcloud functions deploy dataload_cloudfunction_$vendor --project $project_id \
-                  --source "${{ github.workspace }}/midas/cloud_functions/$vendor/" --entry-point=main \  #! change 6
+                  --source "${{ github.workspace }}/pci/cloud_functions/$vendor/" --entry-point=main \
                   --region=us-central1
               fi
             done
-          done
-      
 
-      - name: Get changed files for cloud funtions  for pci   #? changed cf for pci
-        id: changed-cf-pci                                                 #! change 7
-        if: ${{ contains(steps.get_changed.outputs.changed, 'pci') }}
-        uses: tj-actions/changed-files@v35
-        with:
-          files: pci/cloud_functions/**     #! change 8
-          dir_names: true
-          dir_names_max_depth: 2
-  
-      - name: Deploy cloud functions for pci  #? deploy cf for pci
-        if:  ${{ steps.changed-cf-pci.outputs.all_changed_files != '' && contains(steps.get_changed.outputs.changed, 'pci') }}   #! change 9
-        run: |
-          for config_file in ${{ env.config_files }}; do
-            echo "Reading config file - $config_file"
-            config=$(<"${{ github.workspace }}/config-repo/$config_file")
-
-            env=$(echo $config | jq '.env')
-            if [[ $env == 'non-prod' && ${{ github.ref }} == 'refs/heads/main' ]]; then
-              continue
-            fi
-            project_suffix=$(echo $config | jq -r '.project_suffix')
-            project_id="dbk-eds-$project_suffix"
-
-            for file in ${{ steps.changed-cf-pci.outputs.all_changed_files }};do     #! change 10
-              vendor=$(echo $file | awk -F/ '{print$2}')
-              is_enabled=$(echo $config | jq ".vendors.enable_$vendor")
-              if [ -d "pci/cloud_functions/$vendor" ] && [[ $is_enabled == "true" ]]; then   #! change 11
-                echo "Deploying cloud functions to project $project_id for $vendor"
-                gcloud functions deploy dataload_cloudfunction_$vendor --project $project_id \
-                  --source "${{ github.workspace }}/pci/cloud_functions/$vendor/" --entry-point=main \  #! change 12
-                  --region=us-central1
-              fi
-            done
-          done
-
-
-
-      - name: Get changed files for containers   #? containers
+      - name: Get changed files for containers
         id: changed-containers
-        if: ${{ contains(steps.get_changed.outputs.changed, 'containers') }}   #! change 13
         uses: tj-actions/changed-files@v35
         with:
           files: containers/**
           dir_names: true
-          dir_names_max_depth: 2
-      
-      - name: Get changed files for commons and spark directory    #? dataproc
-        id: changed-pyspark-files
-        if: ${{ contains(steps.get_changed.outputs.changed, 'spark') || contains(steps.get_changed.outputs.changed, 'commons') }}   #! change 14
-        env:
-          working-directory: ${{ github.workspace }}/
-        uses: tj-actions/changed-files@v37
-        with:
-            files: |
-              commons/**
-              spark/src/**    
+          dir_names_max_depth: 2  
   
-      - name: Authenticating docker with gcp   #? container
-        run: gcloud auth configure-docker us-central1-docker.pkg.dev --project dbk-eds-tools --quiet
+      - name: Authenticating docker with gcp
+        run: gcloud auth configure-docker us-central1-docker.pkg.dev --project ${{ env.projectId }} --quiet
   
-      - name: Build and Push Docker Image   #? container
+      - name: Build and Push Docker Image
         if: ${{ steps.changed-containers.outputs.all_changed_files }}
         run: |
-          artifact_repo="us-central1-docker.pkg.dev/dbk-eds-tools/dbk-eds-datapipeline"
+          artifact_repo="us-central1-docker.pkg.dev/${{ env.projectId }}/datapipeline"
           for container in ${{ steps.changed-containers.outputs.all_changed_files }};do
             echo "running for $container"
             cd "${{ github.workspace }}/$container"
@@ -166,121 +91,50 @@ jobs:
               continue
             fi
             bash build_docker.sh $image_name
-            docker tag $image_name:latest $artifact_repo/${{ steps.prepConfig.outputs.environment }}/$image_name:latest
-            docker tag $image_name:latest $artifact_repo/${{ steps.prepConfig.outputs.environment }}/$image_name:${GITHUB_SHA:0:7}
+            docker tag $image_name:latest $artifact_repo/${{ steps.prepenv.outputs.environment }}/$image_name:latest
+            docker tag $image_name:latest $artifact_repo/${{ steps.prepenv.outputs.environment }}/$image_name:${GITHUB_SHA:0:7}
 
-            docker push $artifact_repo/${{ steps.prepConfig.outputs.environment }}/$image_name:latest
-            docker push $artifact_repo/${{ steps.prepConfig.outputs.environment }}/$image_name:${GITHUB_SHA:0:7}
+            docker push $artifact_repo/${{ steps.prepenv.outputs.environment }}/$image_name:latest
+            docker push $artifact_repo/${{ steps.prepenv.outputs.environment }}/$image_name:${GITHUB_SHA:0:7}
           done
 
-      - name: Get changed files for dags for midas   #? dags for midas
-        id: changed-dags-midas                           #! change 15
-        if: ${{ contains(steps.get_changed.outputs.changed, 'midas')      #! change 16
+      - name: Get changed files for dags
+        id: changed-dags
         uses: tj-actions/changed-files@v35
         with:
-          files: midas/dags/**  #! change 17
+          files: pci/dags/**
           dir_names: true
-          dir_names_max_depth: 2
+          dir_names_max_depth: 3
 
-      - name: Deploy Dags to composer for midas    #? dags for midas 
-        if:  ${{ steps.changed-dags-midas.outputs.all_changed_files != '' }}        #! change 18
+      - name: Deploy Dags to composer
+        if:  ${{ steps.changed-dags.outputs.all_changed_files != '' }}
         run: |
-          for config_file in ${{ env.config_files }}; do
-            echo "Reading config file - $config_file"
-            config=$(<"${{ github.workspace }}/config-repo/$config_file")
+            project_id=${{ env.projectId }}
 
-            env=$(echo $config | jq '.env')
-            if [[ $env == 'non-prod' && ${{ github.ref }} == 'refs/heads/main' ]]; then
-              continue
-            fi
-            project_suffix=$(echo $config | jq -r '.project_suffix')
-            project_id="dbk-eds-$project_suffix"
-
-            for file in ${{ steps.changed-dags-midas.outputs.all_changed_files }};do       #! change 19
+            for file in ${{ steps.changed-dags.outputs.all_changed_files }};do
               vendor=$(echo $file | awk -F/ '{print$2}')
-              is_enabled=$(echo $config | jq ".vendors.enable_$vendor")
-              if [ -d "midas/dags/$vendor" ] && [[ $is_enabled == "true" ]]; then  #! change 20
+              if [ -d "pci/dags/$vendor" ]; then
                 echo "Deploying dags to project $project_id for $vendor"
-                dag_bucket=$(gcloud composer environments list --project $project_id --locations us-west2 --format="get(config.dagGcsPrefix)"|xargs)
+                dag_bucket=$(gcloud composer environments list --project $project_id --locations ${{ env.composerClusterLocation }} --format="get(config.dagGcsPrefix)"|xargs)
                 for bucket in $dag_bucket;do
-                  gsutil cp "${{ github.workspace }}/midas/dags/$vendor/**" $bucket/  #! change 21
+                  gsutil cp "${{ github.workspace }}/pci/dags/$vendor/**" $bucket/
                 done
               fi
-            done
-          done
-
-      - name: Get changed files for dags for pci   #? dags for pci
-        id: changed-dags-pci                           #! change 22
-        if: ${{ contains(steps.get_changed.outputs.changed, 'pci')      #! change 23
-        uses: tj-actions/changed-files@v35
-        with:
-          files: pci/dags/**  #! change 24
-          dir_names: true
-          dir_names_max_depth: 2
-
-      - name: Deploy Dags to composer for pci    #? dags for pci
-        if:  ${{ steps.changed-dags-pci.outputs.all_changed_files != '' }}    #! change 25
-        run: |
-          for config_file in ${{ env.config_files }}; do
-            echo "Reading config file - $config_file"
-            config=$(<"${{ github.workspace }}/config-repo/$config_file")
-
-            env=$(echo $config | jq '.env')
-            if [[ $env == 'non-prod' && ${{ github.ref }} == 'refs/heads/main' ]]; then
-              continue
-            fi
-            project_suffix=$(echo $config | jq -r '.project_suffix')
-            project_id="dbk-eds-$project_suffix"
-
-            for file in ${{ steps.changed-dags-pci.outputs.all_changed_files }};do       #! change 26
-              vendor=$(echo $file | awk -F/ '{print$2}')
-              is_enabled=$(echo $config | jq ".vendors.enable_$vendor")
-              if [ -d "pci/dags/$vendor" ] && [[ $is_enabled == "true" ]]; then  #! change 27
-                echo "Deploying dags to project $project_id for $vendor"
-                dag_bucket=$(gcloud composer environments list --project $project_id --locations us-west2 --format="get(config.dagGcsPrefix)"|xargs)
-                for bucket in $dag_bucket;do
-                  gsutil cp "${{ github.workspace }}/pci/dags/$vendor/**" $bucket/  #! change 28
-                done
-              fi
-            done
-          done
-
-
-
-      - name: copy files for dataproc cluster   #? dataproc
-        if:  ${{ steps.changed-pyspark-files.outputs.all_changed_files != '' }}
-        run: |
-            for config_file in ${{ env.config_files }}; do
-              config=$(<"${{ github.workspace }}/config-repo/$config_file")
-              project_suffix=$(echo $config | jq -r '.project_suffix')
-              project_id="dbk-eds-$project_suffix"
-              pyspark_bucket="$project_id-us-pyspark-jobs"
-              gsutil -m cp -r commons gs://$pyspark_bucket
-              gsutil -m cp -r spark/src gs://$pyspark_bucket
             done
 
       - name: Creating cluster role binding
         run: |
-          kNamespace=dbk-eds
-          ksaName=dbk-eds-ksa
-          kClusterAdminUser=dev-admin
-          composerClusterName=cluster-a
-          composerClusterLocation=us-west2
-          gsaName=composer-gke-pod-operator
+            kNamespace=dbk-eds
+            ksaName=dbk-eds-ksa
+            kClusterAdminUser=dev-admin
+            composerClusterName=composer_pci_cluster_a
+            composerClusterLocation=us-west2
+            gsaName=composer-gke-pod-operator
 
-          gcloud components install gke-gcloud-auth-plugin
-          export USE_GKE_GCLOUD_AUTH_PLUGIN=True
+            gcloud components install gke-gcloud-auth-plugin
+            export USE_GKE_GCLOUD_AUTH_PLUGIN=True
 
-          echo ${{ env.config_files }}
-
-          for file in ${{ env.config_files }}; do
-            echo "running for $file"
-            env=$(jq -r '.env' ${{ github.workspace }}/config-repo/$file)
-            if [[ $env == 'non-prod' && ${{ github.ref }} == 'refs/heads/main' ]]; then
-              continue
-            fi
-            projectSuffix=$(jq -r '.project_suffix' ${{ github.workspace }}/config-repo/$file)
-            projectId="dbk-eds-$projectSuffix"
+            projectId=${{ env.projectId }}
             echo $projectId
           
             gkeClusterName=`gcloud composer environments describe $composerClusterName --location $composerClusterLocation --project $projectId | grep gkeCluster | awk -F/ '{print substr($NF,1)}'`
@@ -311,4 +165,3 @@ jobs:
             else
               echo "Please create service account in gcp with projectIam Binding and role as workloadIdentityUser"
             fi  
-          done
