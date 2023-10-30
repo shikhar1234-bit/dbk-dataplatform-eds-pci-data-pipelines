@@ -19,19 +19,6 @@ jobs:
                 echo "This is not a PCI release tag push."
                 exit 1  # Exit the workflow if it's not a PCI release tag push
             fi
-
-      - name: Checkout the DE pipeline code 
-        uses: actions/checkout@v3
-
-      - name: GCP OIDC Auth ##need to update project details
-        uses: google-github-actions/auth@v1
-        with:
-          workload_identity_provider: 'projects/336148836355/locations/global/workloadIdentityPools/github-oidc-pool/providers/github-oidc-provider'
-          service_account: 'dbk-eds-tools@dbk-eds-tools.iam.gserviceaccount.com'
-  
-      - name: gcloud Auth
-        uses: google-github-actions/setup-gcloud@v1
-
       - name: Prepare config files
         id: prepenv
         run: |
@@ -47,27 +34,39 @@ jobs:
         shell: bash
         run: |
             mkdir tmp
-            cat envvars/pci/${{ steps.prepenv.outputs.environment }}.env | grep -v "^#" | sed '/^[[:space:]]*$/d'> tmp/.env
+            cat envvars/${{ steps.prepenv.outputs.environment }}.env | grep -v "^#" | sed '/^[[:space:]]*$/d'> tmp/.env
             while read line; do
                 echo "$line" >> $GITHUB_ENV
             done < tmp/.env
+            
+      - name: Checkout the DE pipeline code 
+        uses: actions/checkout@v3
 
-      - name: Get list of vendors
-        id: get-vendors
+      - name: GCP OIDC Auth ##need to update project details
+        uses: google-github-actions/auth@v1
+        with:
+          workload_identity_provider: 'projects/${{ env.projectNumber }}/locations/global/workloadIdentityPools/github-oidc-pool/providers/github-oidc-provider'
+          service_account: 'dbk-eds-tools@dbk-eds-tools.iam.gserviceaccount.com'
+  
+      - name: gcloud Auth
+        uses: google-github-actions/setup-gcloud@v1
+
+      - name: Get list of vendors for cf
+        id: get-vendors-cf
         run: |
             cd ${{ github.workspace }}
-            vendor_list=$(find pci/dags -maxdepth 1 -type d ! -name dags | awk -F/ '{print$3}' |xargs)
-            echo "vendor_list=$vendor_list" >> $GITHUB_OUTPUT
+            vendor_list_cf=$(find cloud_functions -maxdepth 1 -type d ! -name cloud_functions | awk -F/ '{print$3}' |xargs)
+            echo "vendor_list_cf=$vendor_list_cf" >> $GITHUB_OUTPUT
   
       - name: Deploy cloud functions 
         run: |
             project_id=${{ env.projectId }}
 
-            for vendor in ${{ steps.get-vendors.outputs.vendor_list }};do
+            for vendor in ${{ steps.get-vendors-cf.outputs.vendor_list_cf }};do
               if [ -d "pci/cloud_functions/$vendor" ]; then
                 echo "Deploying cloud functions to project $project_id for $vendor"
                 gcloud functions deploy dataload_cloudfunction_$vendor --project $project_id \
-                  --source "${{ github.workspace }}/pci/cloud_functions/$vendor/" --entry-point=main \
+                  --source "${{ github.workspace }}/cloud_functions/$vendor/" --entry-point=main \
                   --region=us-central1
               fi
             done
@@ -84,7 +83,7 @@ jobs:
   
       - name: Build and Push Docker Image ##need to update project details
         run: |
-          artifact_repo="us-central1-docker.pkg.dev/${{ env.projectId }}/datapipeline"
+          artifact_repo="us-central1-docker.pkg.dev/${{ env.projectId }}/dbk-pci-datapipeline"
           for container in ${{ steps.get-containers.outputs.container_list }};do
             echo "running for $container"
             cd "${{ github.workspace }}/$container"
@@ -101,16 +100,23 @@ jobs:
             docker push $artifact_repo/${{ steps.prepenv.outputs.environment }}/$image_name:${GITHUB_SHA:0:7}
           done
 
+      - name: Get list of vendors for dags
+        id: get-vendors-dags
+        run: |
+            cd ${{ github.workspace }}
+            vendor_list_dags=$(find dags -maxdepth 1 -type d ! -name dags | awk -F/ '{print$3}' |xargs)
+            echo "vendor_list_dags=$vendor_list_dags" >> $GITHUB_OUTPUT
+
       - name: Deploy Dags to composer
         run: |
             project_id=${{ env.projectId }}
 
-            for vendor in ${{ steps.get-vendors.outputs.vendor_list }};do
+            for vendor in ${{ steps.get-vendors-dags.outputs.vendor_list_dags }};do
               if [ -d "pci/dags/$vendor" ]; then
                 echo "Deploying dags to project $project_id for $vendor"
                 dag_bucket=$(gcloud composer environments list --project $project_id --locations ${{ env.composerClusterLocation }} --format="get(config.dagGcsPrefix)"|xargs)
                 for bucket in $dag_bucket;do
-                  gsutil cp "${{ github.workspace }}/pci/dags/$vendor/**" $bucket/
+                  gsutil cp "${{ github.workspace }}/dags/$vendor/**" $bucket/
                 done
               fi
             done

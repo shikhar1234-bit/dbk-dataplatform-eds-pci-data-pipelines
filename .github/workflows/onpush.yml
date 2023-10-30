@@ -12,17 +12,6 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:     
-      - name: Checkout the DE pipeline code 
-        uses: actions/checkout@v3
-
-      - name: GCP OIDC Auth ##need to be updated
-        uses: google-github-actions/auth@v1
-        with:
-          workload_identity_provider: 'projects/336148836355/locations/global/workloadIdentityPools/github-oidc-pool/providers/github-oidc-provider'
-          service_account: 'dbk-eds-tools@dbk-eds-tools.iam.gserviceaccount.com'
-  
-      - name: gcloud Auth
-        uses: google-github-actions/setup-gcloud@v1
 
       - name: Prepare environment
         id: prepenv
@@ -39,18 +28,30 @@ jobs:
         shell: bash
         run: |
             mkdir tmp
-            cat envvars/pci/${{ steps.prepenv.outputs.environment }}.env | grep -v "^#" | sed '/^[[:space:]]*$/d'> tmp/.env
+            cat envvars/${{ steps.prepenv.outputs.environment }}.env | grep -v "^#" | sed '/^[[:space:]]*$/d'> tmp/.env
             while read line; do
                 echo "$line" >> $GITHUB_ENV
             done < tmp/.env
+
+      - name: Checkout the DE pipeline code 
+        uses: actions/checkout@v3
+
+      - name: GCP OIDC Auth ##need to be updated
+        uses: google-github-actions/auth@v1
+        with:
+          workload_identity_provider: 'projects/${{ env.projectNumber }}/locations/global/workloadIdentityPools/github-oidc-pool/providers/github-oidc-provider'
+          service_account: 'dbk-eds-tools@dbk-eds-tools.iam.gserviceaccount.com'
+  
+      - name: gcloud Auth
+        uses: google-github-actions/setup-gcloud@v1
 
       - name: Get changed files for cloud funtions
         id: changed-cf
         uses: tj-actions/changed-files@v35
         with:
-          files: pci/cloud_functions/**
+          files: cloud_functions/**
           dir_names: true
-          dir_names_max_depth: 3
+          dir_names_max_depth: 2
   
       - name: Deploy cloud functions
         if:  ${{ steps.changed-cf.outputs.all_changed_files != '' }}
@@ -62,7 +63,7 @@ jobs:
               if [ -d "pci/cloud_functions/$vendor" ]; then
                 echo "Deploying cloud functions to project $project_id for $vendor"
                 gcloud functions deploy dataload_cloudfunction_$vendor --project $project_id \
-                  --source "${{ github.workspace }}/pci/cloud_functions/$vendor/" --entry-point=main \
+                  --source "${{ github.workspace }}/cloud_functions/$vendor/" --entry-point=main \
                   --region=us-central1
               fi
             done
@@ -81,7 +82,7 @@ jobs:
       - name: Build and Push Docker Image
         if: ${{ steps.changed-containers.outputs.all_changed_files }}
         run: |
-          artifact_repo="us-central1-docker.pkg.dev/${{ env.projectId }}/datapipeline"
+          artifact_repo="us-central1-docker.pkg.dev/${{ env.projectId }}/dbk-pci-datapipeline"
           for container in ${{ steps.changed-containers.outputs.all_changed_files }};do
             echo "running for $container"
             cd "${{ github.workspace }}/$container"
@@ -102,9 +103,9 @@ jobs:
         id: changed-dags
         uses: tj-actions/changed-files@v35
         with:
-          files: pci/dags/**
+          files: dags/**
           dir_names: true
-          dir_names_max_depth: 3
+          dir_names_max_depth: 2
 
       - name: Deploy Dags to composer
         if:  ${{ steps.changed-dags.outputs.all_changed_files != '' }}
@@ -117,7 +118,7 @@ jobs:
                 echo "Deploying dags to project $project_id for $vendor"
                 dag_bucket=$(gcloud composer environments list --project $project_id --locations ${{ env.composerClusterLocation }} --format="get(config.dagGcsPrefix)"|xargs)
                 for bucket in $dag_bucket;do
-                  gsutil cp "${{ github.workspace }}/pci/dags/$vendor/**" $bucket/
+                  gsutil cp "${{ github.workspace }}/dags/$vendor/**" $bucket/
                 done
               fi
             done
@@ -127,7 +128,7 @@ jobs:
             kNamespace=dbk-eds
             ksaName=dbk-eds-ksa
             kClusterAdminUser=dev-admin
-            composerClusterName=composer_pci_cluster_a
+            composerClusterName=cluster-a
             composerClusterLocation=us-west2
             gsaName=composer-gke-pod-operator
 
