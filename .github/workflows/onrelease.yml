@@ -151,7 +151,12 @@ jobs:
               echo $FLAG
               
               if [ "$FLAG" == "true" ]; then
-              echo "creating cluster role binding"
+                echo "creating cluster role binding"
+
+                if kubectl get namespace $kNamespace >/dev/null 2>&1; then
+                  echo "Namespace $kNamespace already exists. Deleting..."
+                  kubectl delete namespace "$kNamespace"
+                fi
                 kubectl create namespace $kNamespace
                 kubectl create serviceaccount $ksaName -n $kNamespace
                 kubectl annotate serviceaccount $ksaName  --namespace $kNamespace iam.gke.io/gcp-service-account=$gsaName@$projectId.iam.gserviceaccount.com 
