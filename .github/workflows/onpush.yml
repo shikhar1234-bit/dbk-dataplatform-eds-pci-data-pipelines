@@ -55,7 +55,7 @@ jobs:
 
             for file in ${{ steps.changed-cf.outputs.all_changed_files }};do
               vendor=$(echo $file | awk -F/ '{print$2}')
-              if [ -d "pci/cloud_functions/$vendor" ]; then
+              if [ -d "cloud_functions/$vendor" ]; then
                 echo "Deploying cloud functions to project $project_id for $vendor"
                 gcloud functions deploy dataload_cloudfunction_$vendor --project $project_id \
                   --source "${{ github.workspace }}/cloud_functions/$vendor/" --entry-point=main \
