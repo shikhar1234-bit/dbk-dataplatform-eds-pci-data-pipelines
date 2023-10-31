@@ -1,4 +1,0 @@
-google-auth
-requests
-google-cloud-firestore
-functions-framework==3.*
