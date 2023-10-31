@@ -1,0 +1,32 @@
+import pytest
+from pyspark_test import assert_pyspark_df_equal
+from test.data_transformer.data.test_cast_column_data import test_cases
+from commons.logger import logger
+
+log = logger.get_logger(__name__)
+
+
+@pytest.mark.parametrize('test_case', test_cases['positive_test_cases'])
+def test_positive(spark_session, transformer_registry, test_case):
+    input_data = test_case['input']['data']
+    input_schema = test_case['input']['schema']
+    df_input = spark_session.createDataFrame(data=input_data, schema=input_schema)
+    output_data = test_case['output']['data']
+    output_schema = test_case['output']['schema']
+    df_output = spark_session.createDataFrame(data=output_data, schema=output_schema)
+    config = test_case['cast_columns']
+    transformer = transformer_registry.get_transformer("cast_columns")(config, df_input)
+    df_result = transformer.transform()
+    assert_pyspark_df_equal(df_output, df_result)
+
+
+@pytest.mark.parametrize('test_case', test_cases['exception_test_cases'])
+def test_exception(spark_session, transformer_registry, test_case):
+    input_data = test_case['input']['data']
+    input_schema = test_case['input']['schema']
+    exception = test_case['exception']
+    config = test_case['cast_columns']
+    with pytest.raises(exception) as ex:
+        df_input = spark_session.createDataFrame(data=input_data, schema=input_schema)
+        transformer = transformer_registry.get_transformer("cast_columns")(config, df_input)
+        result_dataframe = transformer.transform()
