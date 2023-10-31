@@ -35,12 +35,8 @@ jobs:
       - name: Prepare config files
         id: prepenv
         run: |
-          if [ ${{ github.ref }} == 'refs/heads/develop' ]; then
-            echo "environment=dev" >> $GITHUB_OUTPUT
-          else
-            env=$(echo ${{ github.ref }} | awk -F/ '{print $NF}')
-            echo "environment=$env" >> $GITHUB_OUTPUT
-          fi
+          env=$(echo ${{ github.ref }} | awk -F/ '{print $NF}')
+          echo "environment=$env" >> $GITHUB_OUTPUT
 
       - name: Import environment variables
         id: import-env
