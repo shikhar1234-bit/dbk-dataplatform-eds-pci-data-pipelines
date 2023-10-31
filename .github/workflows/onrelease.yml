@@ -19,11 +19,29 @@ jobs:
                 echo "This is not a PCI release tag push."
                 exit 1  # Exit the workflow if it's not a PCI release tag push
             fi
+
+      - name: Checkout the DE pipeline code 
+        uses: actions/checkout@v3
+
+      - name: GCP OIDC Auth ##need to update project details
+        uses: google-github-actions/auth@v1
+        with:
+          workload_identity_provider: 'projects/336148836355/locations/global/workloadIdentityPools/github-oidc-pool/providers/github-oidc-provider'
+          service_account: 'dbk-eds-tools@dbk-eds-tools.iam.gserviceaccount.com'
+  
+      - name: gcloud Auth
+        uses: google-github-actions/setup-gcloud@v1
+
       - name: Prepare config files
         id: prepenv
         run: |
-          echo "environment=prod" >> $GITHUB_OUTPUT
-  
+          if [ ${{ github.ref }} == 'refs/heads/develop' ]; then
+            echo "environment=dev" >> $GITHUB_OUTPUT
+          else
+            env=$(echo ${{ github.ref }} | awk -F/ '{print $NF}')
+            echo "environment=$env" >> $GITHUB_OUTPUT
+          fi
+
       - name: Import environment variables
         id: import-env
         shell: bash
@@ -33,18 +51,6 @@ jobs:
             while read line; do
                 echo "$line" >> $GITHUB_ENV
             done < tmp/.env
-
-      - name: Checkout the DE pipeline code 
-        uses: actions/checkout@v3
-
-      - name: GCP OIDC Auth ##need to update project details
-        uses: google-github-actions/auth@v1
-        with:
-          workload_identity_provider: 'projects/${{ env.projectNumber }}/locations/global/workloadIdentityPools/github-oidc-pool/providers/github-oidc-provider'
-          service_account: 'dbk-eds-tools@dbk-eds-tools.iam.gserviceaccount.com'
-  
-      - name: gcloud Auth
-        uses: google-github-actions/setup-gcloud@v1
 
       - name: Get list of vendors for cf
         id: get-vendors-cf

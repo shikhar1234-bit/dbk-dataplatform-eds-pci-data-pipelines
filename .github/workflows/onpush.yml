@@ -12,6 +12,17 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:     
+      - name: Checkout the DE pipeline code 
+        uses: actions/checkout@v3
+
+      - name: GCP OIDC Auth ##need to be updated
+        uses: google-github-actions/auth@v1
+        with:
+          workload_identity_provider: 'projects/336148836355/locations/global/workloadIdentityPools/github-oidc-pool/providers/github-oidc-provider'
+          service_account: 'dbk-eds-tools@dbk-eds-tools.iam.gserviceaccount.com'
+  
+      - name: gcloud Auth
+        uses: google-github-actions/setup-gcloud@v1
 
       - name: Prepare environment
         id: prepenv
@@ -32,18 +43,6 @@ jobs:
             while read line; do
                 echo "$line" >> $GITHUB_ENV
             done < tmp/.env
-
-      - name: Checkout the DE pipeline code 
-        uses: actions/checkout@v3
-
-      - name: GCP OIDC Auth ##need to be updated
-        uses: google-github-actions/auth@v1
-        with:
-          workload_identity_provider: 'projects/${{ env.projectNumber }}/locations/global/workloadIdentityPools/github-oidc-pool/providers/github-oidc-provider'
-          service_account: 'dbk-eds-tools@dbk-eds-tools.iam.gserviceaccount.com'
-  
-      - name: gcloud Auth
-        uses: google-github-actions/setup-gcloud@v1
 
       - name: Get changed files for cloud funtions
         id: changed-cf
