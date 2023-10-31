@@ -20,6 +20,7 @@ logger.addHandler(handler)
 def copy(source_bucket_name: str, source_blob_name: str, target_bucket_name: str,
          target_blob_name: str) -> None:
     """
+    
     Copy the object from source bucket to destination bucket.
 
     :param source_bucket_name: Name of the source bucket
