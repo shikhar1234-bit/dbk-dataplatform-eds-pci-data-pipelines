@@ -109,7 +109,7 @@ jobs:
 
             for file in ${{ steps.changed-dags.outputs.all_changed_files }};do
               vendor=$(echo $file | awk -F/ '{print$2}')
-              if [ -d "pci/dags/$vendor" ]; then
+              if [ -d "dags/$vendor" ]; then
                 echo "Deploying dags to project $project_id for $vendor"
                 dag_bucket=$(gcloud composer environments list --project $project_id --locations ${{ env.composerClusterLocation }} --format="get(config.dagGcsPrefix)"|xargs)
                 for bucket in $dag_bucket;do
@@ -153,7 +153,7 @@ jobs:
               if [ "$FLAG" == "true" ]; then
                 echo "creating cluster role binding"
 
-                
+
                 if kubectl get namespace $kNamespace >/dev/null 2>&1; then
                   echo "Namespace $kNamespace already exists. Deleting..."
                   kubectl delete namespace "$kNamespace"
