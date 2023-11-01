@@ -22,6 +22,7 @@ def copy(source_bucket_name: str, source_blob_name: str, target_bucket_name: str
     """
     Copy the object from source bucket to destination bucket.
 
+    
     :param source_bucket_name: Name of the source bucket
     :param source_blob_name: Source file path
     :param target_bucket_name: Name of the destination bucket
