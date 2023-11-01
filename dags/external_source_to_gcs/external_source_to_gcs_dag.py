@@ -11,7 +11,6 @@ service_account_name = os.environ["KSA_NAME"]
 gcp_project_id = os.environ['gcp_project_id']
 image_repo_location = os.environ["IMAGE_REPO_LOCATION"]
 
-
 # this gives ability to override image tag from airflow variables
 try:
     tag = Variable.get("DOCKER_IMAGE_TAG")

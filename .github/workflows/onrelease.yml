@@ -60,7 +60,7 @@ jobs:
             project_id=${{ env.projectId }}
 
             for vendor in ${{ steps.get-vendors-cf.outputs.vendor_list_cf }};do
-              if [ -d "pci/cloud_functions/$vendor" ]; then
+              if [ -d "cloud_functions/$vendor" ]; then
                 echo "Deploying cloud functions to project $project_id for $vendor"
                 gcloud functions deploy dataload_cloudfunction_$vendor --project $project_id \
                   --source "${{ github.workspace }}/cloud_functions/$vendor/" --entry-point=main \
@@ -109,7 +109,7 @@ jobs:
             project_id=${{ env.projectId }}
 
             for vendor in ${{ steps.get-vendors-dags.outputs.vendor_list_dags }};do
-              if [ -d "pci/dags/$vendor" ]; then
+              if [ -d "dags/$vendor" ]; then
                 echo "Deploying dags to project $project_id for $vendor"
                 dag_bucket=$(gcloud composer environments list --project $project_id --locations ${{ env.composerClusterLocation }} --format="get(config.dagGcsPrefix)"|xargs)
                 for bucket in $dag_bucket;do
