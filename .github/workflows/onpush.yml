@@ -151,9 +151,14 @@ jobs:
               echo $FLAG
               
               if [ "$FLAG" == "true" ]; then
-              echo "creating cluster role binding"
-                kubectl create namespace $kNamespace --dry-run=client -o yaml | kubectl apply -f -
-                kubectl create serviceaccount $ksaName -n $kNamespace --dry-run=client -o yaml | kubectl apply -f -
+                echo "creating cluster role binding"
+
+                if kubectl get namespace $kNamespace >/dev/null 2>&1; then
+                  echo "Namespace $kNamespace already exists. Deleting..."
+                  kubectl delete namespace "$kNamespace"
+                fi
+                kubectl create namespace $kNamespace
+                kubectl create serviceaccount $ksaName -n $kNamespace
                 kubectl annotate serviceaccount $ksaName  --namespace $kNamespace iam.gke.io/gcp-service-account=$gsaName@$projectId.iam.gserviceaccount.com 
                 kubectl create clusterrolebinding $kClusterAdminUser  --clusterrole cluster-admin --serviceaccount=$envDefaultnamespace:default --namespace=$kNamespace
               fi

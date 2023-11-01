@@ -45,6 +45,7 @@ def handler(cloud_event):
     This functions handles cloud events and performs neccessary actions
     :param cloud_event: cloud function generated dict
     :return: string response
+    
     """
 
     event_data = cloud_event.data
