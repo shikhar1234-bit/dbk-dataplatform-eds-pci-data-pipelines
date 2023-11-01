@@ -27,6 +27,7 @@ def copy(source_bucket_name: str, source_blob_name: str, target_bucket_name: str
     :param target_blob_name: Destination file path
     :param target_project_id : Destination project id
     :return:
+    
     """
     source_project_id = os.getenv("GCP_PROJECT_ID")
     source_client = storage.Client(source_project_id)
