@@ -55,7 +55,7 @@ def handler(cloud_event):
     fi_id = landing_file_path.split("/")[1]
     file_date = landing_file_path.split("/")[3]
     bucket_string = bucket_name.split("-")
-    vendor_string = bucket_string[5: len(bucket_string) - 1]
+    vendor_string = bucket_string[6: len(bucket_string) - 1]
     vendor = "-".join(vendor_string)
     target_project_name = f"dbk-eds-{fi_id}"
     output_bucket_name = f"{target_project_name}-us-{vendor}-data"
