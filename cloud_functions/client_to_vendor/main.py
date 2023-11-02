@@ -54,10 +54,9 @@ def handler(cloud_event):
     project_id = os.getenv("GCP_PROJECT_ID")
     datasource_name = landing_file_path.split("/")[1]
     fi_id = bucket_name.split("-")[-2]
-    random_id = bucket_name.split("-")[4]
     file_date = landing_file_path.split("/")[2]
     vendor = landing_file_path.split("/")[0]
-    output_bucket_name = f"{project_id}-{random_id}-us-{vendor}-data"
+    output_bucket_name = f"{project_id}-us-{vendor}-data"
     output_file_path = f"landing/{fi_id}/{datasource_name}/{file_date}/{file_name}"
 
     copy(bucket_name, landing_file_path, output_bucket_name, output_file_path)
