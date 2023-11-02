@@ -102,5 +102,125 @@
                 }
             }
         }
+    },
+    {
+        "cardholder_user_defined": {
+            "pre_process_config": {},
+            "post_process_config": {
+                "obfuscate_columns": [
+                    {
+                        "column_name": "CHD_ACCOUNT_NUMBER",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    }
+                ],
+                "input_data": {
+                    "format": "CSV",
+                    "delimiter": "|",
+                    "header": true
+                },
+                "output_data": {
+                    "format": "CSV",
+                    "delimiter": "|",
+                    "header": true,
+                    "coalesce": true
+                }
+            }
+        }
+    },
+    {
+        "cardholder_promotion": {
+            "pre_process_config": {},
+            "post_process_config": {
+                "obfuscate_columns": [
+                    {
+                        "column_name": "CHD_ACCOUNT_NUMBER",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    }
+                ],
+                "input_data": {
+                    "format": "CSV",
+                    "delimiter": "|",
+                    "header": true
+                },
+                "output_data": {
+                    "format": "CSV",
+                    "delimiter": "|",
+                    "header": true,
+                    "coalesce": true
+                }
+            }
+        }
+    },
+    {
+        "cardholder_loyalty": {
+            "pre_process_config": {},
+            "post_process_config": {
+                "obfuscate_columns": [
+                    {
+                        "column_name": "CHD_ACCOUNT_NUMBER",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    }
+                ],
+                "input_data": {
+                    "format": "CSV",
+                    "delimiter": "|",
+                    "header": true
+                },
+                "output_data": {
+                    "format": "CSV",
+                    "delimiter": "|",
+                    "header": true,
+                    "coalesce": true
+                }
+            }
+        }
+    },
+    {
+        "cardholder_detail": {
+            "pre_process_config": {},
+            "post_process_config": {
+                "obfuscate_columns": [
+                    {
+                        "column_name": "PINS_OUT_KEY_FULL_ACCOUNT",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "ALTC_OUT_ALTR_CUST_ID",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    }
+                ],
+                "input_data": {
+                    "format": "CSV",
+                    "delimiter": "|",
+                    "header": true
+                },
+                "output_data": {
+                    "format": "CSV",
+                    "delimiter": "|",
+                    "header": true,
+                    "coalesce": true
+                }
+            }
+        }
     }
 ]
