@@ -1,0 +1,130 @@
+[
+    {
+        "cardagreement": {
+            "pre_process_config": {},
+            "post_process_config": {
+                "obfuscate_columns": [
+                    {
+                        "column_name": "CARDNBR",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "EXTCARDNBR",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    }
+                ],
+                "output_data": {
+                    "format": "PARQUET",
+                    "compression": "SNAPPY"
+                },
+                "input_data": {
+                    "format": "PARQUET",
+                    "schema": {
+                        "fields": [
+                            {
+                                "metadata": {},
+                                "name": "AGREENBR",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "AGREETYPCD",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "CARDNBR",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "DATELASTMAINT",
+                                "nullable": true,
+                                "type": "timestamp"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "EXTCARDNBR",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "MAINTCHGWAIVEYN",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "NEXTMEMBERNBR",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "NEXTSERVCHGDATE",
+                                "nullable": true,
+                                "type": "timestamp"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "OWNERORGNBR",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "OWNERPERSNBR",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "PREFIX",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "PREVIOUSAGREENBR",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "SERVCHGACCTNBR",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "SERVCHGWAIVEYN",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "VALIDYN",
+                                "nullable": true,
+                                "type": "string"
+                            }
+                        ],
+                        "type": "struct"
+                    },
+                    "compression": "SNAPPY"
+                }
+            }
+        }
+    }
+]
