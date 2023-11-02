@@ -8,7 +8,7 @@ from airflow.utils.trigger_rule import TriggerRule
 
 namespace = os.environ["K_NAMESPACE"]
 service_account_name = os.environ["KSA_NAME"]
-gcp_project_id = os.environ['gcp_project_id']
+gcp_project_id = os.environ['GCP_PROJECT']
 image_repo_location = os.environ["IMAGE_REPO_LOCATION"]
 
 # this gives ability to override image tag from airflow variables
