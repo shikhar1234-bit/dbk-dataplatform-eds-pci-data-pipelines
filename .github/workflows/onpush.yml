@@ -135,7 +135,7 @@ jobs:
         # if:  ${{ steps.changed-fs-config.outputs.all_changed_files != '' }}
         run: |
             project_id=${{ env.projectId }}
-            pip3 install google-cloud-firestore
+            pip3 install google-cloud-storage google-cloud-firestore
             python3 util/push_firestore_config.py --folder_path config/firestore --gcp_project_id $project_id
             
       - name: Creating cluster role binding
