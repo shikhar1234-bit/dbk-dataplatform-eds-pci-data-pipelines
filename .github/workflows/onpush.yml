@@ -132,7 +132,7 @@ jobs:
           files: util/**
           
       - name: Update Firestore Config
-        if:  ${{ steps.changed-fs-config.outputs.all_changed_files != '' }}
+        # if:  ${{ steps.changed-fs-config.outputs.all_changed_files != '' }}
         run: |
             project_id=${{ env.projectId }}
             pip3 install google-cloud-firestore
