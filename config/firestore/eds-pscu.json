@@ -3,6 +3,32 @@
         "omaha_cardholder": {
             "pre_process_config": {},
             "post_process_config": {
+                "cast_columns": [
+                    {
+                        "column_name": "CHD_ACCOUNT_NUMBER",
+                        "column_type": "str"
+                    },
+                    {
+                        "column_name": "CHD_CHECKING_ACCT_NO",
+                        "column_type": "str"
+                    },
+                    {
+                        "column_name": "CHD_CROSS_REFERENCE_ACCT_NO",
+                        "column_type": "str"
+                    },
+                    {
+                        "column_name": "CHD_SAVINGS_ACCT_NO",
+                        "column_type": "str"
+                    },
+                    {
+                        "column_name": "CHD_SOC_SECURITY_NO",
+                        "column_type": "str"
+                    },
+                    {
+                        "column_name": "CHD_SECONDARY_SOC_SEC_NO",
+                        "column_type": "str"
+                    }
+                ],
                 "obfuscate_columns": [
                     {
                         "column_name": "CHD_ACCOUNT_NUMBER",
@@ -71,6 +97,16 @@
         "omaha_transaction": {
             "pre_process_config": {},
             "post_process_config": {
+                "cast_columns": [
+                    {
+                        "column_name": "RDT_CHD_ACCOUNT_NUMBER",
+                        "column_type": "str"
+                    },
+                    {
+                        "column_name": "RDT_MRCH_ACCOUNT_NUMBER",
+                        "column_type": "str"
+                    }
+                ],
                 "obfuscate_columns": [
                     {
                         "column_name": "RDT_CHD_ACCOUNT_NUMBER",
@@ -107,6 +143,12 @@
         "cardholder_user_defined": {
             "pre_process_config": {},
             "post_process_config": {
+                "cast_columns": [
+                    {
+                        "column_name": "CHD_ACCOUNT_NUMBER",
+                        "column_type": "str"
+                    }
+                ],
                 "obfuscate_columns": [
                     {
                         "column_name": "CHD_ACCOUNT_NUMBER",
@@ -135,6 +177,12 @@
         "cardholder_promotion": {
             "pre_process_config": {},
             "post_process_config": {
+                "cast_columns": [
+                    {
+                        "column_name": "CHD_ACCOUNT_NUMBER",
+                        "column_type": "str"
+                    }
+                ],
                 "obfuscate_columns": [
                     {
                         "column_name": "CHD_ACCOUNT_NUMBER",
@@ -163,6 +211,12 @@
         "cardholder_loyalty": {
             "pre_process_config": {},
             "post_process_config": {
+                "cast_columns": [
+                    {
+                        "column_name": "CHD_ACCOUNT_NUMBER",
+                        "column_type": "str"
+                    }
+                ],
                 "obfuscate_columns": [
                     {
                         "column_name": "CHD_ACCOUNT_NUMBER",
@@ -191,6 +245,16 @@
         "cardholder_detail": {
             "pre_process_config": {},
             "post_process_config": {
+                "cast_columns": [
+                    {
+                        "column_name": "PINS_OUT_KEY_FULL_ACCOUNT",
+                        "column_type": "str"
+                    },
+                    {
+                        "column_name": "ALTC_OUT_ALTR_CUST_ID",
+                        "column_type": "str"
+                    }
+                ],
                 "obfuscate_columns": [
                     {
                         "column_name": "PINS_OUT_KEY_FULL_ACCOUNT",

@@ -21,6 +21,16 @@
                         }
                     }
                 ],
+                "cast_columns": [
+                    {
+                        "column_name": "CARDNBR",
+                        "column_type": "str"
+                    },
+                    {
+                        "column_name": "EXTCARDNBR",
+                        "column_type": "str"
+                    }
+                ],
                 "output_data": {
                     "format": "PARQUET",
                     "compression": "SNAPPY"
