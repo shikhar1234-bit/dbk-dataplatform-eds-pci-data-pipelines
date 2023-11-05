@@ -3,6 +3,16 @@
     "authorization": {
       "pre_process_config": {},
       "post_process_config": {
+        "cast_columns": [
+                    {
+                        "column_name": "DPS_ACCT_ID2",
+                        "column_type": "str"
+                    },
+                    {
+                        "column_name": "DPS_ACCT_NUM",
+                        "column_type": "str"
+                    }
+                ],
         "obfuscate_columns": [
           {
             "column_name": "DPS_ACCT_ID2",
@@ -386,6 +396,16 @@
     "settlement": {
       "pre_process_config": {},
       "post_process_config": {
+        "cast_columns": [
+                    {
+                        "column_name": "DPS_ACCT_NUM",
+                        "column_type": "str"
+                    },
+                    {
+                        "column_name": "DPS_ACCT_NUM",
+                        "column_type": "str"
+                    }
+                ],
         "obfuscate_columns": [
           {
             "column_name": "DPS_ACCT_ID2",
