@@ -118,6 +118,13 @@ jobs:
               fi
             done
 
+      - name: copy files for dataproc cluster
+        run: |
+            project_id=${{ env.projectId }}
+            pyspark_bucket="$project_id-us-pyspark-jobs"
+            gsutil -m cp -r commons gs://$pyspark_bucket
+            gsutil -m cp -r spark/src gs://$pyspark_bucket
+
       - name: Creating cluster role binding
         run: |
             kNamespace=dbk-eds
