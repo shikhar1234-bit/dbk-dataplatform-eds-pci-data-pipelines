@@ -130,12 +130,16 @@ jobs:
         uses: tj-actions/changed-files@v35
         with:
           files: util/**
-          
+
+      - name: Install dependencies for firestore config update
+        if:  ${{ steps.changed-fs-config.outputs.all_changed_files != '' }}
+        run: |
+            pip3 install google-cloud-storage google-cloud-firestore
+            
       - name: Update Firestore Config
-        # if:  ${{ steps.changed-fs-config.outputs.all_changed_files != '' }}
+        if:  ${{ steps.changed-fs-config.outputs.all_changed_files != '' }}
         run: |
             project_id=${{ env.projectId }}
-            pip3 install google-cloud-storage google-cloud-firestore
             python3 util/push_firestore_config.py --folder_path config/firestore --gcp_project_id $project_id
             
       - name: Creating cluster role binding
