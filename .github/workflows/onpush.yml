@@ -118,6 +118,30 @@ jobs:
               fi
             done
 
+      - name: copy files for dataproc cluster
+        run: |
+            project_id=${{ env.projectId }}
+            pyspark_bucket="$project_id-us-pyspark-jobs"
+            gsutil -m cp -r commons gs://$pyspark_bucket
+            gsutil -m cp -r spark/src gs://$pyspark_bucket
+
+      - name: Get changed files for firestore config
+        id: changed-fs-config
+        uses: tj-actions/changed-files@v35
+        with:
+          files: util/**
+
+      - name: Install dependencies for firestore config update
+        if:  ${{ steps.changed-fs-config.outputs.all_changed_files != '' }}
+        run: |
+            pip3 install google-cloud-storage google-cloud-firestore
+            
+      - name: Update Firestore Config
+        if:  ${{ steps.changed-fs-config.outputs.all_changed_files != '' }}
+        run: |
+            project_id=${{ env.projectId }}
+            python3 util/push_firestore_config.py --folder_path config/firestore --gcp_project_id $project_id
+            
       - name: Creating cluster role binding
         run: |
             kNamespace=dbk-eds

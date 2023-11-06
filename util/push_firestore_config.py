@@ -9,9 +9,9 @@ from google.cloud.firestore_v1 import CollectionReference
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 
+
 FIRESTORE_GCS_FOLDER = 'firestore'
 EDS_VENDOR_FILE_NAME_LIST = ["eds-dna.json", "eds-visa-dps.json", "eds-pscu.json"]
-
 
 def arg_parser() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
