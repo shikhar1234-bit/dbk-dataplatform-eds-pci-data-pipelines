@@ -14,7 +14,7 @@ logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 handler = logging.StreamHandler()
 logger.addHandler(handler)
-supported_file_format = ['.csv','.parquet']
+supported_file_format = ['.csv','.parquet','.txt']
 
 def copy(source_bucket_name: str, source_blob_name: str, target_bucket_name: str,
          target_blob_name: str) -> None:
