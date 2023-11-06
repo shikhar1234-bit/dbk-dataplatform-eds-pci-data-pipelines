@@ -2,6 +2,7 @@ import logging
 import argparse
 from google.cloud import firestore
 import os
+from google.cloud import storage
 import json
 from google.cloud.firestore_v1 import CollectionReference
 
