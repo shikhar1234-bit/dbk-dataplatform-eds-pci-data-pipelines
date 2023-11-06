@@ -1,7 +1,5 @@
 import json
 import logging
-import os
-from google.cloud import storage
 from typing import Any
 import functions_framework
 import base64
