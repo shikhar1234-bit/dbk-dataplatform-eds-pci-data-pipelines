@@ -11,6 +11,7 @@ logger.setLevel(logging.INFO)
 FIRESTORE_GCS_FOLDER = 'firestore'
 EDS_VENDOR_FILE_NAME_LIST = ["eds-dna.json", "eds-visa-dps.json", "eds-pscu.json"]
 
+
 def arg_parser() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--folder_path", action="store", required=True)
@@ -100,7 +101,7 @@ def main():
     try:
         firestore_config_update(args)
     except Exception as ex:
-        print("Error while handling cloud event", ex) #, exc_info=True)
+        print("Error while handling cloud event", ex)  # , exc_info=True)
         # raise Exception
 
 
