@@ -1,5 +1,6 @@
 import json
 import logging
+import os.path
 from typing import Any
 from google.cloud import storage
 import functions_framework
@@ -13,7 +14,7 @@ logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 handler = logging.StreamHandler()
 logger.addHandler(handler)
-
+supported_file_format = ['.csv','.parquet']
 
 def copy(source_bucket_name: str, source_blob_name: str, target_bucket_name: str,
          target_blob_name: str) -> None:
@@ -49,7 +50,9 @@ def handler(cloud_event):
     bucket_name = event_data["bucket"]
     landing_file_path = event_data["name"]
     file_name = landing_file_path.split("/")[-1]
-
+    file_format = os.path.splitext(file_name)[1]
+    if file_format not in supported_file_format:
+        return
     datasource_name = landing_file_path.split("/")[2]
     fi_id = landing_file_path.split("/")[1]
     file_date = landing_file_path.split("/")[3]
