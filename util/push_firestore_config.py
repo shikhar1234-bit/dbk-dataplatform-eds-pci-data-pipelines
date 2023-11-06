@@ -9,7 +9,6 @@ from google.cloud.firestore_v1 import CollectionReference
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 
-
 FIRESTORE_GCS_FOLDER = 'firestore'
 EDS_VENDOR_FILE_NAME_LIST = ["eds-dna.json", "eds-visa-dps.json", "eds-pscu.json"]
 
@@ -29,10 +28,10 @@ def firestore_config_update(args):
     project_id = args['gcp_project_id']
     # Source bucket
     folder_path = args['folder_path']
-    logger.info("Object info: {}".format(folder_path))
+    print("Object info: {}".format(folder_path))
     logs = dict()
     logs['project_id'] = project_id
-    logger.info("Trigger info: {}".format(logs))
+    print("Trigger info: {}".format(logs))
 
     store = firestore.Client(project=project_id)
 
@@ -40,7 +39,7 @@ def firestore_config_update(args):
         if is_vendor_config(file_name):
             config_data = load_config(folder_path, file_name)
             collection_name = file_name.split(".")[0]
-            logger.info("Going to update/create collection name %s", collection_name)
+            print("Going to update/create collection name %s", collection_name)
             collection_ref = store.collection(collection_name)
             update_vendor_configs(collection_ref, config_data)
 
@@ -51,7 +50,7 @@ def is_vendor_config(blob_name: str) -> bool:
     :param blob_name: vendor file name
     :return: True if matches else False
     """
-    logger.info("is blob %s vendor config", blob_name)
+    print("is blob %s vendor config", blob_name)
     for vendor_file_name in EDS_VENDOR_FILE_NAME_LIST:
         if vendor_file_name == blob_name:
             return True
@@ -76,9 +75,9 @@ def update_vendor_configs(collection_ref: CollectionReference, config_data: dict
         firestore_document_ref = collection_ref.document(document_name)
         # If Config document exists merge it with the data from the JSON
         if firestore_document_ref.get().exists:
-            logger.info("Overwriting existing document %s", document_name)
+            print("Overwriting existing document %s", document_name)
         else:
-            logger.info("Adding new document %s".format(document_name))
+            print("Adding new document %s".format(document_name))
         firestore_document_ref.set(firestore_document)
 
 
@@ -93,7 +92,7 @@ def load_config(folder_name, file_name):
     """
     file_path = os.path.join(folder_name, file_name)
     config_data = json.load(open(file_path))
-    logger.info("Config file fetched successfully")
+    print("Config file fetched successfully")
     return config_data
 
 
@@ -102,7 +101,7 @@ def main():
     try:
         firestore_config_update(args)
     except Exception as ex:
-        logging.error("Error while handling cloud event", ex, exc_info=True)
+        print("Error while handling cloud event", ex) #, exc_info=True)
         # raise Exception
 
 
