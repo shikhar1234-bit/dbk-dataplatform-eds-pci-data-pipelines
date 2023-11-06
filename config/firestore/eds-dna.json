@@ -55,7 +55,7 @@
                                 "metadata": {},
                                 "name": "CARDNBR",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "string"
                             },
                             {
                                 "metadata": {},
