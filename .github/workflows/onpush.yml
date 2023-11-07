@@ -129,7 +129,7 @@ jobs:
         id: changed-fs-config
         uses: tj-actions/changed-files@v35
         with:
-          files: util/**
+          files: config/firestore/**
 
       - name: Install dependencies for firestore config update
         if:  ${{ steps.changed-fs-config.outputs.all_changed_files != '' }}
