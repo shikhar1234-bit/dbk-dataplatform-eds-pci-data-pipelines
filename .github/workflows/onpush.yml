@@ -118,7 +118,16 @@ jobs:
               fi
             done
 
+      - name: Get Dataproc changed files
+        id: changed-dataproc-files
+        uses: tj-actions/changed-files@v35
+        with:
+          files: |
+            commons/**
+            spark/**
+
       - name: copy files for dataproc cluster
+        if:  ${{ steps.changed-dataproc-files.outputs.all_changed_files != '' }}
         run: |
             project_id=${{ env.projectId }}
             pyspark_bucket="$project_id-us-pyspark-jobs"
@@ -129,7 +138,7 @@ jobs:
         id: changed-fs-config
         uses: tj-actions/changed-files@v35
         with:
-          files: util/**
+          files: config/firestore/**
 
       - name: Install dependencies for firestore config update
         if:  ${{ steps.changed-fs-config.outputs.all_changed_files != '' }}

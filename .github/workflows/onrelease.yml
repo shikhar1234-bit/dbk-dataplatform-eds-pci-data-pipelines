@@ -34,9 +34,7 @@ jobs:
 
       - name: Prepare config files
         id: prepenv
-        run: |
-          env=$(echo ${{ github.ref }} | awk -F/ '{print $NF}')
-          echo "environment=$env" >> $GITHUB_OUTPUT
+        run: echo "environment=prd" >> $GITHUB_OUTPUT
 
       - name: Import environment variables
         id: import-env
@@ -124,6 +122,15 @@ jobs:
             pyspark_bucket="$project_id-us-pyspark-jobs"
             gsutil -m cp -r commons gs://$pyspark_bucket
             gsutil -m cp -r spark/src gs://$pyspark_bucket
+
+      - name: Install dependencies for firestore config update
+        run: |
+            pip3 install google-cloud-storage google-cloud-firestore
+            
+      - name: Update Firestore Config
+        run: |
+            project_id=${{ env.projectId }}
+            python3 util/push_firestore_config.py --folder_path config/firestore --gcp_project_id $project_id
             
       - name: Creating cluster role binding #need to update project details
         run: |
