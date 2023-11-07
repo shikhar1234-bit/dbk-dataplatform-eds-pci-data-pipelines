@@ -14,6 +14,7 @@ logger.setLevel(logging.INFO)
 handler = logging.StreamHandler()
 logger.addHandler(handler)
 
+
 def copy(source_bucket_name: str, source_blob_name: str, target_bucket_name: str,
          target_blob_name: str) -> None:
     """
