@@ -29,6 +29,7 @@ def get_config_from_firestore(firestore_collection_name: str, firestore_document
     :param firestore_document_name: document name where config is stored
     :return: A dictionary object representing the configuration
     """
+    
     config = firestore_client.collection(firestore_collection_name).document(firestore_document_name).get()
     config_dict = config.to_dict()
     logger.info("firestore config %s", config_dict)

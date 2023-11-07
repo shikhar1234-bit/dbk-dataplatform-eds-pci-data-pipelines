@@ -14,7 +14,6 @@ CLOUD_LOGGER_NAME = "midas-cloud-logging"
 PROCESSING_STATE = "DATA_ARCHIVAL"
 
 log = logger.get_logger(__name__)
-
 def arg_parser() -> Namespace:
     """
     Parses command line arguments.

@@ -8,6 +8,7 @@ from pyspark.sql.functions import lit
 
 log = logger.get_logger(__name__)
 
+
 class AddColumnsTransformer(BaseTransformer):
     def __init__(self, post_process_config, dataframe):
         """

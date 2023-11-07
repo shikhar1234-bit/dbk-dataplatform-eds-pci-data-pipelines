@@ -36,7 +36,6 @@ CLUSTER_CONFIG = dataproc.ClusterGenerator(
     idle_delete_ttl=600
 ).make()
 
-
 dag_id = "dna_pci_dag"
 args = {"owner": "airflow", "retries": Variable.get("DAG_RETRIES", 7), "retry_delay": datetime.timedelta(minutes=5)}
 tags = ["midas_pipeline", "dna_pci"]

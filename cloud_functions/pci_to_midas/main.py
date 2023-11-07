@@ -37,6 +37,7 @@ def copy(source_bucket_name: str, source_blob_name: str, target_bucket_name: str
     logger.info("Blob %s in bucket %s copied to blob %s in bucket %s", source_blob_name, source_bucket_name,
                 blob_copy.name, target_bucket_name)
 
+
 def handler(cloud_event):
     """
     This functions handles cloud events and performs neccessary actions
