@@ -52,7 +52,7 @@ jobs:
         if:  ${{ steps.changed-cf.outputs.all_changed_files != '' }}
         run: |
             project_id=${{ env.projectId }}
-
+            echo ${{ steps.changed-cf.outputs.all_changed_files }}
             for file in ${{ steps.changed-cf.outputs.all_changed_files }};do
               vendor=$(echo $file | awk -F/ '{print$2}')
               if [ -d "cloud_functions/$vendor" ]; then
