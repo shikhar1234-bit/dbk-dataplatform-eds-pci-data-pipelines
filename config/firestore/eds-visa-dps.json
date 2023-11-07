@@ -1,6 +1,7 @@
 [
   {
     "authorization": {
+      
       "pre_process_config": {},
       "post_process_config": {
         "obfuscate_columns": [
