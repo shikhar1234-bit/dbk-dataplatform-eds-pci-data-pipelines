@@ -12,7 +12,6 @@ import sys
 import requests
 
 storage_client = storage.Client()
-
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 handler = logging.StreamHandler()

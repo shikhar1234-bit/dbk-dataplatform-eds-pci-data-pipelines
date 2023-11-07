@@ -26,7 +26,6 @@ def copy(source_bucket_name: str, source_blob_name: str, target_bucket_name: str
     :param target_blob_name: Destination file path
     :param target_project_id : Destination project id
     :return:
-    
     """
     storage_client = storage.Client()
     source_bucket = storage_client.bucket(source_bucket_name)
