@@ -5,7 +5,7 @@
       "post_process_config": {
         "obfuscate_columns": [
           {
-            "column_name": "DPS_ACCT_ID2",
+            "column_name": "dps_acct_id2",
             "type": "HASHING",
             "details": {
               "algorithm": "SHA-2",
@@ -13,7 +13,7 @@
             }
           },
           {
-            "column_name": "DPS_ACCT_NUM",
+            "column_name": "dps_acct_num",
             "type": "HASHING",
             "details": {
               "algorithm": "SHA-2",
@@ -388,7 +388,7 @@
       "post_process_config": {
         "obfuscate_columns": [
           {
-            "column_name": "DPS_ACCT_ID2",
+            "column_name": "dps_acct_id2",
             "type": "HASHING",
             "details": {
               "algorithm": "SHA-2",
@@ -396,7 +396,7 @@
             }
           },
           {
-            "column_name": "DPS_ACCT_NUM",
+            "column_name": "dps_acct_num",
             "type": "HASHING",
             "details": {
               "algorithm": "SHA-2",
