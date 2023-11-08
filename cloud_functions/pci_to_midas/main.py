@@ -47,6 +47,7 @@ def handler(cloud_event):
     """
 
     event_data = json.loads(base64.b64decode(cloud_event.data["message"]["data"]).decode("utf-8"))
+    logger.info(f"event data - {event_data}")
     bucket_name = event_data["bucket"]
     landing_file_path = event_data["name"]
     file_name = landing_file_path.split("/")[-1]
