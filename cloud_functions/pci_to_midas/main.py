@@ -52,7 +52,7 @@ def handler(cloud_event):
     landing_file_path = event_data["name"]
     file_name = landing_file_path.split("/")[-1]
 
-    if file_name == '_SUCCESS' or "_temporary" in event_data['objectId']:
+    if file_name == '_SUCCESS' or "_temporary" in landing_file_path.split('/'):
         return
     datasource_name = landing_file_path.split("/")[2]
     fi_id = landing_file_path.split("/")[1]
