@@ -100,8 +100,7 @@ def main():
     try:
         firestore_config_update(args)
     except Exception as ex:
-        print("Error while handling cloud event", ex)  # , exc_info=True)
-        # raise Exception
+        print("Error while handling cloud event", ex)
 
 
 if __name__ == '__main__':

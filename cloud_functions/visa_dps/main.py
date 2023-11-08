@@ -75,10 +75,6 @@ def handler(cloud_event):
     bucket_name = event_data["bucket"]
     landing_file_path = event_data["name"]
 
-    # Only process text files
-    if not landing_file_path.endswith('.txt'):
-        return
-
     firestore_collection_name = os.getenv("FIRESTORE_COLLECTION_NAME")
     datasource_name = landing_file_path.split("/")[-3]
     if datasource_name not in datasource_names:
