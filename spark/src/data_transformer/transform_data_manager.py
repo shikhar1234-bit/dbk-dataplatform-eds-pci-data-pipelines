@@ -111,7 +111,7 @@ class TransformDataManager:
                 coalesce = output_data.get("coalesce", False)
                 if coalesce:
                     dataframe.coalesce(1).write.mode("overwrite").option("header", header).option(
-                        "delimiter",delimiter).csv(target_path)
+                        "delimiter", delimiter).csv(target_path)
                 else:
                     dataframe.write.mode("overwrite").option("header", header).option("delimiter", delimiter).csv(
                         target_path)

@@ -82,7 +82,528 @@
                 "input_data": {
                     "format": "CSV",
                     "delimiter": "|",
-                    "header": true
+                    "header": true,
+                    "schema": [
+                        {
+                            "name": "CHD_ACCOUNT_NUMBER"
+                        },
+                        {
+                            "name": "CHD_SYSTEM_NO"
+                        },
+                        {
+                            "name": "CHD_PRIN_BANK"
+                        },
+                        {
+                            "name": "CHD_AGENT_BANK"
+                        },
+                        {
+                            "name": "CHD_DATE_FIRST_ACT"
+                        },
+                        {
+                            "name": "CHDHD_CHG_OFF_DATE"
+                        },
+                        {
+                            "name": "CHDHD_DATE_LAST_DELINQUENT"
+                        },
+                        {
+                            "name": "CHD_DATE_LAST_MON_TRAN"
+                        },
+                        {
+                            "name": "CHD_ORGN_ACCT_DT"
+                        },
+                        {
+                            "name": "CHD_DATE_LAST_PAYMENT"
+                        },
+                        {
+                            "name": "CHD_OPEN_DATE"
+                        },
+                        {
+                            "name": "CHD_NO_PLASTICS"
+                        },
+                        {
+                            "name": "CHD_CHECKING_ACCT_NO"
+                        },
+                        {
+                            "name": "CHD_CLIENT_NUMBER"
+                        },
+                        {
+                            "name": "CHD_CROSS_REFERENCE_ACCT_NO"
+                        },
+                        {
+                            "name": "CHD_DEBIT_ACTIVE"
+                        },
+                        {
+                            "name": "CHDHD_DATE_LAST_DR"
+                        },
+                        {
+                            "name": "CHD_START_DATE_OF_DELQ"
+                        },
+                        {
+                            "name": "CHD_EPMT_UNIQ_ID"
+                        },
+                        {
+                            "name": "CHD_COFF_REASON_CODE"
+                        },
+                        {
+                            "name": "CHD_INTERNAL_STATUS"
+                        },
+                        {
+                            "name": "CHD_EXTERNAL_STATUS"
+                        },
+                        {
+                            "name": "CHD_DATE_STATUS_CHG"
+                        },
+                        {
+                            "name": "CHD_GROSS_ACTIVE"
+                        },
+                        {
+                            "name": "CHD_DATE_LAST_SALE"
+                        },
+                        {
+                            "name": "CHD_BASIC_ACTIVE"
+                        },
+                        {
+                            "name": "CHD_TYPE_LAST_NONMON"
+                        },
+                        {
+                            "name": "CHD_ORGN_ACCT"
+                        },
+                        {
+                            "name": "CHD_PYMN_DUE_DT"
+                        },
+                        {
+                            "name": "CHD_RENEWAL_CODE"
+                        },
+                        {
+                            "name": "CHD_RANDOM_DIGITS"
+                        },
+                        {
+                            "name": "CHD_SAVINGS_ACCT_NO"
+                        },
+                        {
+                            "name": "CHD_SUB_ACCT_CD"
+                        },
+                        {
+                            "name": "CHD_CURRENT_BALANCE"
+                        },
+                        {
+                            "name": "CHD_DEL_NO_CYCLES"
+                        },
+                        {
+                            "name": "CHD_DEL_NO_DAYS"
+                        },
+                        {
+                            "name": "CHDHD_VD_NMO_DELIN"
+                        },
+                        {
+                            "name": "CHD_AMT_LAST_PAYMENT"
+                        },
+                        {
+                            "name": "CHDHD_CHG_OFF_AMT"
+                        },
+                        {
+                            "name": "CHD_CRLINE_CHANGE_AMT"
+                        },
+                        {
+                            "name": "CHDAP_MUF_CASH_INTSC"
+                        },
+                        {
+                            "name": "CHD_LIFE_CYCLES_DELQ_CT"
+                        },
+                        {
+                            "name": "CHD_LIFE_1_CYCLE_DELQ_CT"
+                        },
+                        {
+                            "name": "CHD_LIFE_2_CYCLE_DELQ_CT"
+                        },
+                        {
+                            "name": "CHD_LIFE_3_CYCLE_DELQ_CT"
+                        },
+                        {
+                            "name": "CHD_LIFE_4_CYCLE_DELQ_CT"
+                        },
+                        {
+                            "name": "CHD_LIFE_5_CYCLE_DELQ_CT"
+                        },
+                        {
+                            "name": "CHD_LIFE_6_CYCLE_DELQ_CT"
+                        },
+                        {
+                            "name": "CHD_LIFE_7_CYCLE_DELQ_CT"
+                        },
+                        {
+                            "name": "CHDLS_MRCH_INT"
+                        },
+                        {
+                            "name": "CHDHD_PAYMENT_HISTORY"
+                        },
+                        {
+                            "name": "CHD_CITY"
+                        },
+                        {
+                            "name": "CHD_ADDRESS_FLAG"
+                        },
+                        {
+                            "name": "CHD_ADDR_LINE_1"
+                        },
+                        {
+                            "name": "CHD_ADDR_LINE_2"
+                        },
+                        {
+                            "name": "CHD_ZIP_CODE"
+                        },
+                        {
+                            "name": "CHD_STATE"
+                        },
+                        {
+                            "name": "CHD_DECEASED_FLAG"
+                        },
+                        {
+                            "name": "CHD_DATE_LAST_PLASTIC"
+                        },
+                        {
+                            "name": "CHD_DATE_OF_BIRTH"
+                        },
+                        {
+                            "name": "CHD_CB_SCORE"
+                        },
+                        {
+                            "name": "CHD_TELEPHONE_NUMBER"
+                        },
+                        {
+                            "name": "CHD_SOC_SECURITY_NO"
+                        },
+                        {
+                            "name": "CHD_SOLICITATION_FLAG"
+                        },
+                        {
+                            "name": "CHD_SECONDARY_DATE_OF_BIRTH"
+                        },
+                        {
+                            "name": "CHD_SECONDARY_SOC_SEC_NO"
+                        },
+                        {
+                            "name": "CHD_ANNUAL_CHARGE_FLAG"
+                        },
+                        {
+                            "name": "CHD_ANNUAL_CHG_DATE"
+                        },
+                        {
+                            "name": "CHD_ANN_RATE_CASH"
+                        },
+                        {
+                            "name": "CHD_CASH_CRDT_LINE_AM"
+                        },
+                        {
+                            "name": "CHD_CASH_CREDIT_LINE_CHG_DT"
+                        },
+                        {
+                            "name": "CHD_CREDIT_LINE"
+                        },
+                        {
+                            "name": "CHD_TYPE_CRED_LINE_CHG"
+                        },
+                        {
+                            "name": "CHD_CR_LINE_DATE"
+                        },
+                        {
+                            "name": "CHD_DATE_LAST_REVIEW"
+                        },
+                        {
+                            "name": "CHD_CURR_PRICING_STRATEGY"
+                        },
+                        {
+                            "name": "CHD_CURR_PRICE_STRATEGY_DATE"
+                        },
+                        {
+                            "name": "CHD_CYCL_PRCN_PORT_ID"
+                        },
+                        {
+                            "name": "CHD_BEHAVIOR_SCORE"
+                        },
+                        {
+                            "name": "CHD_STMT_HOLD_FLAG"
+                        },
+                        {
+                            "name": "CHD_ANN_RATE_MRCH"
+                        },
+                        {
+                            "name": "CHD_REISSUE_CONTROL"
+                        },
+                        {
+                            "name": "CHD_CB_ID"
+                        },
+                        {
+                            "name": "CHD_CB_SCORE_DATE"
+                        },
+                        {
+                            "name": "CHD_CREDIT_SCORE"
+                        },
+                        {
+                            "name": "CHD_FRAUD_ASSG_STRATEGY"
+                        },
+                        {
+                            "name": "CHD_FRAUD_STRAT_CHANGE_DATE"
+                        },
+                        {
+                            "name": "CHD_FRAUD_SUSPEND_STRATEGY"
+                        },
+                        {
+                            "name": "CHD_FRAUD_SUSP_STRATEGY_DATE"
+                        },
+                        {
+                            "name": "CHD_FRAUD_SUSP_STRAT_STRT_DT"
+                        },
+                        {
+                            "name": "CHD_ACCT_TRANSFER_DATE"
+                        },
+                        {
+                            "name": "CHD_CYCLE_CODE_99"
+                        },
+                        {
+                            "name": "CHD_CORRESPOND_FLAG"
+                        },
+                        {
+                            "name": "CHD_NEW_XREF_NO_1"
+                        },
+                        {
+                            "name": "CHD_NEW_XREF_NO_2"
+                        },
+                        {
+                            "name": "CHD_DATE_LOST_STOLEN"
+                        },
+                        {
+                            "name": "CHDLS_PYMT_ONLY_AM"
+                        },
+                        {
+                            "name": "CHDLS_ADB"
+                        },
+                        {
+                            "name": "CHD_LAST_STATEMENTED_BAL"
+                        },
+                        {
+                            "name": "CHD_HIST_LS_BAL"
+                        },
+                        {
+                            "name": "CHDLS_FLAP_BALANCE"
+                        },
+                        {
+                            "name": "CHD_LAST_CALC_BONUS_AMT"
+                        },
+                        {
+                            "name": "CHD_LS_AMT_CASH_AM"
+                        },
+                        {
+                            "name": "CHD_LS_CASH_APR"
+                        },
+                        {
+                            "name": "CHDLS_TEMP_DEF_AVE_CASH"
+                        },
+                        {
+                            "name": "CHD_LS_NO_CASH"
+                        },
+                        {
+                            "name": "CHDLS_CASH_INT"
+                        },
+                        {
+                            "name": "CHDLS_ITEM_CHG"
+                        },
+                        {
+                            "name": "CHDLS_CASH_BPD"
+                        },
+                        {
+                            "name": "CHDLS_TEMP_CASH"
+                        },
+                        {
+                            "name": "CHDLS_CYC_CASH"
+                        },
+                        {
+                            "name": "CHDLS_ANNUAL_CHARGES_BILLED"
+                        },
+                        {
+                            "name": "CHDLS_MIN_CHG"
+                        },
+                        {
+                            "name": "CHDLS_MISC_CHGS"
+                        },
+                        {
+                            "name": "CHDLS_OVERLIMIT_CHG"
+                        },
+                        {
+                            "name": "CHDLS_LATE_CHRG_CNSC_CT"
+                        },
+                        {
+                            "name": "CHDLS_OVRL_CHRG_CNSC_CT"
+                        },
+                        {
+                            "name": "CHDLS_CREDIT_INT"
+                        },
+                        {
+                            "name": "CHDLS_CR_LIFE_CHG"
+                        },
+                        {
+                            "name": "CHDPS_CLI_PREMIUM_1"
+                        },
+                        {
+                            "name": "CHD_DATE_LAST_STMT"
+                        },
+                        {
+                            "name": "CHDLS_UNPD_FRGN_CHRG_AM"
+                        },
+                        {
+                            "name": "CHDLS_CASH_IPP"
+                        },
+                        {
+                            "name": "CHDLS_FLAP_INT"
+                        },
+                        {
+                            "name": "CHD_LS_MRCH_APR"
+                        },
+                        {
+                            "name": "CHDHD_LS_MDSE_ADB_AM"
+                        },
+                        {
+                            "name": "CHD_LS_NO_SALE"
+                        },
+                        {
+                            "name": "CHDLS_SALE_ITEM_CHGS"
+                        },
+                        {
+                            "name": "CHDLS_CYC_MRCH"
+                        },
+                        {
+                            "name": "CHDLS_BILLED_PAY_DUE"
+                        },
+                        {
+                            "name": "CHDLS_UNPD_OVRL_CHRG_AM"
+                        },
+                        {
+                            "name": "CHD_LS_AMT_PAYMENT"
+                        },
+                        {
+                            "name": "CHD_LS_NO_PAYMENT"
+                        },
+                        {
+                            "name": "CHD_LS_PRICING_STRATEGY"
+                        },
+                        {
+                            "name": "CHDLS_MUF_UNPD_ANNL_CHRG_AM"
+                        },
+                        {
+                            "name": "CHDLS_MUF_UNPD_LATE_CHRG_AM"
+                        },
+                        {
+                            "name": "CHDLS_MUF_UNPD_MSCL_CHRG_AM"
+                        },
+                        {
+                            "name": "CHDLS_MUF_UNPD_OVRL_CHRG_AM"
+                        },
+                        {
+                            "name": "CHDLS_REBATE_AMT"
+                        },
+                        {
+                            "name": "CHD_LS_AMT_RETURN"
+                        },
+                        {
+                            "name": "CHD_LS_NO_RETURN"
+                        },
+                        {
+                            "name": "CHD_LAST_REVOLV_AMT"
+                        },
+                        {
+                            "name": "CHD_LS_AMT_SALE_AM"
+                        },
+                        {
+                            "name": "CHD_DAYS_LAST_STMT"
+                        },
+                        {
+                            "name": "CHD_DEL_LS_NO_CYCLES"
+                        },
+                        {
+                            "name": "CHD_ANN_FEE_CHARGED"
+                        },
+                        {
+                            "name": "CHD_AVLB_CRDT_AMT"
+                        },
+                        {
+                            "name": "CHD_CURR_PRICING_PORTFOLIO"
+                        },
+                        {
+                            "name": "CHD_DEL_AMT_1"
+                        },
+                        {
+                            "name": "CHD_DEL_AMT_2"
+                        },
+                        {
+                            "name": "CHD_DEL_AMT_3"
+                        },
+                        {
+                            "name": "CHD_DEL_AMT_4"
+                        },
+                        {
+                            "name": "CHD_DEL_AMT_5"
+                        },
+                        {
+                            "name": "CHD_DEL_AMT_6"
+                        },
+                        {
+                            "name": "CHD_DEL_AMT_7"
+                        },
+                        {
+                            "name": "CHD_DEL_AMT_8"
+                        },
+                        {
+                            "name": "CHDLS_LATE_CHG"
+                        },
+                        {
+                            "name": "CHD_LATE_CHRG_RLJL_DT"
+                        },
+                        {
+                            "name": "CHD_ANN_RATE_CRDINT"
+                        },
+                        {
+                            "name": "CHD_CR_SCORE_DATE"
+                        },
+                        {
+                            "name": "CHD_CRRN_ANNL_CASH_RT"
+                        },
+                        {
+                            "name": "CHD_CRRN_ANNL_MRCH_RT"
+                        },
+                        {
+                            "name": "CHD_DATE_LAST_NONMON"
+                        },
+                        {
+                            "name": "CHD_EXPIRATION_DATE"
+                        },
+                        {
+                            "name": "CHD_PRINCIPAL_NAME"
+                        },
+                        {
+                            "name": "CHD_SPOUSE_NAME"
+                        },
+                        {
+                            "name": "CHDHD_YTD_NET_AMT_CASH"
+                        },
+                        {
+                            "name": "CHDHD_YTD_NET_AMT_PURCH"
+                        },
+                        {
+                            "name": "CHDHD_YTD_NET_NO_CASH"
+                        },
+                        {
+                            "name": "CHDHD_YTD_NET_NO_PURCH"
+                        },
+                        {
+                            "name": "CHDHD_YTD_BILLED_MRCH_INT"
+                        },
+                        {
+                            "name": "CHDHD_YTD_BILLED_CASH_INT"
+                        },
+                        {
+                            "name": "CHD_CMPN_ID"
+                        }
+                    ]
                 },
                 "output_data": {
                     "format": "CSV",
@@ -128,7 +649,147 @@
                 "input_data": {
                     "format": "CSV",
                     "delimiter": "|",
-                    "header": true
+                    "header": true,
+                    "schema": [
+                        {
+                            "name": "RDT_CHD_ACCOUNT_NUMBER"
+                        },
+                        {
+                            "name": "RTI_REG_TICKET_AUTH_AMOUNT"
+                        },
+                        {
+                            "name": "RDT_DECLINE_REASON"
+                        },
+                        {
+                            "name": "RDT_EXPN_DCLN_RESN_CD"
+                        },
+                        {
+                            "name": "RDT_POS_ENTR_MODE_CD"
+                        },
+                        {
+                            "name": "RDT_ATM_FLAG"
+                        },
+                        {
+                            "name": "RDT_CURR_MARKUP_FEE"
+                        },
+                        {
+                            "name": "RDT_TOTL_DFP_AM"
+                        },
+                        {
+                            "name": "RDT_ENTRY_REF_NUMBER"
+                        },
+                        {
+                            "name": "RDT_FLAP_PROMOTION_ID"
+                        },
+                        {
+                            "name": "RDT_FGN_TRAN_AMT"
+                        },
+                        {
+                            "name": "RDT_FRGN_CURR_CODE"
+                        },
+                        {
+                            "name": "RDT_US_EQUIV_AMT"
+                        },
+                        {
+                            "name": "RDT_DETL_ICHG_FEE_AM"
+                        },
+                        {
+                            "name": "RDT_LS_IVA_AM"
+                        },
+                        {
+                            "name": "RDT_MAIL_PHONE_IND"
+                        },
+                        {
+                            "name": "RDT_PREPAID_CARD_IND"
+                        },
+                        {
+                            "name": "RDT_MRCH_ACCOUNT_NUMBER"
+                        },
+                        {
+                            "name": "RDT_MRCH_AGENT_NO"
+                        },
+                        {
+                            "name": "RDT_MRCH_CITY"
+                        },
+                        {
+                            "name": "RDT_MRCH_ISO3_CTRY_CD"
+                        },
+                        {
+                            "name": "RDT_LOYALTY_MRCH_TYPE"
+                        },
+                        {
+                            "name": "RDT_MRCH_NAME"
+                        },
+                        {
+                            "name": "RDT_MRCH_PRIN_BANK"
+                        },
+                        {
+                            "name": "RDT_RIS_IND"
+                        },
+                        {
+                            "name": "RDT_MRCH_RIS_IND"
+                        },
+                        {
+                            "name": "RDT_MRCH_SIC_CODE"
+                        },
+                        {
+                            "name": "RDT_MRCH_STATE"
+                        },
+                        {
+                            "name": "RDT_ITEM_ADDITIONAL_AMT"
+                        },
+                        {
+                            "name": "REC_CODE_KEY"
+                        },
+                        {
+                            "name": "RDT_TRANSACTION_CODE"
+                        },
+                        {
+                            "name": "RDT_NO_POST_REASON"
+                        },
+                        {
+                            "name": "RDT_PI_TYPE_CD"
+                        },
+                        {
+                            "name": "RDT_RETAIL_FLAP_ID"
+                        },
+                        {
+                            "name": "RDT_RWRD_ID"
+                        },
+                        {
+                            "name": "RDT_TERM_ID"
+                        },
+                        {
+                            "name": "RDT_TRMN_OWNR_ID"
+                        },
+                        {
+                            "name": "RDT_TRANSACTION_AMOUNT"
+                        },
+                        {
+                            "name": "RDT_TRANSACTION_DATE"
+                        },
+                        {
+                            "name": "RDT_CENTURY_JULIAN_POST_DATE"
+                        },
+                        {
+                            "name": "RTI_REG_VISA_TID_ID"
+                        },
+                        {
+                            "name": "TKN_WLLT_ID"
+                        },
+                        {
+                            "name": "RDT_MERCHANT_DESCR"
+                        },
+                        {
+                            "name": "RDT_CARD_ACCEPTOR_CODE"
+                        },
+                        {
+                            "name": "RDT_AUTHORIZATION_NO"
+                        },
+                        {
+                            "name": "RDT_ENTERED_CHD_ACCT_NO"
+                        }
+                    ]
                 },
                 "output_data": {
                     "format": "CSV",
@@ -162,7 +823,201 @@
                 "input_data": {
                     "format": "CSV",
                     "delimiter": "|",
-                    "header": true
+                    "header": true,
+                    "schema": [
+                        {
+                            "name": "CHD_ACCOUNT_NUMBER"
+                        },
+                        {
+                            "name": "CHD_CMPN_ID"
+                        },
+                        {
+                            "name": "CHD_CUST_FLG_1"
+                        },
+                        {
+                            "name": "CHD_CUST_FLG_2"
+                        },
+                        {
+                            "name": "CHD_CUST_FLG_3"
+                        },
+                        {
+                            "name": "CHD_CUST_FLG_4"
+                        },
+                        {
+                            "name": "CHD_MISCELLANEOUS_FIELD_1"
+                        },
+                        {
+                            "name": "CHD_MISCELLANEOUS_FIELD_2"
+                        },
+                        {
+                            "name": "CHD_MISCELLANEOUS_FIELD_3"
+                        },
+                        {
+                            "name": "CHD_MISCELLANEOUS_FIELD_4"
+                        },
+                        {
+                            "name": "CHD_MISCELLANEOUS_FIELD_5"
+                        },
+                        {
+                            "name": "CHD_MISCELLANEOUS_FIELD_6"
+                        },
+                        {
+                            "name": "CHD_MISCELLANEOUS_FIELD_7"
+                        },
+                        {
+                            "name": "CHD_MISCELLANEOUS_FIELD_8"
+                        },
+                        {
+                            "name": "CHD_MISC_FIELD_9"
+                        },
+                        {
+                            "name": "CHD_MISC_FIELD_10"
+                        },
+                        {
+                            "name": "CHD_MISC_FIELD_11_TX"
+                        },
+                        {
+                            "name": "CHD_MISC_FIELD_12_TX"
+                        },
+                        {
+                            "name": "CHD_MISC_FIELD_13_TX"
+                        },
+                        {
+                            "name": "CHD_PROCESSING_LEVEL"
+                        },
+                        {
+                            "name": "CHD_SC_1"
+                        },
+                        {
+                            "name": "CHD_SC_2"
+                        },
+                        {
+                            "name": "CHD_SC_3"
+                        },
+                        {
+                            "name": "CHD_SC_4"
+                        },
+                        {
+                            "name": "CHD_SC_5"
+                        },
+                        {
+                            "name": "CHD_SC_6"
+                        },
+                        {
+                            "name": "CHD_SC_7"
+                        },
+                        {
+                            "name": "CHD_SC_8"
+                        },
+                        {
+                            "name": "CHD_UD_AD_MESSAGE_FLAG"
+                        },
+                        {
+                            "name": "CHD_UD_APPROVAL_OFFICER_CODE"
+                        },
+                        {
+                            "name": "CHD_UD_ATTRITION_INDEX"
+                        },
+                        {
+                            "name": "CHD_UD_BANK_RELATION_CODE"
+                        },
+                        {
+                            "name": "CHD_UD_FINANCIAL_INSTITUTION"
+                        },
+                        {
+                            "name": "CHD_UD_GEO_CODE"
+                        },
+                        {
+                            "name": "CHD_UD_LIFESTYLE_IND"
+                        },
+                        {
+                            "name": "CHD_UD_PRODUCT_TYPE"
+                        },
+                        {
+                            "name": "CHD_UD_PROFITABILITY_INDEX"
+                        },
+                        {
+                            "name": "CHD_UD_RISK_SCORE"
+                        },
+                        {
+                            "name": "CHD_UD_RPT1"
+                        },
+                        {
+                            "name": "CHD_UD_RPT2"
+                        },
+                        {
+                            "name": "CHD_UD_RPT3"
+                        },
+                        {
+                            "name": "CHD_UD_RPT4"
+                        },
+                        {
+                            "name": "CHD_UD_SOURCE_CODE"
+                        },
+                        {
+                            "name": "CHD_UPC_1"
+                        },
+                        {
+                            "name": "CHD_UPC_2"
+                        },
+                        {
+                            "name": "CHD_UPC_3"
+                        },
+                        {
+                            "name": "CHD_UPC_4"
+                        },
+                        {
+                            "name": "CHD_UPC_5"
+                        },
+                        {
+                            "name": "CHD_UPC_6"
+                        },
+                        {
+                            "name": "CHD_UPC_7"
+                        },
+                        {
+                            "name": "CHD_UPC_8"
+                        },
+                        {
+                            "name": "CHD_UPC_9"
+                        },
+                        {
+                            "name": "CHD_UPC_10"
+                        },
+                        {
+                            "name": "CHD_UPC_11"
+                        },
+                        {
+                            "name": "CHD_UPC_12"
+                        },
+                        {
+                            "name": "CHD_UPC_13"
+                        },
+                        {
+                            "name": "CHD_UPC_14"
+                        },
+                        {
+                            "name": "CHD_UPC_15"
+                        },
+                        {
+                            "name": "CHD_UPC_16"
+                        },
+                        {
+                            "name": "CHD_UPC_17"
+                        },
+                        {
+                            "name": "CHD_UPC_19_NR"
+                        },
+                        {
+                            "name": "CHD_UPC_20_NR"
+                        },
+                        {
+                            "name": "CHD_UPC_21_AM"
+                        },
+                        {
+                            "name": "CHD_UPC_22_NR"
+                        }
+                    ]
                 },
                 "output_data": {
                     "format": "CSV",
@@ -196,7 +1051,126 @@
                 "input_data": {
                     "format": "CSV",
                     "delimiter": "|",
-                    "header": true
+                    "header": true,
+                    "schema": [
+                        {
+                            "name": "CHD_ACCOUNT_NUMBER"
+                        },
+                        {
+                            "name": "FLAP_ID"
+                        },
+                        {
+                            "name": "FLAP_TYPE"
+                        },
+                        {
+                            "name": "FLAP_TRANSACTION_AMT"
+                        },
+                        {
+                            "name": "FLAP_TRAN_DATE"
+                        },
+                        {
+                            "name": "FLAP_EFFECTIVE_DATE"
+                        },
+                        {
+                            "name": "FLAP_DELAY_INT_END_DATE"
+                        },
+                        {
+                            "name": "FLAP_ANN_INT_RATE"
+                        },
+                        {
+                            "name": "FLAP_GOTO_APR"
+                        },
+                        {
+                            "name": "FLAP_PROMOTIONAL_ID"
+                        },
+                        {
+                            "name": "FLAP_LS_ANN_APR"
+                        },
+                        {
+                            "name": "FLAP_BLNC_TYPE_CD"
+                        },
+                        {
+                            "name": "FLAP_PB_MUF_TYPE_CD"
+                        },
+                        {
+                            "name": "FLAP_CRRN_BLNC_AM"
+                        },
+                        {
+                            "name": "FLAP_CTD_PRIN"
+                        },
+                        {
+                            "name": "FLAP_OLD_PRIN"
+                        },
+                        {
+                            "name": "FLAP_BINT"
+                        },
+                        {
+                            "name": "FLAP_CURR_UNPAID_INTSC"
+                        },
+                        {
+                            "name": "FLAP_DISPUTE_AMOUNT"
+                        },
+                        {
+                            "name": "FLAP_REPORTABLE_INT"
+                        },
+                        {
+                            "name": "FLAP_AP_UNPD_LATE_CHRG_AM"
+                        },
+                        {
+                            "name": "FLAP_AP_UNPD_MSCL_CHRG_AM"
+                        },
+                        {
+                            "name": "FLAP_AP_UNPD_ITEM_CHRG_AM"
+                        },
+                        {
+                            "name": "FLAPLS_FLAP_ADB_AM"
+                        },
+                        {
+                            "name": "FLAPLS_ACCRUED_UNBILLED_INT"
+                        },
+                        {
+                            "name": "FLAPLS_BLNC_AM"
+                        },
+                        {
+                            "name": "FLAP_PRTC_BLNC_DT"
+                        },
+                        {
+                            "name": "FLAP_VRBL_CD"
+                        },
+                        {
+                            "name": "FLAP_GOTO_VRBL_CD"
+                        },
+                        {
+                            "name": "FLAP_ORIG_ANN_INT_RATE"
+                        },
+                        {
+                            "name": "FLAP_CURR_TOTAL_DELQ"
+                        },
+                        {
+                            "name": "FLAP_ASSC_FLAP_ID"
+                        },
+                        {
+                            "name": "FLAP_PRTC_BLNC_ID"
+                        },
+                        {
+                            "name": "FLAP_PB_TRMS_EFFC_DT"
+                        },
+                        {
+                            "name": "FLAP_TERM_FREZ_DT"
+                        },
+                        {
+                            "name": "FLAP_SSPN_BASE_INT_CD"
+                        },
+                        {
+                            "name": "FLAP_LS_FRST_PERD_ADB_AM"
+                        },
+                        {
+                            "name": "FLAP_LS_FRST_PERD_APR_RT"
+                        },
+                        {
+                            "name": "FLAP_ORIG_DAILY_INT_RATE"
+                        }
+                    ]
                 },
                 "output_data": {
                     "format": "CSV",
@@ -230,7 +1204,117 @@
                 "input_data": {
                     "format": "CSV",
                     "delimiter": "|",
-                    "header": true
+                    "header": true,
+                    "schema": [
+                        {
+                            "name": "CHD_ACCOUNT_NUMBER"
+                        },
+                        {
+                            "name": "REDEEMABLE_BAL"
+                        },
+                        {
+                            "name": "CCYYMM_NEXT_DISTR"
+                        },
+                        {
+                            "name": "BON_DUE_TO_EXPIRE"
+                        },
+                        {
+                            "name": "CCYYMM_WILL_EXPIRE"
+                        },
+                        {
+                            "name": "BON_BONUS_PROGRAM"
+                        },
+                        {
+                            "name": "LS_ANNV_RWRD_AM"
+                        },
+                        {
+                            "name": "LS_ADJUST_BONUS"
+                        },
+                        {
+                            "name": "LS_BASE_ADJUST"
+                        },
+                        {
+                            "name": "LS_BASE"
+                        },
+                        {
+                            "name": "LS_EARNED_REDEEM"
+                        },
+                        {
+                            "name": "LS_ENDING_REDEEMED"
+                        },
+                        {
+                            "name": "LS_EXPIRED"
+                        },
+                        {
+                            "name": "LS_FORFEITED"
+                        },
+                        {
+                            "name": "LS_OVERAGE"
+                        },
+                        {
+                            "name": "LS_REDEEMED"
+                        },
+                        {
+                            "name": "LS_ENRL_FEE_AM"
+                        },
+                        {
+                            "name": "LS_ENRL_RWRD_AM"
+                        },
+                        {
+                            "name": "LS_INCN_RWRD_AM"
+                        },
+                        {
+                            "name": "CCYYMMDD_LS_DT"
+                        },
+                        {
+                            "name": "LS_ROLL_IN_AMT"
+                        },
+                        {
+                            "name": "LS_ROLL_OUT_AMT"
+                        },
+                        {
+                            "name": "LS_TRAD_IN_AM"
+                        },
+                        {
+                            "name": "LS_TRAD_OUT_AM"
+                        },
+                        {
+                            "name": "TOT_EARNED_REDEEM"
+                        },
+                        {
+                            "name": "TOT_REDEEMED"
+                        },
+                        {
+                            "name": "PTD_ANNV_RWRD_AM"
+                        },
+                        {
+                            "name": "BON_PTD_ENRL_FEE_AM"
+                        },
+                        {
+                            "name": "PTD_ENRL_RWRD_AM"
+                        },
+                        {
+                            "name": "PTD_INCN_RWRD_AM"
+                        },
+                        {
+                            "name": "PTD_ROLL_IN_AMT"
+                        },
+                        {
+                            "name": "PTD_ROLL_OUT_AM"
+                        },
+                        {
+                            "name": "PTD_TRAD_IN_AM"
+                        },
+                        {
+                            "name": "PTD_TRAD_OUT_AM"
+                        },
+                        {
+                            "name": "BON_TOT_EXPIRED"
+                        },
+                        {
+                            "name": "BON_TOT_FOREFEITED"
+                        }
+                    ]
                 },
                 "output_data": {
                     "format": "CSV",
@@ -276,7 +1360,189 @@
                 "input_data": {
                     "format": "CSV",
                     "delimiter": "|",
-                    "header": true
+                    "header": true,
+                    "schema": [
+                        {
+                            "name": "PINS_OUT_KEY_FULL_ACCOUNT"
+                        },
+                        {
+                            "name": "PINS_TYPE_CD"
+                        },
+                        {
+                            "name": "PINS_OUT_PI_ID"
+                        },
+                        {
+                            "name": "PINS_OUT_ASSG_CRTN_DT"
+                        },
+                        {
+                            "name": "PINS_OUT_PLST_GNRT_LAST_DT"
+                        },
+                        {
+                            "name": "PINS_OUT_PIN_LAST_CHNG_DT"
+                        },
+                        {
+                            "name": "PINS_OUT_PIN_MALR_LAST_DT"
+                        },
+                        {
+                            "name": "PINS_OUT_EXPR_DT"
+                        },
+                        {
+                            "name": "PINS_OUT_PLST_CT"
+                        },
+                        {
+                            "name": "PINS_OUT_PIN_VRFY_NR"
+                        },
+                        {
+                            "name": "PINS_OUT_PSTN_TYPE_CD"
+                        },
+                        {
+                            "name": "PINS_OUT_PIN_TRNS_FLAG_IN"
+                        },
+                        {
+                            "name": "PINS_OUT_SCRT_CD"
+                        },
+                        {
+                            "name": "PINS_OUT_PLST_TYPE_CD"
+                        },
+                        {
+                            "name": "PINS_OUT_PLST_RPLC_IN"
+                        },
+                        {
+                            "name": "PINS_OUT_PIN_PRHB_IN"
+                        },
+                        {
+                            "name": "PINS_OUT_PHTC_USE_INDC_CD"
+                        },
+                        {
+                            "name": "PINS_OUT_PRSN_EMBS_TX"
+                        },
+                        {
+                            "name": "PINS_OUT_LAST_PLST_NNMN_CD"
+                        },
+                        {
+                            "name": "PINS_OUT_LAST_PLST_NNMN_DT"
+                        },
+                        {
+                            "name": "PINS_OUT_PI_TYPE_CD"
+                        },
+                        {
+                            "name": "PINS_OUT_PLST_RPLC_DT"
+                        },
+                        {
+                            "name": "PINS_OUT_PRIR_EXPR_DT"
+                        },
+                        {
+                            "name": "PINS_OUT_PI_RPLC_SQNC_NR"
+                        },
+                        {
+                            "name": "PRST_OUT_LOST_STLN_DT"
+                        },
+                        {
+                            "name": "PRST_OUT_ACTV_CD"
+                        },
+                        {
+                            "name": "PRST_OUT_PI_STTS_CD"
+                        },
+                        {
+                            "name": "PRST_OUT_STTS_RESN_CD"
+                        },
+                        {
+                            "name": "PRST_OUT_TMPR_CD"
+                        },
+                        {
+                            "name": "PRST_OUT_PI_FRAD_STGY_DT"
+                        },
+                        {
+                            "name": "PRST_OUT_PI_FRAD_STGY_ID"
+                        },
+                        {
+                            "name": "ADST-OUT-ADDR-TYPE-CD"
+                        },
+                        {
+                            "name": "ADST-OUT-CTGR-CD"
+                        },
+                        {
+                            "name": "ADST-OUT-ADDR-FRMT-CD"
+                        },
+                        {
+                            "name": "ADST-OUT-EFFC-BEGN-DT"
+                        },
+                        {
+                            "name": "ADST-OUT-EFFC-END-DT"
+                        },
+                        {
+                            "name": "ADST-OUT-LINE-1-TX"
+                        },
+                        {
+                            "name": "ADST-OUT-LINE-2-TX"
+                        },
+                        {
+                            "name": "ADST-OUT-CITY-NM"
+                        },
+                        {
+                            "name": "ADST-OUT-SBDV-1-TX"
+                        },
+                        {
+                            "name": "ADST-OUT-PSTL-CD"
+                        },
+                        {
+                            "name": "ADST-OUT-MAIL-CD"
+                        },
+                        {
+                            "name": "ADST-OUT-MAIL-CD-FLAG-IN"
+                        },
+                        {
+                            "name": "ADST-OUT-DLVR-PONT-CD"
+                        },
+                        {
+                            "name": "ADST-OUT-VALD-ADDR-IN"
+                        },
+                        {
+                            "name": "ADST-OUT-RLTN-TYPE-CD"
+                        },
+                        {
+                            "name": "ADST-OUT-EXPR-RESN-CD"
+                        },
+                        {
+                            "name": "ADST-OUT-HSTR-RTNT-CD"
+                        },
+                        {
+                            "name": "ADST-OUT-VLDT-CD"
+                        },
+                        {
+                            "name": "ADST-OUT-FDR-STAT-CNTY-CD"
+                        },
+                        {
+                            "name": "CURL_OUT_CRBR_RPRT_CD"
+                        },
+                        {
+                            "name": "ACCB_OUT_CBCE_SPCL_CMMN_CD"
+                        },
+                        {
+                            "name": "ACCB_OUT_CBCE_CMPL_CD"
+                        },
+                        {
+                            "name": "ACCB_OUT_CBCE_FCRA_CMPL_CD"
+                        },
+                        {
+                            "name": "ACCB_OUT_CBCE_FCBA_CMPL_CD"
+                        },
+                        {
+                            "name": "CUST_OUT_CUST_NM"
+                        },
+                        {
+                            "name": "CUST_OUT_BRTH_DT"
+                        },
+                        {
+                            "name": "ALTC_OUT_ALTR_CUST_ID"
+                        },
+                        {
+                            "name": "MMBR_SQNC_NR"
+                        },
+                        {
+                            "name": "CHD_EXTERNAL_ID"
+                        }
+                    ]
                 },
                 "output_data": {
                     "format": "CSV",
