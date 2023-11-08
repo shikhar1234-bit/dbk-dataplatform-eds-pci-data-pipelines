@@ -8,7 +8,6 @@ from typing import Any, Dict
 import functions_framework
 import base64
 import logging
-import sys
 import requests
 
 storage_client = storage.Client()
