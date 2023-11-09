@@ -15,6 +15,7 @@ jobs:
     steps:     
       - name: Check if it's a release tag push
         run: |
+            echo $GITHUB_REF
             if [[ $GITHUB_REF == refs/tags/v* ]]; then
                 echo "This is a PCI release tag push."
             else
