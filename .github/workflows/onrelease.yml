@@ -2,7 +2,9 @@ name: PCI Release pipeline
 on:
     push:
       branches:
-        - "main"
+        - "stg"
+        - "prd"
+        - "qal"
 
 permissions:
   id-token: write
@@ -11,9 +13,9 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:     
-      - name: Check if it's a PCI release tag push
+      - name: Check if it's a release tag push
         run: |
-            if [[ $GITHUB_REF == refs/tags/pci-release-v* ]]; then
+            if [[ $GITHUB_REF == refs/tags/v* ]]; then
                 echo "This is a PCI release tag push."
             else
                 echo "This is not a PCI release tag push."
@@ -23,7 +25,7 @@ jobs:
       - name: Checkout the DE pipeline code 
         uses: actions/checkout@v3
 
-      - name: GCP OIDC Auth ##need to update project details
+      - name: GCP OIDC Auth
         uses: google-github-actions/auth@v1
         with:
           workload_identity_provider: 'projects/336148836355/locations/global/workloadIdentityPools/github-oidc-pool/providers/github-oidc-provider'
@@ -34,7 +36,9 @@ jobs:
 
       - name: Prepare config files
         id: prepenv
-        run: echo "environment=prd" >> $GITHUB_OUTPUT
+        run: |
+            env=$(echo ${{ github.ref }} | awk -F/ '{print $NF}')
+            echo "environment=$env" >> $GITHUB_OUTPUT
 
       - name: Import environment variables
         id: import-env
