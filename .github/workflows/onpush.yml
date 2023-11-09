@@ -1,0 +1,202 @@
+name: Deploy PCI Pipeline to Non-prod Envs
+on:
+  push:
+    branches:
+      - "dev"
+      - "qal"
+
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:     
+      - name: Checkout the DE pipeline code 
+        uses: actions/checkout@v3
+
+      - name: GCP OIDC Auth ##need to be updated
+        uses: google-github-actions/auth@v1
+        with:
+          workload_identity_provider: 'projects/336148836355/locations/global/workloadIdentityPools/github-oidc-pool/providers/github-oidc-provider'
+          service_account: 'dbk-eds-tools@dbk-eds-tools.iam.gserviceaccount.com'
+  
+      - name: gcloud Auth
+        uses: google-github-actions/setup-gcloud@v1
+
+      - name: Prepare environment
+        id: prepenv
+        run: |
+            env=$(echo ${{ github.ref }} | awk -F/ '{print $NF}')
+            echo "environment=$env" >> $GITHUB_OUTPUT
+
+      - name: Import environment variables
+        id: import-env
+        shell: bash
+        run: |
+            mkdir tmp
+            cat envvars/${{ steps.prepenv.outputs.environment }}.env | grep -v "^#" | sed '/^[[:space:]]*$/d'> tmp/.env
+            while read line; do
+                echo "$line" >> $GITHUB_ENV
+            done < tmp/.env
+
+      - name: Get changed files for cloud funtions
+        id: changed-cf
+        uses: tj-actions/changed-files@v35
+        with:
+          files: cloud_functions/**
+          dir_names: true
+          dir_names_max_depth: 2
+  
+      - name: Deploy cloud functions
+        if:  ${{ steps.changed-cf.outputs.all_changed_files != '' }}
+        run: |
+            project_id=${{ env.projectId }}
+            echo ${{ steps.changed-cf.outputs.all_changed_files }}
+            for file in ${{ steps.changed-cf.outputs.all_changed_files }};do
+              vendor=$(echo $file | awk -F/ '{print$2}')
+              if [ -d "cloud_functions/$vendor" ]; then
+                echo "Deploying cloud functions to project $project_id for $vendor"
+                gcloud functions deploy dataload_cloudfunction_$vendor --project $project_id \
+                  --source "${{ github.workspace }}/cloud_functions/$vendor/" --entry-point=main \
+                  --region=us-central1
+              fi
+            done
+
+      - name: Get changed files for containers
+        id: changed-containers
+        uses: tj-actions/changed-files@v35
+        with:
+          files: containers/**
+          dir_names: true
+          dir_names_max_depth: 2  
+  
+      - name: Authenticating docker with gcp
+        run: gcloud auth configure-docker us-central1-docker.pkg.dev --project ${{ env.projectId }} --quiet
+  
+      - name: Build and Push Docker Image
+        if: ${{ steps.changed-containers.outputs.all_changed_files }}
+        run: |
+          artifact_repo="us-central1-docker.pkg.dev/${{ env.projectId }}/dbk-pci-datapipeline"
+          for container in ${{ steps.changed-containers.outputs.all_changed_files }};do
+            echo "running for $container"
+            cd "${{ github.workspace }}/$container"
+            image_name=$(echo $container | awk -F'/' '{print $2}')
+            if [ ! -e "$PWD/Dockerfile" ] && [ ! -e "$PWD/build_docker.sh" ]; then
+              echo "Dockerfile doesn't exist, skipping."
+              continue
+            fi
+            bash build_docker.sh $image_name
+            docker tag $image_name:latest $artifact_repo/${{ steps.prepenv.outputs.environment }}/$image_name:latest
+            docker tag $image_name:latest $artifact_repo/${{ steps.prepenv.outputs.environment }}/$image_name:${GITHUB_SHA:0:7}
+
+            docker push $artifact_repo/${{ steps.prepenv.outputs.environment }}/$image_name:latest
+            docker push $artifact_repo/${{ steps.prepenv.outputs.environment }}/$image_name:${GITHUB_SHA:0:7}
+          done
+
+      - name: Get changed files for dags
+        id: changed-dags
+        uses: tj-actions/changed-files@v35
+        with:
+          files: dags/**
+          dir_names: true
+          dir_names_max_depth: 2
+
+      - name: Deploy Dags to composer
+        if:  ${{ steps.changed-dags.outputs.all_changed_files != '' }}
+        run: |
+            project_id=${{ env.projectId }}
+
+            for file in ${{ steps.changed-dags.outputs.all_changed_files }};do
+              vendor=$(echo $file | awk -F/ '{print$2}')
+              if [ -d "dags/$vendor" ]; then
+                echo "Deploying dags to project $project_id for $vendor"
+                dag_bucket=$(gcloud composer environments list --project $project_id --locations ${{ env.composerClusterLocation }} --format="get(config.dagGcsPrefix)"|xargs)
+                for bucket in $dag_bucket;do
+                  gsutil cp "${{ github.workspace }}/dags/$vendor/**" $bucket/
+                done
+              fi
+            done
+
+      - name: Get Dataproc changed files
+        id: changed-dataproc-files
+        uses: tj-actions/changed-files@v35
+        with:
+          files: |
+            commons/**
+            spark/**
+
+      - name: copy files for dataproc cluster
+        if:  ${{ steps.changed-dataproc-files.outputs.all_changed_files != '' }}
+        run: |
+            project_id=${{ env.projectId }}
+            pyspark_bucket="$project_id-us-pyspark-jobs"
+            gsutil -m cp -r commons gs://$pyspark_bucket
+            gsutil -m cp -r spark/src gs://$pyspark_bucket
+
+      - name: Get changed files for firestore config
+        id: changed-fs-config
+        uses: tj-actions/changed-files@v35
+        with:
+          files: config/firestore/**
+
+      - name: Install dependencies for firestore config update
+        if:  ${{ steps.changed-fs-config.outputs.all_changed_files != '' }}
+        run: |
+            pip3 install google-cloud-storage google-cloud-firestore
+            
+      - name: Update Firestore Config
+        if:  ${{ steps.changed-fs-config.outputs.all_changed_files != '' }}
+        run: |
+            project_id=${{ env.projectId }}
+            python3 util/push_firestore_config.py --folder_path config/firestore --gcp_project_id $project_id
+            
+      - name: Creating cluster role binding
+        run: |
+            kNamespace=dbk-eds
+            ksaName=dbk-eds-ksa
+            kClusterAdminUser=dev-admin
+            composerClusterName=cluster-a
+            composerClusterLocation=us-west2
+            gsaName=composer-gke-pod-operator
+
+            gcloud components install gke-gcloud-auth-plugin
+            export USE_GKE_GCLOUD_AUTH_PLUGIN=True
+
+            projectId=${{ env.projectId }}
+            echo $projectId
+          
+            gkeClusterName=`gcloud composer environments describe $composerClusterName --location $composerClusterLocation --project $projectId | grep gkeCluster | awk -F/ '{print substr($NF,1)}'`
+           
+            gcloud container clusters get-credentials $gkeClusterName --region $composerClusterLocation --project $projectId
+          
+            envDefaultnamespace=`kubectl get namespace | grep airflow | awk '{print $1}'`
+            echo $envDefaultnamespace
+            if gcloud iam service-accounts get-iam-policy $gsaName@$projectId.iam.gserviceaccount.com --flatten=bindings --filter=bindings.role:roles/iam.workloadIdentityUser | grep -i $kNamespace >/dev/null; then
+              echo "Service account already created"
+              
+              if kubectl get clusterrolebinding -n $kNamespace -o json | jq -e --arg kClusterAdminUser "$kClusterAdminUser" '.items[]  | select(.roleRef.name|test("cluster-admin")) | select(.metadata.name==$kClusterAdminUser)' >/dev/null; then
+                FLAG="false"
+              else 
+                FLAG="true"
+                echo "Cluster role binding doesn't exist."
+              fi
+              echo $FLAG
+              
+              if [ "$FLAG" == "true" ]; then
+                echo "creating cluster role binding"
+
+
+                if kubectl get namespace $kNamespace >/dev/null 2>&1; then
+                  echo "Namespace $kNamespace already exists. Deleting..."
+                  kubectl delete namespace "$kNamespace"
+                fi
+                kubectl create namespace $kNamespace
+                kubectl create serviceaccount $ksaName -n $kNamespace
+                kubectl annotate serviceaccount $ksaName  --namespace $kNamespace iam.gke.io/gcp-service-account=$gsaName@$projectId.iam.gserviceaccount.com 
+                kubectl create clusterrolebinding $kClusterAdminUser  --clusterrole cluster-admin --serviceaccount=$envDefaultnamespace:default --namespace=$kNamespace
+              fi
+
+            else
+              echo "Please create service account in gcp with projectIam Binding and role as workloadIdentityUser"
+            fi  

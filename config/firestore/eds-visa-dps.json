@@ -1,0 +1,784 @@
+[
+  {
+    "authorization": {
+      "pre_process_config": {},
+      "post_process_config": {
+        "obfuscate_columns": [
+          {
+            "column_name": "dps_acct_id2",
+            "type": "HASHING",
+            "details": {
+              "algorithm": "SHA-2",
+              "bit_length": 256
+            }
+          },
+          {
+            "column_name": "dps_acct_num",
+            "type": "HASHING",
+            "details": {
+              "algorithm": "SHA-2",
+              "bit_length": 256
+            }
+          },
+          {
+            "column_name": "tokn_num",
+            "type": "HASHING",
+            "details": {
+              "algorithm": "SHA-2",
+              "bit_length": 256
+            }
+          }
+        ],
+        "input_data": {
+          "format": "CSV",
+          "schema": [
+            {
+              "name": "dps_acct_id2"
+            },
+            {
+              "name": "dps_acqr_bin_ctry_cd"
+            },
+            {
+              "name": "dps_acqr_inst_id"
+            },
+            {
+              "name": "dps_msg_rsn_cd_acqr_enr"
+            },
+            {
+              "name": "dps_acqr_ntwk_id_enr"
+            },
+            {
+              "name": "sndr_ref_num"
+            },
+            {
+              "name": "dps_act_cd_enr"
+            },
+            {
+              "name": "dps_actn_rlup2_cd"
+            },
+            {
+              "name": "alp_acct_prod_id"
+            },
+            {
+              "name": "dps_advc_rvrsl_ind_enr"
+            },
+            {
+              "name": "auth_cd"
+            },
+            {
+              "name": "dps_auth_by_cd_enr"
+            },
+            {
+              "name": "dps_avs_rslt_cd_enr"
+            },
+            {
+              "name": "dps_acct_rng6"
+            },
+            {
+              "name": "bus_appln_id"
+            },
+            {
+              "name": "dps_crd_acptr_id"
+            },
+            {
+              "name": "dps_crd_exp_dt"
+            },
+            {
+              "name": "crd_id_mthd_cd"
+            },
+            {
+              "name": "dps_acct_num"
+            },
+            {
+              "name": "cp_ind"
+            },
+            {
+              "name": "cntctless_ind"
+            },
+            {
+              "name": "cros_brdr_ind"
+            },
+            {
+              "name": "crypto_prch_ind"
+            },
+            {
+              "name": "dps_cvv_rslt_cd_enr"
+            },
+            {
+              "name": "dps_cvv2_resp_typ_cd_enr"
+            },
+            {
+              "name": "dvc_prvsng_dvc_typ_cd"
+            },
+            {
+              "name": "dps_moto_eci_cd_enr"
+            },
+            {
+              "name": "eci_moto_cd_enr"
+            },
+            {
+              "name": "ec_goods_ind"
+            },
+            {
+              "name": "dps_chip_fallbk_ind"
+            },
+            {
+              "name": "trk_svc_crd_typ_cd"
+            },
+            {
+              "name": "emv_tran_ind"
+            },
+            {
+              "name": "dps_fee_pgm_cd_enr"
+            },
+            {
+              "name": "dps_dvc_form_fctr_cd_enr"
+            },
+            {
+              "name": "dps_proc_id"
+            },
+            {
+              "name": "dps_isa_ind_enr"
+            },
+            {
+              "name": "dps_issr_ntwk_id_enr"
+            },
+            {
+              "name": "dps_issr_ons_ind"
+            },
+            {
+              "name": "dps_local_tran_ts"
+            },
+            {
+              "name": "mcc_bill_pay_ind"
+            },
+            {
+              "name": "dps_mrch_catg_cd_enr"
+            },
+            {
+              "name": "dps_mrch_nm_prsd"
+            },
+            {
+              "name": "dps_mrch_ctry_cd_enr"
+            },
+            {
+              "name": "dps_mrch_dba_nm"
+            },
+            {
+              "name": "dps_mrch_descr_nm"
+            },
+            {
+              "name": "dps_mrch_nm"
+            },
+            {
+              "name": "dps_mrch_nrmlzd_nm"
+            },
+            {
+              "name": "dps_mrch_vrfcn_val_enr"
+            },
+            {
+              "name": "pin_present"
+            },
+            {
+              "name": "dps_pin_verified_enr"
+            },
+            {
+              "name": "dps_posentry_mode_cd_enr"
+            },
+            {
+              "name": "dps_pos_on_prms_ind_enr"
+            },
+            {
+              "name": "pos_pin_cpbty_cd"
+            },
+            {
+              "name": "dps_from_acct_typ_enr"
+            },
+            {
+              "name": "posterm_cpbty_cd"
+            },
+            {
+              "name": "dps_proc_ts"
+            },
+            {
+              "name": "dps_spcl_tran_cd"
+            },
+            {
+              "name": "dps_to_acct_typ_enr"
+            },
+            {
+              "name": "dps_prod_typ_cd"
+            },
+            {
+              "name": "vau_ind"
+            },
+            {
+              "name": "dps_issr_rpt_inst_id"
+            },
+            {
+              "name": "dps_ntwk_rtrvl_ref_num"
+            },
+            {
+              "name": "dps_setlmt_curr_cd_enr"
+            },
+            {
+              "name": "dps_setlmt_dt"
+            },
+            {
+              "name": "dps_stip_rsn_cd_enr"
+            },
+            {
+              "name": "dps_mrch_addr_txt"
+            },
+            {
+              "name": "dps_mrch_city"
+            },
+            {
+              "name": "dps_term_id"
+            },
+            {
+              "name": "dps_mrch_pstl_cd"
+            },
+            {
+              "name": "dps_mrch_st_cd_enr"
+            },
+            {
+              "name": "dps_mrch_st_cd"
+            },
+            {
+              "name": "tokn_asrnc_lvl_val"
+            },
+            {
+              "name": "tokn_expirn_dt"
+            },
+            {
+              "name": "tokn_num"
+            },
+            {
+              "name": "dvc_prvsng_refnc_num"
+            },
+            {
+              "name": "tokn_reqstr_id"
+            },
+            {
+              "name": "tokn_sta_cd"
+            },
+            {
+              "name": "tokn_typ_cd"
+            },
+            {
+              "name": "toknzn_ind"
+            },
+            {
+              "name": "dps_tran_clsfn_cd_enr"
+            },
+            {
+              "name": "dps_tran_clsfn_grp_cd"
+            },
+            {
+              "name": "dps_tran_curr_cd_enr"
+            },
+            {
+              "name": "dps_tran_dr_cr_ind"
+            },
+            {
+              "name": "dps_tran_id"
+            },
+            {
+              "name": "dps_tran_typ_cd_enr"
+            },
+            {
+              "name": "dps_trnsmn_ts"
+            },
+            {
+              "name": "dps_uniq_sgntr_id"
+            },
+            {
+              "name": "dps_usage_typ_cd"
+            },
+            {
+              "name": "vbv_rslt_ind"
+            },
+            {
+              "name": "trvl_cd"
+            },
+            {
+              "name": "dps_acct_id1"
+            },
+            {
+              "name": "final_auth_ind"
+            },
+            {
+              "name": "dps_mc_ris_score_val"
+            },
+            {
+              "name": "ris_rsn_cd"
+            },
+            {
+              "name": "vcas_score"
+            },
+            {
+              "name": "dps_tran_cnt"
+            },
+            {
+              "name": "dps_setlmt_amt"
+            },
+            {
+              "name": "dps_cshbk_amt"
+            },
+            {
+              "name": "dps_cshbk_cnt"
+            },
+            {
+              "name": "dps_local_tran_amt"
+            },
+            {
+              "name": "dps_srchg_amt"
+            },
+            {
+              "name": "swtch_fee_amt"
+            },
+            {
+              "name": "dps_mc_cca_fee_amt"
+            },
+            {
+              "name": "dps_fx_fee_amt"
+            },
+            {
+              "name": "issr_optnl_fee_amt"
+            },
+            {
+              "name": "dps_issr_intrchg_rvnu_fee_amt"
+            },
+            {
+              "name": "dps_issr_intrchg_expns_fee_amt"
+            },
+            {
+              "name": "net_interchange"
+            },
+            {
+              "name": "dps_acqr_ntwk_grp_id"
+            },
+            {
+              "name": "dps_issr_ntwk_grp_id"
+            },
+            {
+              "name": "dps_mrch_grp_cd"
+            },
+            {
+              "name": "mrkt_seg_id"
+            },
+            {
+              "name": "industry_id"
+            },
+            {
+              "name": "tran_band_id"
+            },
+            {
+              "name": "dps_tran_typ_pos_grp_cd"
+            }
+          ],
+          "delimiter": "|",
+          "header": false
+        },
+        "output_data": {
+          "format": "CSV",
+          "delimiter": "|",
+          "header": false,
+          "coalesce": true
+        }
+      }
+    }
+  },
+  {
+    "settlement": {
+      "pre_process_config": {},
+      "post_process_config": {
+        "obfuscate_columns": [
+          {
+            "column_name": "dps_acct_id2",
+            "type": "HASHING",
+            "details": {
+              "algorithm": "SHA-2",
+              "bit_length": 256
+            }
+          },
+          {
+            "column_name": "dps_acct_num",
+            "type": "HASHING",
+            "details": {
+              "algorithm": "SHA-2",
+              "bit_length": 256
+            }
+          },
+          {
+            "column_name": "tokn_num",
+            "type": "HASHING",
+            "details": {
+              "algorithm": "SHA-2",
+              "bit_length": 256
+            }
+          }
+        ],
+        "input_data": {
+          "format": "CSV",
+          "schema": [
+            {
+              "name": "dps_acct_id2"
+            },
+            {
+              "name": "dps_acqr_bin_ctry_cd"
+            },
+            {
+              "name": "dps_acqr_inst_id"
+            },
+            {
+              "name": "dps_msg_rsn_cd_acqr_enr"
+            },
+            {
+              "name": "dps_acqr_ntwk_id_enr"
+            },
+            {
+              "name": "sndr_ref_num"
+            },
+            {
+              "name": "dps_act_cd_enr"
+            },
+            {
+              "name": "dps_actn_rlup2_cd"
+            },
+            {
+              "name": "alp_acct_prod_id"
+            },
+            {
+              "name": "dps_advc_rvrsl_ind_enr"
+            },
+            {
+              "name": "auth_cd"
+            },
+            {
+              "name": "dps_auth_by_cd_enr"
+            },
+            {
+              "name": "dps_avs_rslt_cd_enr"
+            },
+            {
+              "name": "dps_acct_rng6"
+            },
+            {
+              "name": "bus_appln_id"
+            },
+            {
+              "name": "dps_crd_acptr_id"
+            },
+            {
+              "name": "dps_crd_exp_dt"
+            },
+            {
+              "name": "crd_id_mthd_cd"
+            },
+            {
+              "name": "dps_acct_num"
+            },
+            {
+              "name": "cp_ind"
+            },
+            {
+              "name": "cntctless_ind"
+            },
+            {
+              "name": "cros_brdr_ind"
+            },
+            {
+              "name": "crypto_prch_ind"
+            },
+            {
+              "name": "dps_cvv_rslt_cd_enr"
+            },
+            {
+              "name": "dps_cvv2_resp_typ_cd_enr"
+            },
+            {
+              "name": "dvc_prvsng_dvc_typ_cd"
+            },
+            {
+              "name": "dps_moto_eci_cd_enr"
+            },
+            {
+              "name": "eci_moto_cd_enr"
+            },
+            {
+              "name": "ec_goods_ind"
+            },
+            {
+              "name": "dps_chip_fallbk_ind"
+            },
+            {
+              "name": "trk_svc_crd_typ_cd"
+            },
+            {
+              "name": "emv_tran_ind"
+            },
+            {
+              "name": "dps_fee_pgm_cd_enr"
+            },
+            {
+              "name": "dps_dvc_form_fctr_cd_enr"
+            },
+            {
+              "name": "dps_proc_id"
+            },
+            {
+              "name": "dps_isa_ind_enr"
+            },
+            {
+              "name": "dps_issr_ntwk_id_enr"
+            },
+            {
+              "name": "dps_issr_ons_ind"
+            },
+            {
+              "name": "dps_local_tran_ts"
+            },
+            {
+              "name": "mcc_bill_pay_ind"
+            },
+            {
+              "name": "dps_mrch_catg_cd_enr"
+            },
+            {
+              "name": "dps_mrch_nm_prsd"
+            },
+            {
+              "name": "dps_mrch_ctry_cd_enr"
+            },
+            {
+              "name": "dps_mrch_dba_nm"
+            },
+            {
+              "name": "dps_mrch_descr_nm"
+            },
+            {
+              "name": "dps_mrch_nm"
+            },
+            {
+              "name": "dps_mrch_nrmlzd_nm"
+            },
+            {
+              "name": "dps_mrch_vrfcn_val_enr"
+            },
+            {
+              "name": "pin_present"
+            },
+            {
+              "name": "dps_pin_verified_enr"
+            },
+            {
+              "name": "dps_posentry_mode_cd_enr"
+            },
+            {
+              "name": "dps_pos_on_prms_ind_enr"
+            },
+            {
+              "name": "pos_pin_cpbty_cd"
+            },
+            {
+              "name": "dps_from_acct_typ_enr"
+            },
+            {
+              "name": "posterm_cpbty_cd"
+            },
+            {
+              "name": "dps_proc_ts"
+            },
+            {
+              "name": "dps_spcl_tran_cd"
+            },
+            {
+              "name": "dps_to_acct_typ_enr"
+            },
+            {
+              "name": "dps_prod_typ_cd"
+            },
+            {
+              "name": "vau_ind"
+            },
+            {
+              "name": "dps_issr_rpt_inst_id"
+            },
+            {
+              "name": "dps_ntwk_rtrvl_ref_num"
+            },
+            {
+              "name": "dps_setlmt_curr_cd_enr"
+            },
+            {
+              "name": "dps_setlmt_dt"
+            },
+            {
+              "name": "dps_stip_rsn_cd_enr"
+            },
+            {
+              "name": "dps_mrch_addr_txt"
+            },
+            {
+              "name": "dps_mrch_city"
+            },
+            {
+              "name": "dps_term_id"
+            },
+            {
+              "name": "dps_mrch_pstl_cd"
+            },
+            {
+              "name": "dps_mrch_st_cd_enr"
+            },
+            {
+              "name": "dps_mrch_st_cd"
+            },
+            {
+              "name": "tokn_asrnc_lvl_val"
+            },
+            {
+              "name": "tokn_expirn_dt"
+            },
+            {
+              "name": "tokn_num"
+            },
+            {
+              "name": "dvc_prvsng_refnc_num"
+            },
+            {
+              "name": "tokn_reqstr_id"
+            },
+            {
+              "name": "tokn_sta_cd"
+            },
+            {
+              "name": "tokn_typ_cd"
+            },
+            {
+              "name": "toknzn_ind"
+            },
+            {
+              "name": "dps_tran_clsfn_cd_enr"
+            },
+            {
+              "name": "dps_tran_clsfn_grp_cd"
+            },
+            {
+              "name": "dps_tran_curr_cd_enr"
+            },
+            {
+              "name": "dps_tran_dr_cr_ind"
+            },
+            {
+              "name": "dps_tran_id"
+            },
+            {
+              "name": "dps_tran_typ_cd_enr"
+            },
+            {
+              "name": "dps_trnsmn_ts"
+            },
+            {
+              "name": "dps_uniq_sgntr_id"
+            },
+            {
+              "name": "dps_usage_typ_cd"
+            },
+            {
+              "name": "vbv_rslt_ind"
+            },
+            {
+              "name": "trvl_cd"
+            },
+            {
+              "name": "dps_acct_id1"
+            },
+            {
+              "name": "final_auth_ind"
+            },
+            {
+              "name": "dps_mc_ris_score_val"
+            },
+            {
+              "name": "ris_rsn_cd"
+            },
+            {
+              "name": "vcas_score"
+            },
+            {
+              "name": "dps_tran_cnt"
+            },
+            {
+              "name": "dps_setlmt_amt"
+            },
+            {
+              "name": "dps_cshbk_amt"
+            },
+            {
+              "name": "dps_cshbk_cnt"
+            },
+            {
+              "name": "dps_local_tran_amt"
+            },
+            {
+              "name": "dps_srchg_amt"
+            },
+            {
+              "name": "swtch_fee_amt"
+            },
+            {
+              "name": "dps_mc_cca_fee_amt"
+            },
+            {
+              "name": "dps_fx_fee_amt"
+            },
+            {
+              "name": "issr_optnl_fee_amt"
+            },
+            {
+              "name": "dps_issr_intrchg_rvnu_fee_amt"
+            },
+            {
+              "name": "dps_issr_intrchg_expns_fee_amt"
+            },
+            {
+              "name": "net_interchange"
+            },
+            {
+              "name": "dps_acqr_ntwk_grp_id"
+            },
+            {
+              "name": "dps_issr_ntwk_grp_id"
+            },
+            {
+              "name": "dps_mrch_grp_cd"
+            },
+            {
+              "name": "mrkt_seg_id"
+            },
+            {
+              "name": "industry_id"
+            },
+            {
+              "name": "tran_band_id"
+            },
+            {
+              "name": "dps_tran_typ_pos_grp_cd"
+            }
+          ],
+          "delimiter": "|",
+          "header": false
+        },
+        "output_data": {
+          "format": "CSV",
+          "delimiter": "|",
+          "header": false,
+          "coalesce": true
+        }
+      }
+    }
+  }
+]
