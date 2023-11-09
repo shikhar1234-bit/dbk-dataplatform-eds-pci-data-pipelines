@@ -77,6 +77,22 @@
                             "algorithm": "SHA-2",
                             "bit_length": 256
                         }
+                    },
+                    {
+                        "column_name": "CHD_NEW_XREF_NO_1",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "CHD_NEW_XREF_NO_2",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
                     }
                 ],
                 "input_data": {
@@ -618,16 +634,6 @@
         "omaha_transaction": {
             "pre_process_config": {},
             "post_process_config": {
-                "cast_columns": [
-                    {
-                        "column_name": "RDT_CHD_ACCOUNT_NUMBER",
-                        "column_type": "str"
-                    },
-                    {
-                        "column_name": "RDT_MRCH_ACCOUNT_NUMBER",
-                        "column_type": "str"
-                    }
-                ],
                 "obfuscate_columns": [
                     {
                         "column_name": "RDT_CHD_ACCOUNT_NUMBER",
@@ -639,6 +645,14 @@
                     },
                     {
                         "column_name": "RDT_MRCH_ACCOUNT_NUMBER",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "RDT_ENTERED_CHD_ACCT_NO",
                         "type": "HASHING",
                         "details": {
                             "algorithm": "SHA-2",
@@ -1329,16 +1343,6 @@
         "cardholder_detail": {
             "pre_process_config": {},
             "post_process_config": {
-                "cast_columns": [
-                    {
-                        "column_name": "PINS_OUT_KEY_FULL_ACCOUNT",
-                        "column_type": "str"
-                    },
-                    {
-                        "column_name": "ALTC_OUT_ALTR_CUST_ID",
-                        "column_type": "str"
-                    }
-                ],
                 "obfuscate_columns": [
                     {
                         "column_name": "PINS_OUT_KEY_FULL_ACCOUNT",
@@ -1350,6 +1354,14 @@
                     },
                     {
                         "column_name": "ALTC_OUT_ALTR_CUST_ID",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "PINS_OUT_PI_ID",
                         "type": "HASHING",
                         "details": {
                             "algorithm": "SHA-2",
