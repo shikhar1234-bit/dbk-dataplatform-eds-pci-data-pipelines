@@ -5,6 +5,10 @@ on:
       env:
         description: "Environments - stg/prd"
         default: "dev"
+        required: true
+        options:
+          - 'stg'
+          - 'prd
 
 permissions:
   id-token: write
@@ -13,6 +17,15 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:     
+      - name: Check if it's a release tag push
+        run: |
+            echo $GITHUB_REF
+            if [[ $GITHUB_REF == refs/tags/v* ]]; then
+                echo "This is a release tag push."
+            else
+                echo "This is not a release tag push."
+                exit 1
+            fi
       - name: Checkout the DE pipeline code 
         uses: actions/checkout@v3
 
