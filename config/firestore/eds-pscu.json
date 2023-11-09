@@ -77,6 +77,22 @@
                             "algorithm": "SHA-2",
                             "bit_length": 256
                         }
+                    },
+                    {
+                        "column_name": "CHD_NEW_XREF_NO_1",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "CHD_NEW_XREF_NO_2",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
                     }
                 ],
                 "input_data": {
@@ -618,16 +634,6 @@
         "omaha_transaction": {
             "pre_process_config": {},
             "post_process_config": {
-                "cast_columns": [
-                    {
-                        "column_name": "RDT_CHD_ACCOUNT_NUMBER",
-                        "column_type": "str"
-                    },
-                    {
-                        "column_name": "RDT_MRCH_ACCOUNT_NUMBER",
-                        "column_type": "str"
-                    }
-                ],
                 "obfuscate_columns": [
                     {
                         "column_name": "RDT_CHD_ACCOUNT_NUMBER",
@@ -639,6 +645,14 @@
                     },
                     {
                         "column_name": "RDT_MRCH_ACCOUNT_NUMBER",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "RDT_ENTERED_CHD_ACCT_NO",
                         "type": "HASHING",
                         "details": {
                             "algorithm": "SHA-2",
@@ -1329,16 +1343,6 @@
         "cardholder_detail": {
             "pre_process_config": {},
             "post_process_config": {
-                "cast_columns": [
-                    {
-                        "column_name": "PINS_OUT_KEY_FULL_ACCOUNT",
-                        "column_type": "str"
-                    },
-                    {
-                        "column_name": "ALTC_OUT_ALTR_CUST_ID",
-                        "column_type": "str"
-                    }
-                ],
                 "obfuscate_columns": [
                     {
                         "column_name": "PINS_OUT_KEY_FULL_ACCOUNT",
@@ -1350,6 +1354,14 @@
                     },
                     {
                         "column_name": "ALTC_OUT_ALTR_CUST_ID",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "PINS_OUT_PI_ID",
                         "type": "HASHING",
                         "details": {
                             "algorithm": "SHA-2",
@@ -1456,61 +1468,61 @@
                             "name": "PRST_OUT_PI_FRAD_STGY_ID"
                         },
                         {
-                            "name": "ADST-OUT-ADDR-TYPE-CD"
+                            "name": "ADST_OUT_ADDR_TYPE_CD"
                         },
                         {
-                            "name": "ADST-OUT-CTGR-CD"
+                            "name": "ADST_OUT_CTGR_CD"
                         },
                         {
-                            "name": "ADST-OUT-ADDR-FRMT-CD"
+                            "name": "ADST_OUT_ADDR_FRMT_CD"
                         },
                         {
-                            "name": "ADST-OUT-EFFC-BEGN-DT"
+                            "name": "ADST_OUT_EFFC_BEGN_DT"
                         },
                         {
-                            "name": "ADST-OUT-EFFC-END-DT"
+                            "name": "ADST_OUT_EFFC_END_DT"
                         },
                         {
-                            "name": "ADST-OUT-LINE-1-TX"
+                            "name": "ADST_OUT_LINE_1_TX"
                         },
                         {
-                            "name": "ADST-OUT-LINE-2-TX"
+                            "name": "ADST_OUT_LINE_2_TX"
                         },
                         {
-                            "name": "ADST-OUT-CITY-NM"
+                            "name": "ADST_OUT_CITY_NM"
                         },
                         {
-                            "name": "ADST-OUT-SBDV-1-TX"
+                            "name": "ADST_OUT_SBDV_1_TX"
                         },
                         {
-                            "name": "ADST-OUT-PSTL-CD"
+                            "name": "ADST_OUT_PSTL_CD"
                         },
                         {
-                            "name": "ADST-OUT-MAIL-CD"
+                            "name": "ADST_OUT_MAIL_CD"
                         },
                         {
-                            "name": "ADST-OUT-MAIL-CD-FLAG-IN"
+                            "name": "ADST_OUT_MAIL_CD_FLAG_IN"
                         },
                         {
-                            "name": "ADST-OUT-DLVR-PONT-CD"
+                            "name": "ADST_OUT_DLVR_PONT_CD"
                         },
                         {
-                            "name": "ADST-OUT-VALD-ADDR-IN"
+                            "name": "ADST_OUT_VALD_ADDR_IN"
                         },
                         {
-                            "name": "ADST-OUT-RLTN-TYPE-CD"
+                            "name": "ADST_OUT_RLTN_TYPE_CD"
                         },
                         {
-                            "name": "ADST-OUT-EXPR-RESN-CD"
+                            "name": "ADST_OUT_EXPR_RESN_CD"
                         },
                         {
-                            "name": "ADST-OUT-HSTR-RTNT-CD"
+                            "name": "ADST_OUT_HSTR_RTNT_CD"
                         },
                         {
-                            "name": "ADST-OUT-VLDT-CD"
+                            "name": "ADST_OUT_VLDT_CD"
                         },
                         {
-                            "name": "ADST-OUT-FDR-STAT-CNTY-CD"
+                            "name": "ADST_OUT_FDR_STAT_CNTY_CD"
                         },
                         {
                             "name": "CURL_OUT_CRBR_RPRT_CD"
