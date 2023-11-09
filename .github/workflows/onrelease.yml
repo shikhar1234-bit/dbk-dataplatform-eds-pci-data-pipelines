@@ -1,10 +1,10 @@
 name: PCI Release pipeline
 on:
-    push:
-      branches:
-        - "stg"
-        - "prd"
-        - "qal"
+  workflow_dispatch:
+    inputs:
+      env:
+        description: "Environments - stg/prd"
+        default: "dev"
 
 permissions:
   id-token: write
@@ -28,7 +28,7 @@ jobs:
       - name: Prepare config files
         id: prepenv
         run: |
-            env=$(echo ${{ github.ref }} | awk -F/ '{print $NF}')
+            env=${{ github.event.inputs.env }}
             echo "environment=$env" >> $GITHUB_OUTPUT
 
       - name: Import environment variables
