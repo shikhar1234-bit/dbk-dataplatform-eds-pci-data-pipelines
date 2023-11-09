@@ -66,7 +66,7 @@ def update_vendor_configs(collection_ref: CollectionReference, config_data: dict
     Return:
         None
     """
-    # Iterate over each FI record in the JSON Config
+    # Iterate over each record in the JSON Config
     for record in config_data:
         # Get the document record from the JSON
         document_name = list(record.keys())[0]
