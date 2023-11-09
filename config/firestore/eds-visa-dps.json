@@ -19,6 +19,14 @@
               "algorithm": "SHA-2",
               "bit_length": 256
             }
+          },
+          {
+            "column_name": "tokn_num",
+            "type": "HASHING",
+            "details": {
+              "algorithm": "SHA-2",
+              "bit_length": 256
+            }
           }
         ],
         "input_data": {
@@ -397,6 +405,14 @@
           },
           {
             "column_name": "dps_acct_num",
+            "type": "HASHING",
+            "details": {
+              "algorithm": "SHA-2",
+              "bit_length": 256
+            }
+          },
+          {
+            "column_name": "tokn_num",
             "type": "HASHING",
             "details": {
               "algorithm": "SHA-2",

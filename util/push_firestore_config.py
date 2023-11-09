@@ -19,7 +19,7 @@ def arg_parser() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def firestore_config_update(args):
+def update_firestore_config(args):
     """
     This function read config file from GCS and update collection in Firestore
     """
@@ -65,7 +65,7 @@ def update_vendor_configs(collection_ref: CollectionReference, config_data: dict
     Return:
         None
     """
-    # Iterate over each FI record in the JSON Config
+    # Iterate over each record in the JSON Config
     for record in config_data:
         # Get the document record from the JSON
         document_name = list(record.keys())[0]
@@ -98,7 +98,7 @@ def load_config(folder_name, file_name):
 def main():
     args = vars(arg_parser())
     try:
-        firestore_config_update(args)
+        update_firestore_config(args)
     except Exception as ex:
         print("Error while handling cloud event", ex)
 
