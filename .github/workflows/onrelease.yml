@@ -3,12 +3,12 @@ on:
   workflow_dispatch:
     inputs:
       env:
-        description: "Environments - stg/prd"
-        default: "dev"
-        required: true
+        type: choice
+        description: Select the environment
+        default: "stg"
         options:
-          - 'stg'
-          - 'prd
+        - stg
+        - prd
 
 permissions:
   id-token: write
