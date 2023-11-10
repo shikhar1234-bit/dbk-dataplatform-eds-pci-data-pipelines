@@ -58,7 +58,7 @@ jobs:
         id: get-vendors-cf
         run: |
             cd ${{ github.workspace }}
-            vendor_list_cf=$(find cloud_functions -maxdepth 1 -type d ! -name cloud_functions | awk -F/ '{print$3}' |xargs)
+            vendor_list_cf=$(find cloud_functions -maxdepth 1 -type d ! -name cloud_functions | awk -F/ '{print$2}' |xargs)
             echo "vendor_list_cf=$vendor_list_cf" >> $GITHUB_OUTPUT
   
       - name: Deploy cloud functions 
@@ -107,7 +107,7 @@ jobs:
         id: get-vendors-dags
         run: |
             cd ${{ github.workspace }}
-            vendor_list_dags=$(find dags -maxdepth 1 -type d ! -name dags | awk -F/ '{print$3}' |xargs)
+            vendor_list_dags=$(find dags -maxdepth 1 -type d ! -name dags | awk -F/ '{print$2}' |xargs)
             echo "vendor_list_dags=$vendor_list_dags" >> $GITHUB_OUTPUT
 
       - name: Deploy Dags to composer
@@ -145,7 +145,7 @@ jobs:
             kNamespace=dbk-eds
             ksaName=dbk-eds-ksa
             kClusterAdminUser=dev-admin
-            composerClusterName=composer_pci_cluster_a
+            composerClusterName=${{ env.composerClusterName }}
             composerClusterLocation=${{ env.composerClusterLocation }}
             gsaName=composer-gke-pod-operator
 
