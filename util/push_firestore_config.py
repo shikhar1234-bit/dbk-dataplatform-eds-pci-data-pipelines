@@ -63,8 +63,6 @@ def update_vendor_configs(collection_ref: CollectionReference, config_data: dict
     Args:
         collection_ref: Firestore collection reference
         config_data: Dictionary object contains documents and key-value pairs of configs
-    Return:
-        None
     """
     # Iterate over each record in the JSON Config
     for record in config_data:

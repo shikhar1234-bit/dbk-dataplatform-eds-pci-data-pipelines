@@ -43,7 +43,6 @@ CLUSTER_CONFIG = dataproc.ClusterGenerator(
     idle_delete_ttl=600
 ).make()
 
-
 dag_id = "visa_dps_pci_dag"
 args = {"owner": "airflow", "retries": Variable.get("DAG_RETRIES", 7), "retry_delay": datetime.timedelta(minutes=5)}
 tags = ["pci", "visa_dps"]
@@ -59,6 +58,7 @@ dag = DAG(
 )
 dag.pool = pool  # Set the pool for the DAG
 
+
 def download_file(bucket_name, source_blob_name):
     """Download a file from Google Cloud Storage and return its content."""
     try:
@@ -68,6 +68,7 @@ def download_file(bucket_name, source_blob_name):
         return blob.download_as_text()
     except Exception as e:
         raise Exception(f"Error downloading file: {e}")
+
 
 def download_csv_and_save_to_temp_file(bucket_name, folder_path):
     # Initialize the GCS client
@@ -97,9 +98,9 @@ def download_csv_and_save_to_temp_file(bucket_name, folder_path):
     except Exception as e:
         raise Exception(f"Error downloading CSV file: {e}")
 
+
 # Define a Python function to process and push data to XCom
 def extract_header_and_trailer_records(**kwargs):
-
     bucket_name = kwargs['dag_run'].conf.get('bucket_name')
     landing_file_path = kwargs['dag_run'].conf.get('landing_file_path')
     processed_file_path = kwargs['dag_run'].conf.get('processed_file_path')
@@ -136,9 +137,9 @@ def extract_header_and_trailer_records(**kwargs):
     kwargs['ti'].xcom_push(key='headers', value=headers)
     kwargs['ti'].xcom_push(key='trailers', value=trailers)
 
+
 # Define a Python function to add header/trailer and print the modified data
 def attach_header_and_trailer_records(**kwargs):
-
     bucket_name = kwargs['dag_run'].conf.get('bucket_name')
     temp_file_path = kwargs['dag_run'].conf.get('temp_file_path')
     target_file_path = kwargs['dag_run'].conf.get('target_file_path')
@@ -164,6 +165,7 @@ def attach_header_and_trailer_records(**kwargs):
         target_blob.upload_from_string(modified_data)
     except Exception as e:
         raise Exception(f"Error uploading modified data: {e}")
+
 
 start = DummyOperator(task_id="Start", dag=dag)
 end = DummyOperator(task_id="end_task", trigger_rule=TriggerRule.ALL_SUCCESS, dag=dag)
