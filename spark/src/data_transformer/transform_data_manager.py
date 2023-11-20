@@ -104,7 +104,11 @@ class TransformDataManager:
         output_data_format = output_data.get("format")
         match output_data_format:
             case TransformDataManager.PARQUET_FORMAT:
-                dataframe.write.mode("overwrite").parquet(target_path)
+                coalesce = output_data.get("coalesce", False)
+                if coalesce:
+                    dataframe.coalesce(1).write.mode("overwrite").parquet(target_path)
+                else:
+                    dataframe.write.mode("overwrite").parquet(target_path)
             case TransformDataManager.CSV_FORMAT:
                 delimiter = output_data.get("delimiter", ",")
                 header = output_data.get("header", False)
