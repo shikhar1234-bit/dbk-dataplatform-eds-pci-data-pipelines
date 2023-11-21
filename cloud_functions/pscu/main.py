@@ -58,7 +58,8 @@ def create_config(config: Dict[str, Any], event_data: Dict[str, str]) -> None:
     file_path = event_data.get("name").split("/", 1)[1]
     config["archive_file_path"] = f"archive/{file_path}"
     config["processed_file_path"] = f"processed/{file_path}"
-    config["staging_file_path"] = f"staging/{file_path.rsplit('/', 1)[0]}"
+    staging_file_path = os.path.splitext(file_path)[0]
+    config["staging_file_path"] = f"staging/{staging_file_path}"
     config["target_file_path"] = f"target/{file_path}"
 
 
