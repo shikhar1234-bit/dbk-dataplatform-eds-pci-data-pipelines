@@ -9,15 +9,18 @@ from airflow.providers.google.cloud.operators import dataproc
 from airflow.models import Pool
 from airflow.operators.python_operator import PythonOperator
 from google.cloud import storage
+
 namespace = os.environ["K_NAMESPACE"]
 service_account_name = os.environ["KSA_NAME"]
 gcp_project_id = os.getenv("GCP_PROJECT")
 unique_cluster_name = f"dataproc-cluster-{gcp_project_id}"
 image_repo_location = os.environ["IMAGE_REPO_LOCATION"]
 cluster_region = os.environ["GCE_REGION"]
+
 # Create a pool
 pool_name = 'midas-dataproc-pool'
 pool = Pool(pool=pool_name)
+
 # this gives ability to override imnage tag from airflow variables
 try:
     tag = Variable.get("DOCKER_IMAGE_TAG")
