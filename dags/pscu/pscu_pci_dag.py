@@ -1,5 +1,6 @@
 import datetime
 import os
+import json
 from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.dummy_operator import DummyOperator
@@ -85,7 +86,7 @@ def rename_and_copy_file(**kwargs):
     bucket_name = kwargs['dag_run'].conf.get('bucket_name')
     staging_file_path = kwargs['dag_run'].conf.get('staging_file_path')
     target_file_path = kwargs['dag_run'].conf.get('target_file_path')
-    file_format = kwargs['dag_run'].conf.get('post_process_config').get('output_data').get('format')
+    file_format = json.loads(kwargs['dag_run'].conf.get('post_process_config')).get('output_data').get('format')
 
     # rename and copy  file
     try:
