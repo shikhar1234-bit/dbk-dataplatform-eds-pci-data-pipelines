@@ -58,7 +58,7 @@ start = DummyOperator(task_id="Start", dag=dag)
 end = DummyOperator(task_id="end_task", trigger_rule=TriggerRule.ALL_SUCCESS, dag=dag)
 
 
-def copy_file(bucket_name, folder_path, file_format, target_file_path):
+def copy_file(bucket_name, folder_path, target_file_path):
     # Initialize the GCS client
     try:
         storage_client = storage.Client()
@@ -71,11 +71,11 @@ def copy_file(bucket_name, folder_path, file_format, target_file_path):
 
         # List all objects in the folder
         blobs = bucket.list_blobs(prefix=folder_path)
-
-        file_extension = f".{file_format.lower()}"
+        if len(blobs) != 2:
+            raise Exception("multiple data files present in staging folder")
         # Find and download the CSV file(s) in the folder
         for source_blob in blobs:
-            if source_blob.name.endswith(file_extension):
+            if source_blob.name != success_blob.name:
                 # rename and copy file
                 bucket.copy_blob(source_blob, bucket, target_file_path)
     except Exception as e:
@@ -87,11 +87,10 @@ def rename_and_copy_file(**kwargs):
     bucket_name = kwargs['dag_run'].conf.get('bucket_name')
     staging_file_path = kwargs['dag_run'].conf.get('staging_file_path')
     target_file_path = kwargs['dag_run'].conf.get('target_file_path')
-    file_format = json.loads(kwargs['dag_run'].conf.get('post_process_config')).get('output_data').get('format')
 
     # rename and copy  file
     try:
-        copy_file(bucket_name, staging_file_path, file_format, target_file_path)
+        copy_file(bucket_name, staging_file_path, target_file_path)
     except Exception as e:
         raise Exception(f"Error uploading modified data: {e}")
 
