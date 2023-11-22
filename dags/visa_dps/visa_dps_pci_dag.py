@@ -1,6 +1,7 @@
 import datetime
 import tempfile
 import os
+import json
 from airflow import DAG
 from airflow.operators.dummy_operator import DummyOperator
 from airflow.operators.python_operator import PythonOperator
@@ -70,7 +71,7 @@ def download_file(bucket_name, source_blob_name):
         raise Exception(f"Error downloading file: {e}")
 
 
-def download_csv_and_save_to_temp_file(bucket_name, folder_path):
+def download_csv_and_save_to_temp_file(bucket_name, file_format, folder_path):
     # Initialize the GCS client
     try:
         storage_client = storage.Client()
@@ -84,19 +85,23 @@ def download_csv_and_save_to_temp_file(bucket_name, folder_path):
         # List all objects in the folder
         blobs = bucket.list_blobs(prefix=folder_path)
 
+        if len(blobs) != 2:
+            raise Exception("multiple data files present in staging folder")
+
         # Find and download the CSV file(s) in the folder
+        suffix = f".{file_format.lower()}"
         for blob in blobs:
-            if blob.name.endswith(".csv"):
+            if blob.name != success_blob.name:
                 # Create a temporary file
-                with tempfile.NamedTemporaryFile(delete=False, mode='wb', suffix=".csv") as temp_file:
+                with tempfile.NamedTemporaryFile(delete=False, mode='wb', suffix=suffix) as temp_file:
                     # Download the CSV file content and write it to the temporary file
                     blob.download_to_file(temp_file)
                 # Return the path to the temporary file
                 return temp_file.name
-        raise Exception("No CSV file found in the folder.")
+        raise Exception(f"No {file_format} file found in the folder.")
 
     except Exception as e:
-        raise Exception(f"Error downloading CSV file: {e}")
+        raise Exception(f"Error downloading {file_format} file: {e}")
 
 
 # Define a Python function to process and push data to XCom
@@ -143,12 +148,13 @@ def attach_header_and_trailer_records(**kwargs):
     bucket_name = kwargs['dag_run'].conf.get('bucket_name')
     temp_file_path = kwargs['dag_run'].conf.get('temp_file_path')
     target_file_path = kwargs['dag_run'].conf.get('target_file_path')
+    file_format = json.loads(kwargs['dag_run'].conf.get('post_process_config')).get('output_data').get('format')
 
     headers = kwargs['ti'].xcom_pull(key='headers')
     trailers = kwargs['ti'].xcom_pull(key='trailers')
 
     # Download the processed text file
-    temp_csv_file_path = download_csv_and_save_to_temp_file(bucket_name, temp_file_path)
+    temp_csv_file_path = download_csv_and_save_to_temp_file(bucket_name, file_format, temp_file_path)
 
     # Initialize an empty string for modified data
     modified_data = headers + '\n'

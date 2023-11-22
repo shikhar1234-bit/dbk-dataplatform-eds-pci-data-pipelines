@@ -19,8 +19,6 @@ datasource_names = [
     "authorization",
     "settlement"
 ]
-supported_file_extension = ['.txt', '.csv', '.parquet']
-
 
 def get_config_from_firestore(firestore_collection_name: str, firestore_document_name: str) -> Dict[str, Any]:
     """
@@ -86,13 +84,9 @@ def handler(cloud_event):
     config["bucket_name"] = bucket_name
     config["landing_file_path"] = landing_file_path
     file_path = landing_file_path.split("/", 1)[1]
-    temp_file_path = file_path
-    file_extension = os.path.splitext(temp_file_path)[1]
-    if file_extension in supported_file_extension:
-        temp_file_path = os.path.splitext(file_path)[0]
     config["archive_file_path"] = f"archive/{file_path}"
     config["processed_file_path"] = f"processed/{file_path}"
-    config["temp_file_path"] = f"temp/{temp_file_path}"
+    config["temp_file_path"] = f"temp/{file_path}"
     config["target_file_path"] = f"target/{file_path}"
     config["gcp_project_id"] = os.getenv("GCP_PROJECT_ID")
 
