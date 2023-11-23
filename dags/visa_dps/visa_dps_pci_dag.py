@@ -91,7 +91,7 @@ def download_csv_and_save_to_temp_file(bucket_name, file_format, folder_path):
         for blob in blobs:
             if blob.name == folder_path:
                 continue
-            elif blob.name != success_blob.name and blob.name.endsWith(file_extension):
+            elif blob.name != success_blob.name and blob.name.endswith(file_extension):
                 source_blob = blob
             cnt += 1
         if cnt != 2:
