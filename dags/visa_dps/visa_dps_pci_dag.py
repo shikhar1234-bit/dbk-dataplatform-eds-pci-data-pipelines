@@ -86,25 +86,24 @@ def download_csv_and_save_to_temp_file(bucket_name, file_format, folder_path):
         blobs = list(bucket.list_blobs(prefix=folder_path))
         cnt = 0
         folder_path = f"{folder_path}/"
+        file_extension = f".{file_format.lower()}"
+        source_blob = None
         for blob in blobs:
             if blob.name == folder_path:
                 continue
+            elif blob.name != success_blob.name and blob.name.endsWith(file_extension):
+                source_blob = blob
             cnt += 1
         if cnt != 2:
             raise Exception(f"{cnt} data files are present in staging folder")
 
-        # Find and download the CSV file(s) in the folder
-        suffix = f".{file_format.lower()}"
-        for blob in blobs:
-            if blob.name != success_blob.name:
-                # Create a temporary file
-                with tempfile.NamedTemporaryFile(delete=False, mode='wb', suffix=suffix) as temp_file:
-                    # Download the CSV file content and write it to the temporary file
-                    blob.download_to_file(temp_file)
-                # Return the path to the temporary file
-                return temp_file.name
-        raise Exception(f"No {file_format} file found in the folder.")
-
+        # download the data file(s) in the folder
+        # Create a temporary file
+        with tempfile.NamedTemporaryFile(delete=False, mode='wb', suffix=file_extension) as temp_file:
+            # Download the CSV file content and write it to the temporary file
+            source_blob.download_to_file(temp_file)
+        # Return the path to the temporary file
+        return temp_file.name
     except Exception as e:
         raise Exception(f"Error downloading {file_format} file: {e}")
 
