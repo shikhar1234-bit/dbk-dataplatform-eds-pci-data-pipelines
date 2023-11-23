@@ -70,8 +70,13 @@ def copy_file(bucket_name, folder_path, target_file_path):
             raise Exception("_SUCCESS file does not exist.")
 
         # List all objects in the folder
-        blobs = bucket.list_blobs(prefix=folder_path)
-        if len(list(blobs)) != 2:
+        blobs = list(bucket.list_blobs(prefix=folder_path))
+        cnt = 0
+        for blob in blobs:
+            if blob.name == os.path.join(folder_path, '/'):
+                continue
+            cnt += 1
+        if cnt != 2:
             raise Exception("multiple data files present in staging folder")
         # Find and download the CSV file(s) in the folder
         for source_blob in blobs:
