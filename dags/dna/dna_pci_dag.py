@@ -72,9 +72,9 @@ def copy_file(bucket_name, folder_path, target_file_path):
         # List all objects in the folder
         blobs = list(bucket.list_blobs(prefix=folder_path))
         cnt = 0
+        folder_path = f"{folder_path}/"
         for blob in blobs:
-            print(blob.name)
-            if blob.name == os.path.join(folder_path, '/'):
+            if blob.name == folder_path:
                 continue
             cnt += 1
         if cnt != 2:
