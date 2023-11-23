@@ -85,7 +85,7 @@ def download_csv_and_save_to_temp_file(bucket_name, file_format, folder_path):
         # List all objects in the folder
         blobs = bucket.list_blobs(prefix=folder_path)
 
-        if len(blobs) != 2:
+        if len(list(blobs)) != 2:
             raise Exception("multiple data files present in staging folder")
 
         # Find and download the CSV file(s) in the folder

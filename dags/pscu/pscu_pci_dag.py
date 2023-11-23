@@ -70,7 +70,7 @@ def copy_file(bucket_name, folder_path, target_file_path):
 
         # List all objects in the folder
         blobs = bucket.list_blobs(prefix=folder_path)
-        if len(blobs) != 2:
+        if len(list(blobs)) != 2:
             raise Exception("multiple data files present in staging folder")
         # Find and download the CSV file(s) in the folder
         for source_blob in blobs:
