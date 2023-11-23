@@ -77,7 +77,7 @@ def copy_file(bucket_name, folder_path, file_format, target_file_path):
         for blob in blobs:
             if blob.name == folder_path:
                 continue
-            elif blob.name != success_blob.name and blob.name.endsWith(file_extension):
+            elif blob.name != success_blob.name and blob.name.endswith(file_extension):
                 source_blob = blob
             cnt += 1
         if cnt != 2:
