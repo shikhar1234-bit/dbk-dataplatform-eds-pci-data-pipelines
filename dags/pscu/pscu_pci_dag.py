@@ -1,5 +1,6 @@
 import datetime
 import os
+import json
 from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.dummy_operator import DummyOperator
@@ -7,6 +8,8 @@ from airflow.providers.cncf.kubernetes.operators import kubernetes_pod as kubern
 from airflow.utils.trigger_rule import TriggerRule
 from airflow.providers.google.cloud.operators import dataproc
 from airflow.models import Pool
+from airflow.operators.python_operator import PythonOperator
+from google.cloud import storage
 
 namespace = os.environ["K_NAMESPACE"]
 service_account_name = os.environ["KSA_NAME"]
@@ -36,7 +39,6 @@ CLUSTER_CONFIG = dataproc.ClusterGenerator(
     idle_delete_ttl=600
 ).make()
 
-
 dag_id = "pscu_pci_dag"
 args = {"owner": "airflow", "retries": Variable.get("DAG_RETRIES", 7), "retry_delay": datetime.timedelta(minutes=5)}
 tags = ["midas_pipeline", "pscu_pci"]
@@ -52,6 +54,51 @@ dag = DAG(
 dag.pool = pool  # Set the pool for the DAG
 start = DummyOperator(task_id="Start", dag=dag)
 end = DummyOperator(task_id="end_task", trigger_rule=TriggerRule.ALL_SUCCESS, dag=dag)
+
+
+# download file
+def copy_file(bucket_name, folder_path, file_format, target_file_path):
+    # Initialize the GCS client
+    try:
+        storage_client = storage.Client()
+        bucket = storage_client.bucket(bucket_name)
+
+        # Check if the _SUCCESS file exists in the folder
+        success_blob = bucket.blob(f"{folder_path}/_SUCCESS")
+        if not success_blob.exists():
+            raise Exception("_SUCCESS file does not exist.")
+
+        # List all objects in the folder
+        blobs = list(bucket.list_blobs(prefix=folder_path))
+        cnt = 0
+        folder_path = f"{folder_path}/"
+        file_extension = f".{file_format.lower()}"
+        source_blob = None
+        for blob in blobs:
+            if blob.name == folder_path:
+                continue
+            elif blob.name != success_blob.name and blob.name.endswith(file_extension):
+                source_blob = blob
+            cnt += 1
+        if cnt != 2:
+            raise Exception(f"There should be only one data file in staging folder, got {cnt-1}")
+        bucket.copy_blob(source_blob, bucket, target_file_path)
+    except Exception as e:
+        raise Exception(f"Error in copying file: {e}")
+
+
+# Define a Python function to rename spark written file
+def rename_and_copy_file(**kwargs):
+    bucket_name = kwargs['dag_run'].conf.get('bucket_name')
+    staging_file_path = kwargs['dag_run'].conf.get('staging_file_path')
+    target_file_path = kwargs['dag_run'].conf.get('target_file_path')
+    file_format = json.loads(kwargs['dag_run'].conf.get('post_process_config')).get('output_data').get('format')
+    # rename and copy  file
+    try:
+        copy_file(bucket_name, staging_file_path, file_format, target_file_path)
+    except Exception as e:
+        raise Exception(f"Error uploading modified data: {e}")
+
 
 archive_image = f"{image_repo_location}/gcs_copy:{tag}"
 archive_script_path = "./src/main.py"
@@ -125,7 +172,7 @@ run_dataproc_spark = dataproc.DataprocSubmitJobOperator(
                 "--input_bucket", "{{dag_run.conf['bucket_name']}}",
                 "--input_file_path", "{{ dag_run.conf['processed_file_path']}}",
                 "--output_bucket", "{{dag_run.conf['bucket_name']}}",
-                "--output_file_path", "{{dag_run.conf['target_file_path']}}",
+                "--output_file_path", "{{dag_run.conf['staging_file_path']}}",
                 "--post_process_config", "{{dag_run.conf['post_process_config']}}",
             ]
         }
@@ -135,5 +182,11 @@ run_dataproc_spark = dataproc.DataprocSubmitJobOperator(
     project_id=gcp_project_id,
     pool=pool_name
 )
+rename_and_copy_file = PythonOperator(
+    task_id="rename_and_copy_file",
+    python_callable=rename_and_copy_file,
+    provide_context=True,
+    dag=dag,
+)
 
-start >> run_archive >> run_preprocessor >> create_dataproc_cluster >> run_dataproc_spark >> end
+start >> run_archive >> run_preprocessor >> create_dataproc_cluster >> run_dataproc_spark >> rename_and_copy_file >> end

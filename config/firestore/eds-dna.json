@@ -33,7 +33,8 @@
                 ],
                 "output_data": {
                     "format": "PARQUET",
-                    "compression": "SNAPPY"
+                    "compression": "SNAPPY",
+                    "coalesce": true
                 },
                 "input_data": {
                     "format": "PARQUET",

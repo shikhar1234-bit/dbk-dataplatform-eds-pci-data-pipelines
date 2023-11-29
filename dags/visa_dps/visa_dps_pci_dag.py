@@ -1,6 +1,7 @@
 import datetime
 import tempfile
 import os
+import json
 from airflow import DAG
 from airflow.operators.dummy_operator import DummyOperator
 from airflow.operators.python_operator import PythonOperator
@@ -43,7 +44,6 @@ CLUSTER_CONFIG = dataproc.ClusterGenerator(
     idle_delete_ttl=600
 ).make()
 
-
 dag_id = "visa_dps_pci_dag"
 args = {"owner": "airflow", "retries": Variable.get("DAG_RETRIES", 7), "retry_delay": datetime.timedelta(minutes=5)}
 tags = ["pci", "visa_dps"]
@@ -59,6 +59,7 @@ dag = DAG(
 )
 dag.pool = pool  # Set the pool for the DAG
 
+
 def download_file(bucket_name, source_blob_name):
     """Download a file from Google Cloud Storage and return its content."""
     try:
@@ -69,7 +70,8 @@ def download_file(bucket_name, source_blob_name):
     except Exception as e:
         raise Exception(f"Error downloading file: {e}")
 
-def download_csv_and_save_to_temp_file(bucket_name, folder_path):
+
+def download_csv_and_save_to_temp_file(bucket_name, file_format, folder_path):
     # Initialize the GCS client
     try:
         storage_client = storage.Client()
@@ -81,25 +83,33 @@ def download_csv_and_save_to_temp_file(bucket_name, folder_path):
             raise Exception("_SUCCESS file does not exist.")
 
         # List all objects in the folder
-        blobs = bucket.list_blobs(prefix=folder_path)
-
-        # Find and download the CSV file(s) in the folder
+        blobs = list(bucket.list_blobs(prefix=folder_path))
+        cnt = 0
+        folder_path = f"{folder_path}/"
+        file_extension = f".{file_format.lower()}"
+        source_blob = None
         for blob in blobs:
-            if blob.name.endswith(".csv"):
-                # Create a temporary file
-                with tempfile.NamedTemporaryFile(delete=False, mode='wb', suffix=".csv") as temp_file:
-                    # Download the CSV file content and write it to the temporary file
-                    blob.download_to_file(temp_file)
-                # Return the path to the temporary file
-                return temp_file.name
-        raise Exception("No CSV file found in the folder.")
+            if blob.name == folder_path:
+                continue
+            elif blob.name != success_blob.name and blob.name.endswith(file_extension):
+                source_blob = blob
+            cnt += 1
+        if cnt != 2:
+            raise Exception(f"There should be only one data file in staging folder, got {cnt-1}")
 
+        # download the data file(s) in the folder
+        # Create a temporary file
+        with tempfile.NamedTemporaryFile(delete=False, mode='wb', suffix=file_extension) as temp_file:
+            # Download the CSV file content and write it to the temporary file
+            source_blob.download_to_file(temp_file)
+        # Return the path to the temporary file
+        return temp_file.name
     except Exception as e:
-        raise Exception(f"Error downloading CSV file: {e}")
+        raise Exception(f"Error downloading {file_format} file: {e}")
+
 
 # Define a Python function to process and push data to XCom
 def extract_header_and_trailer_records(**kwargs):
-
     bucket_name = kwargs['dag_run'].conf.get('bucket_name')
     landing_file_path = kwargs['dag_run'].conf.get('landing_file_path')
     processed_file_path = kwargs['dag_run'].conf.get('processed_file_path')
@@ -136,18 +146,19 @@ def extract_header_and_trailer_records(**kwargs):
     kwargs['ti'].xcom_push(key='headers', value=headers)
     kwargs['ti'].xcom_push(key='trailers', value=trailers)
 
+
 # Define a Python function to add header/trailer and print the modified data
 def attach_header_and_trailer_records(**kwargs):
-
     bucket_name = kwargs['dag_run'].conf.get('bucket_name')
     temp_file_path = kwargs['dag_run'].conf.get('temp_file_path')
     target_file_path = kwargs['dag_run'].conf.get('target_file_path')
+    file_format = json.loads(kwargs['dag_run'].conf.get('post_process_config')).get('output_data').get('format')
 
     headers = kwargs['ti'].xcom_pull(key='headers')
     trailers = kwargs['ti'].xcom_pull(key='trailers')
 
     # Download the processed text file
-    temp_csv_file_path = download_csv_and_save_to_temp_file(bucket_name, temp_file_path)
+    temp_csv_file_path = download_csv_and_save_to_temp_file(bucket_name, file_format, temp_file_path)
 
     # Initialize an empty string for modified data
     modified_data = headers + '\n'
@@ -164,6 +175,7 @@ def attach_header_and_trailer_records(**kwargs):
         target_blob.upload_from_string(modified_data)
     except Exception as e:
         raise Exception(f"Error uploading modified data: {e}")
+
 
 start = DummyOperator(task_id="Start", dag=dag)
 end = DummyOperator(task_id="end_task", trigger_rule=TriggerRule.ALL_SUCCESS, dag=dag)
