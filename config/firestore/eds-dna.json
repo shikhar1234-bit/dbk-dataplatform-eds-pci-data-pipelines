@@ -137,5 +137,90 @@
                 }
             }
         }
+    },
+    {
+        "acctextorgid": {
+            "pre_process_config": {},
+            "post_process_config": {
+                "obfuscate_columns": [
+                    {
+                        "column_name": "EXTACCTNBR",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    }
+                ],
+                "output_data": {
+                    "format": "PARQUET",
+                    "compression": "SNAPPY",
+                    "coalesce": true
+                },
+                "input_data": {
+                    "format": "PARQUET",
+                    "schema": {
+                        "fields": [
+                            {
+                                "metadata": {},
+                                "name": "ACCTNBR",
+                                "nullable": false,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "EXTIDTYPCD",
+                                "nullable": false,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "EFFDATE",
+                                "nullable": false,
+                                "type": "timestamp"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "EXTORGNBR",
+                                "nullable": false,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "INACTIVEDATE",
+                                "nullable": true,
+                                "type": "timestamp"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "DATELASTMAINT",
+                                "nullable": false,
+                                "type": "timestamp"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "EXTAMT",
+                                "nullable": true,
+                                "type": "decimal(38,18)"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "EXTAMTEFFDATE",
+                                "nullable": true,
+                                "type": "timestamp"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "EXTACCTNBR",
+                                "nullable": false,
+                                "type": "string"
+                            }
+                        ],
+                        "type": "struct"
+                    },
+                    "compression": "SNAPPY"
+                }
+            }
+        }
     }
 ]

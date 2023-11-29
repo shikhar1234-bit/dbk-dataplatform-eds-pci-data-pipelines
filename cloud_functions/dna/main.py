@@ -18,7 +18,7 @@ handler = logging.StreamHandler()
 logger.addHandler(handler)
 
 firestore_client = firestore.Client()
-datasource_names = ["cardagreement"]
+datasource_names = ["cardagreement", "acctextorgid"]
 
 
 def get_config_from_firestore(firestore_collection_name: str, firestore_document_name: str) -> Dict[str, Any]:
