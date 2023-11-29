@@ -95,7 +95,7 @@ def download_csv_and_save_to_temp_file(bucket_name, file_format, folder_path):
                 source_blob = blob
             cnt += 1
         if cnt != 2:
-            raise Exception(f"{cnt} data files are present in staging folder")
+            raise Exception(f"There should be only one data file in staging folder, got {cnt-1}")
 
         # download the data file(s) in the folder
         # Create a temporary file
