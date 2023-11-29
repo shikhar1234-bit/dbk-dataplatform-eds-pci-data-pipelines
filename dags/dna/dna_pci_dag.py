@@ -82,7 +82,7 @@ def copy_file(bucket_name, folder_path, file_format, target_file_path):
                 source_blob = blob
             cnt += 1
         if cnt != 2:
-            raise Exception(f"{cnt} data files are present in staging folder")
+            raise Exception(f"There should be only one data file in staging folder, got {cnt-1}")
         # copy source file(s) in the folder
         bucket.copy_blob(source_blob, bucket, target_file_path)
     except Exception as e:
