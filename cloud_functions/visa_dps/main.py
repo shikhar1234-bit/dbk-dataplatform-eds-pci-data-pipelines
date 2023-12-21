@@ -86,7 +86,7 @@ def handler(cloud_event):
     file_path = landing_file_path.split("/", 1)[1]
     config["archive_file_path"] = f"archive/{file_path}"
     config["processed_file_path"] = f"processed/{file_path}"
-    config["temp_file_path"] = f"temp/{file_path}"
+    config["staging_file_path"] = f"staging/{file_path}"
     config["target_file_path"] = f"target/{file_path}"
     config["gcp_project_id"] = os.getenv("GCP_PROJECT_ID")
 

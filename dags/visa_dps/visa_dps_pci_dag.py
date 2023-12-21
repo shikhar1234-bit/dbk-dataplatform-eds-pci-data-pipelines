@@ -150,7 +150,7 @@ def extract_header_and_trailer_records(**kwargs):
 # Define a Python function to add header/trailer and print the modified data
 def attach_header_and_trailer_records(**kwargs):
     bucket_name = kwargs['dag_run'].conf.get('bucket_name')
-    temp_file_path = kwargs['dag_run'].conf.get('temp_file_path')
+    staging_file_path = kwargs['dag_run'].conf.get('staging_file_path')
     target_file_path = kwargs['dag_run'].conf.get('target_file_path')
     file_format = json.loads(kwargs['dag_run'].conf.get('post_process_config')).get('output_data').get('format')
 
@@ -158,7 +158,7 @@ def attach_header_and_trailer_records(**kwargs):
     trailers = kwargs['ti'].xcom_pull(key='trailers')
 
     # Download the processed text file
-    temp_csv_file_path = download_csv_and_save_to_temp_file(bucket_name, file_format, temp_file_path)
+    temp_csv_file_path = download_csv_and_save_to_temp_file(bucket_name, file_format, staging_file_path)
 
     # Initialize an empty string for modified data
     modified_data = headers + '\n'
@@ -234,7 +234,7 @@ run_dataproc_spark = dataproc.DataprocSubmitJobOperator(
                 "--input_bucket", "{{dag_run.conf['bucket_name']}}",
                 "--input_file_path", "{{ dag_run.conf['processed_file_path']}}",
                 "--output_bucket", "{{dag_run.conf['bucket_name']}}",
-                "--output_file_path", "{{dag_run.conf['temp_file_path']}}",
+                "--output_file_path", "{{dag_run.conf['staging_file_path']}}",
                 "--post_process_config", "{{dag_run.conf['post_process_config']}}"
             ]
         }
