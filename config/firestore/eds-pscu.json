@@ -822,7 +822,7 @@
         "logging_config": {
                 "vendor_name": "PSCU",
                 "vendor_type": "CARD PROCESSOR",
-                "component": "PCI_PIPELINE",
+                "component": "PCI_GENERIC_PIPELINE",
                 "datasource_name": "OMAHA_TRANSACTION"
             }
     },
@@ -1056,7 +1056,7 @@
         "logging_config": {
                 "vendor_name": "PSCU",
                 "vendor_type": "CARD PROCESSOR",
-                "component": "PCI_PIPELINE",
+                "component": "PCI_GENERIC_PIPELINE",
                 "datasource_name": "CARDHOLDER_USER_DEFINED"
             }
     },
@@ -1215,7 +1215,7 @@
         "logging_config": {
                 "vendor_name": "PSCU",
                 "vendor_type": "CARD PROCESSOR",
-                "component": "PCI_PIPELINE",
+                "component": "PCI_GENERIC_PIPELINE",
                 "datasource_name": "CARDHOLDER_PROMOTION"
             }
     },
@@ -1365,7 +1365,7 @@
         "logging_config": {
                 "vendor_name": "PSCU",
                 "vendor_type": "CARD PROCESSOR",
-                "component": "PCI_PIPELINE",
+                "component": "PCI_GENERIC_PIPELINE",
                 "datasource_name": "CARDHOLDER_LOYALTY"
             }
     },
@@ -1597,7 +1597,7 @@
         "logging_config": {
                 "vendor_name": "PSCU",
                 "vendor_type": "CARD PROCESSOR",
-                "component": "PCI_PIPELINE",
+                "component": "PCI_GENERIC_PIPELINE",
                 "datasource_name": "CARDHOLDER_DETAIL"
             }
     }
