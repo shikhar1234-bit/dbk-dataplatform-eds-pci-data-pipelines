@@ -139,7 +139,7 @@
             "logging_config": {
                 "vendor_name": "DNA",
                 "vendor_type": "CORE",
-                "component": "PCI_PIPELINE",
+                "component": "PCI_GENERIC_PIPELINE",
                 "datasource_name": "CARDAGREEMENT"
             }
         }
@@ -230,7 +230,7 @@
             "logging_config": {
                 "vendor_name": "DNA",
                 "vendor_type": "CORE",
-                "component": "PCI_PIPELINE",
+                "component": "PCI_GENERIC_PIPELINE",
                 "datasource_name": "ACCTEXTORGID"
             }
         }
