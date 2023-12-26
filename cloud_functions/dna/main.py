@@ -9,13 +9,22 @@ import functions_framework
 import base64
 import logging
 import requests
+import traceback
+import time
+from google.cloud import logging as cloud_logging
 
+logging_config = {}
 storage_client = storage.Client()
-
+cloud_logging_client = cloud_logging.Client()
+LOGGER_NAME = "pci-cloud-logging"
+cloud_logger = cloud_logging_client.logger(LOGGER_NAME)
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 handler = logging.StreamHandler()
 logger.addHandler(handler)
+
+SUCCESSFUL_EXECUTION = 'SUCCESSFUL_EXECUTION'
+INVALID_FILE = 'INVALID_FILE'
 
 firestore_client = firestore.Client()
 datasource_names = ["cardagreement", "acctextorgid"]
@@ -77,7 +86,7 @@ def trigger_dag(payload: Dict[str, Any]) -> requests.Response:
     return authorized_session.request("POST", api_url, timeout=90, json=payload)
 
 
-def handler(cloud_event) -> None:
+def handler(cloud_event) -> str:
     """
     This functions handles cloud events and performs necessary actions
     :param cloud_event: cloud function generated dict
@@ -91,7 +100,7 @@ def handler(cloud_event) -> None:
     if datasource_name not in datasource_names:
         logger.info("Exiting as incorrect document_name obtained %s for collection %s", datasource_name,
                     firestore_collection_name)
-        return
+        return INVALID_FILE
 
     logger.info("getting config for collection: %s, document: %s", firestore_collection_name, datasource_name)
     config = get_config_from_firestore(firestore_collection_name, datasource_name)
@@ -107,13 +116,74 @@ def handler(cloud_event) -> None:
     else:
         # raises HTTTPError exception
         response.raise_for_status()
+    return SUCCESSFUL_EXECUTION
+
+
+def log_success(time_elapsed: float):
+    cloud_logger.log_struct(
+        {
+            "workflow_identifier": logging_config.get("workflow_identifier"),
+            "status": "SUCCESS",
+            "vendor_name": logging_config.get("vendor_name"),
+            "vendor_type": logging_config.get("vendor_type"),
+            "component": logging_config.get("component"),
+            "processing_state": "DATA_PROCESSING_STRATEGY",
+            "datasource_name": logging_config.get("datasource_name"),
+            "file_path": logging_config.get("file_path"),
+            "time_taken_in_seconds": time_elapsed,
+            "details": {
+                "file_size": logging_config.get("details").get("file_size"),
+                "file_created_timestamp": logging_config.get("details").get("file_created_timestamp"),
+                "records_upserted_in_table": None,
+                "table_name": logging_config.get("details").get("table_name"),
+                "file_date": logging_config.get("details").get("file_date")
+            },
+            "error": {
+                "message": None,
+                "stacktrace": None,
+                "code": None
+            }
+        }
+    )
+
+
+def log_failure(time_elapsed: float, error: Exception):
+    cloud_logger.log_struct(
+        {
+            "workflow_identifier": logging_config.get("workflow_identifier"),
+            "status": "FAILURE",
+            "vendor_name": logging_config.get("vendor_name"),
+            "vendor_type": logging_config.get("vendor_type"),
+            "component": logging_config.get("component"),
+            "processing_state": "DATA_PROCESSING_STRATEGY",
+            "datasource_name": logging_config.get("datasource_name"),
+            "file_path": logging_config.get("file_path"),
+            "time_taken_in_seconds": time_elapsed,
+            "details": {
+                "file_size": logging_config.get("details").get("file_size"),
+                "file_created_timestamp": logging_config.get("details").get("file_created_timestamp"),
+                "records_upserted_in_table": None,
+                "table_name": logging_config.get("details").get("table_name"),
+                "file_date": logging_config.get("details").get("file_date")
+            },
+            "error": {
+                "message": f"File couldn't be copied - {error}",
+                "stacktrace": traceback.format_exc(),
+                "code": None
+            }
+        }
+    )
 
 
 @functions_framework.cloud_event
 def main(cloud_event: CloudEvent):
+    start_time = time.time()
     try:
         logger.info("event info %s", cloud_event)
-        handler(cloud_event)
+        function_execution = handler(cloud_event)
+        if function_execution is SUCCESSFUL_EXECUTION:
+            log_success(time.time() - start_time)
     except Exception as e:
+        log_failure(time.time() - start_time, e)
         logging.error("Error while handling cloud event %s", e, exc_info=True)
         raise e
