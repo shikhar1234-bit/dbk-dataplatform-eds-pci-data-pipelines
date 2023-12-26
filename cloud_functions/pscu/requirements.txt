@@ -2,3 +2,4 @@ google-auth
 google-cloud-firestore==2.11.1
 google-cloud-storage==2.7.0
 functions-framework==3.*
+google-cloud-logging==3.5.0
