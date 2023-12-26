@@ -4,7 +4,10 @@ from google.cloud import storage
 from typing import Any
 import functions_framework
 from google.cloud import logging as cloud_logging
+import traceback
+import time
 
+logging_config = {}
 storage_client = storage.Client()
 cloud_logging_client = cloud_logging.Client()
 LOGGER_NAME = "pci-cloud-logging"
@@ -14,9 +17,12 @@ logger.setLevel(logging.INFO)
 handler = logging.StreamHandler()
 logger.addHandler(handler)
 
+SUCCESSFUL_EXECUTION = 'SUCCESSFUL_EXECUTION'
+INVALID_FILE = 'INVALID_FILE'
+
 
 def copy(source_bucket_name: str, source_blob_name: str, target_bucket_name: str,
-         target_blob_name: str) -> None:
+         target_blob_name: str):
     """
     Copy the object from source bucket to destination bucket.
 
@@ -25,7 +31,6 @@ def copy(source_bucket_name: str, source_blob_name: str, target_bucket_name: str
     :param source_blob_name: Source file path
     :param target_bucket_name: Name of the destination bucket
     :param target_blob_name: Destination file path
-    :param target_project_id : Destination project id
     :return:
     """
     client = storage.Client()
@@ -37,6 +42,8 @@ def copy(source_bucket_name: str, source_blob_name: str, target_bucket_name: str
     blob_copy = source_bucket.copy_blob(source_blob, target_bucket, target_blob_name)
     logger.info("Blob %s in bucket %s copied to blob %s in bucket %s", source_blob_name, source_bucket_name,
                 blob_copy.name, target_bucket_name)
+
+    return blob_copy
 
 
 def handler(cloud_event):
@@ -59,14 +66,80 @@ def handler(cloud_event):
     output_bucket_name = f"{project_id}-us-{vendor}-data"
     output_file_path = f"landing/{fi_id}/{datasource_name}/{file_date}/{file_name}"
 
-    copy(bucket_name, landing_file_path, output_bucket_name, output_file_path)
+    blob_copy = copy(bucket_name, landing_file_path, output_bucket_name, output_file_path)
+
+    if blob_copy is not None:
+        return SUCCESSFUL_EXECUTION
+    else:
+        raise Exception(
+            f"File copying from client bucket - {bucket_name}/{landing_file_path} to vendor bucket- {output_bucket_name}/{output_file_path} failed")
+
+
+def log_success(time_elapsed: float):
+    cloud_logger.log_struct(
+        {
+            "workflow_identifier": logging_config.get("workflow_identifier"),
+            "status": "SUCCESS",
+            "vendor_name": logging_config.get("vendor_name"),
+            "vendor_type": logging_config.get("vendor_type"),
+            "component": logging_config.get("component"),
+            "processing_state": "DATA_PROCESSING_STRATEGY",
+            "datasource_name": logging_config.get("datasource_name"),
+            "file_path": logging_config.get("file_path"),
+            "time_taken_in_seconds": time_elapsed,
+            "details": {
+                "file_size": logging_config.get("details").get("file_size"),
+                "file_created_timestamp": logging_config.get("details").get("file_created_timestamp"),
+                "records_upserted_in_table": None,
+                "table_name": logging_config.get("details").get("table_name"),
+                "file_date": logging_config.get("details").get("file_date")
+            },
+            "error": {
+                "message": None,
+                "stacktrace": None,
+                "code": None
+            }
+        }
+    )
+
+
+def log_failure(time_elapsed: float, error: Exception):
+    cloud_logger.log_struct(
+        {
+            "workflow_identifier": logging_config.get("workflow_identifier"),
+            "status": "FAILURE",
+            "vendor_name": logging_config.get("vendor_name"),
+            "vendor_type": logging_config.get("vendor_type"),
+            "component": logging_config.get("component"),
+            "processing_state": "DATA_PROCESSING_STRATEGY",
+            "datasource_name": logging_config.get("datasource_name"),
+            "file_path": logging_config.get("file_path"),
+            "time_taken_in_seconds": time_elapsed,
+            "details": {
+                "file_size": logging_config.get("details").get("file_size"),
+                "file_created_timestamp": logging_config.get("details").get("file_created_timestamp"),
+                "records_upserted_in_table": None,
+                "table_name": logging_config.get("details").get("table_name"),
+                "file_date": logging_config.get("details").get("file_date")
+            },
+            "error": {
+                "message": f"File couldn't be copied - {error}",
+                "stacktrace": traceback.format_exc(),
+                "code": None
+            }
+        }
+    )
 
 
 @functions_framework.cloud_event
 def main(cloud_event) -> Any:
+    start_time = time.time()
     try:
         logger.info("event info %s", cloud_event)
-        handler(cloud_event)
+        function_execution = handler(cloud_event)
+        if function_execution is SUCCESSFUL_EXECUTION:
+            log_success(time.time() - start_time)
     except Exception as e:
+        log_failure(time.time() - start_time, e)
         logging.error("Error while handling cloud event", exc_info=True)
-        raise Exception
+        raise e

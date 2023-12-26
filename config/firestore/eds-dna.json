@@ -135,6 +135,12 @@
                     },
                     "compression": "SNAPPY"
                 }
+            },
+            "logging_config": {
+                "vendor_name": "DNA",
+                "vendor_type": "CORE",
+                "component": "PCI_PIPELINE",
+                "datasource_name": "CARDAGREEMENT"
             }
         }
     },
@@ -220,6 +226,12 @@
                     },
                     "compression": "SNAPPY"
                 }
+            },
+            "logging_config": {
+                "vendor_name": "DNA",
+                "vendor_type": "CORE",
+                "component": "PCI_PIPELINE",
+                "datasource_name": "ACCTEXTORGID"
             }
         }
     }
