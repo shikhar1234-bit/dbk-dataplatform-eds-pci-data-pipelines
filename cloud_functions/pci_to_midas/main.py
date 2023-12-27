@@ -149,7 +149,7 @@ def log_failure(time_elapsed: float, error: Exception):
             "vendor_name": logging_config.get("vendor_name"),
             "vendor_type": logging_config.get("vendor_type"),
             "component": logging_config.get("component"),
-            "processing_state": "DATA_PROCESSING_STRATEGY",
+            "processing_state": "DATA_COPYING_STRATEGY",
             "datasource_name": logging_config.get("datasource_name"),
             "file_path": logging_config.get("file_path"),
             "time_taken_in_seconds": time_elapsed,
