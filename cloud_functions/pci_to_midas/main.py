@@ -1,8 +1,8 @@
 import json
 import logging
 import time
-from typing import Any
-from google.cloud import storage
+from typing import Any, Dict
+from google.cloud import storage, firestore
 import functions_framework
 import base64
 import traceback
@@ -20,6 +20,38 @@ logger.addHandler(handler)
 
 SUCCESSFUL_EXECUTION = 'SUCCESSFUL_EXECUTION'
 INVALID_FILE = 'INVALID_FILE'
+
+firestore_client = firestore.Client()
+
+
+def get_config_from_firestore(firestore_collection_name: str, firestore_document_name: str) -> Dict[str, Any]:
+    """
+    Get and returns config stored in firestore.
+    :param firestore_collection_name: collection name where corresponding document is stored
+    :param firestore_document_name: document name where config is stored
+    :return: A dictionary object representing the configuration
+
+    """
+    config = firestore_client.collection(firestore_collection_name).document(firestore_document_name).get()
+    config_dict = config.to_dict()
+    logger.info("firestore config %s", config_dict)
+    if config_dict is None:
+        raise ValueError(
+            f"Can't find the specified firestore document {firestore_document_name} in collection {firestore_collection_name}."
+        )
+    return config_dict
+
+
+def create_config(config: Dict[str, Any], event_data: Dict[str, str]) -> None:
+    file_path = event_data.get("name").split("/", 1)[1]
+    config["logging_config"]["workflow_identifier"] = ""
+    config["logging_config"]["file_path"] = f"gs://{event_data.get('bucket')}/archive/{file_path}"
+    config["logging_config"]["details"] = {}
+    config["logging_config"]["details"]["file_size"] = event_data.get("size")
+    config["logging_config"]["details"]["file_created_timestamp"] = event_data.get("timeCreated")
+    config["logging_config"]["details"]["file_date"] = event_data.get("name").split("/")[3]
+    global logging_config
+    logging_config = config["logging_config"]
 
 
 def copy(source_bucket_name: str, source_blob_name: str, target_bucket_name: str,
@@ -70,6 +102,10 @@ def handler(cloud_event):
     target_project_name = f"dbk-eds-{fi_id}"
     output_bucket_name = f"{target_project_name}-us-{vendor}-data"
     output_file_path = f"landing/{datasource_name}/{file_date}/{file_name}"
+
+    firestore_collection_name = f"eds-{vendor}"
+    config = get_config_from_firestore(firestore_collection_name, datasource_name)
+    create_config(config, event_data)
     blob_copy = copy(bucket_name, landing_file_path, output_bucket_name, output_file_path)
 
     if blob_copy is not None:
@@ -87,15 +123,13 @@ def log_success(time_elapsed: float):
             "vendor_name": logging_config.get("vendor_name"),
             "vendor_type": logging_config.get("vendor_type"),
             "component": logging_config.get("component"),
-            "processing_state": "DATA_PROCESSING_STRATEGY",
+            "processing_state": "DATA_COPYING_STRATEGY",
             "datasource_name": logging_config.get("datasource_name"),
             "file_path": logging_config.get("file_path"),
             "time_taken_in_seconds": time_elapsed,
             "details": {
                 "file_size": logging_config.get("details").get("file_size"),
                 "file_created_timestamp": logging_config.get("details").get("file_created_timestamp"),
-                "records_upserted_in_table": None,
-                "table_name": logging_config.get("details").get("table_name"),
                 "file_date": logging_config.get("details").get("file_date")
             },
             "error": {
@@ -122,8 +156,6 @@ def log_failure(time_elapsed: float, error: Exception):
             "details": {
                 "file_size": logging_config.get("details").get("file_size"),
                 "file_created_timestamp": logging_config.get("details").get("file_created_timestamp"),
-                "records_upserted_in_table": None,
-                "table_name": logging_config.get("details").get("table_name"),
                 "file_date": logging_config.get("details").get("file_date")
             },
             "error": {

@@ -11,6 +11,7 @@ import traceback
 import time
 import functions_framework
 from google.cloud import logging as cloud_logging
+from cloudevents.http import CloudEvent
 
 logging_config = {}
 storage_client = storage.Client()
@@ -102,6 +103,14 @@ def handler(cloud_event):
     config["staging_file_path"] = f"staging/{file_path}"
     config["target_file_path"] = f"target/{file_path}"
     config["gcp_project_id"] = os.getenv("GCP_PROJECT_ID")
+    config["logging_config"]["workflow_identifier"] = ""
+    config["logging_config"]["file_path"] = f"gs://{event_data.get('bucket')}/archive/{file_path}"
+    config["logging_config"]["details"] = {}
+    config["logging_config"]["details"]["file_size"] = event_data.get("size")
+    config["logging_config"]["details"]["file_created_timestamp"] = event_data.get("timeCreated")
+    config["logging_config"]["details"]["file_date"] = event_data.get("name").split("/")[3]
+    global logging_config
+    logging_config = config["logging_config"]
 
     # Serialize the complex objects
     logger.info("serializing the complex objects in config")
@@ -134,8 +143,6 @@ def log_success(time_elapsed: float):
             "details": {
                 "file_size": logging_config.get("details").get("file_size"),
                 "file_created_timestamp": logging_config.get("details").get("file_created_timestamp"),
-                "records_upserted_in_table": None,
-                "table_name": logging_config.get("details").get("table_name"),
                 "file_date": logging_config.get("details").get("file_date")
             },
             "error": {
@@ -162,8 +169,6 @@ def log_failure(time_elapsed: float, error: Exception):
             "details": {
                 "file_size": logging_config.get("details").get("file_size"),
                 "file_created_timestamp": logging_config.get("details").get("file_created_timestamp"),
-                "records_upserted_in_table": None,
-                "table_name": logging_config.get("details").get("table_name"),
                 "file_date": logging_config.get("details").get("file_date")
             },
             "error": {
@@ -176,7 +181,7 @@ def log_failure(time_elapsed: float, error: Exception):
 
 
 @functions_framework.cloud_event
-def main(cloud_event):
+def main(cloud_event: CloudEvent):
     start_time = time.time()
     try:
         logger.info("event info %s", cloud_event)
