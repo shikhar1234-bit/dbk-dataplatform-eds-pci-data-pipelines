@@ -70,6 +70,14 @@ def create_config(config: Dict[str, Any], event_data: Dict[str, str]) -> None:
     config["processed_file_path"] = f"processed/{file_path}"
     config["staging_file_path"] = f"staging/{file_path}"
     config["target_file_path"] = f"target/{file_path}"
+    config["logging_config"]["workflow_identifier"] = ""
+    config["logging_config"]["file_path"] = f"gs://{event_data.get('bucket')}/archive/{file_path}"
+    config["logging_config"]["details"] = {}
+    config["logging_config"]["details"]["file_size"] = event_data.get("size")
+    config["logging_config"]["details"]["file_created_timestamp"] = event_data.get("timeCreated")
+    config["logging_config"]["details"]["file_date"] = event_data.get("name").split("/")[3]
+    global logging_config
+    logging_config = config["logging_config"]
 
 
 def trigger_dag(payload: Dict[str, Any]) -> requests.Response:
@@ -138,8 +146,6 @@ def log_success(time_elapsed: float):
             "details": {
                 "file_size": logging_config.get("details").get("file_size"),
                 "file_created_timestamp": logging_config.get("details").get("file_created_timestamp"),
-                "records_upserted_in_table": None,
-                "table_name": logging_config.get("details").get("table_name"),
                 "file_date": logging_config.get("details").get("file_date")
             },
             "error": {
@@ -166,8 +172,6 @@ def log_failure(time_elapsed: float, error: Exception):
             "details": {
                 "file_size": logging_config.get("details").get("file_size"),
                 "file_created_timestamp": logging_config.get("details").get("file_created_timestamp"),
-                "records_upserted_in_table": None,
-                "table_name": logging_config.get("details").get("table_name"),
                 "file_date": logging_config.get("details").get("file_date")
             },
             "error": {

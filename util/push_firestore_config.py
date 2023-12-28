@@ -87,6 +87,7 @@ def load_config(folder_name, file_name):
         file_name Config file name
     Returns:
         A dict which has config information
+
     """
     file_path = os.path.join(folder_name, file_name)
     config_data = json.load(open(file_path))
