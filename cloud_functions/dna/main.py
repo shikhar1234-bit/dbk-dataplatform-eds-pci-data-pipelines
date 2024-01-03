@@ -91,7 +91,7 @@ def trigger_dag(payload: Dict[str, Any]) -> requests.Response:
     api_url = f"{airflow_uri}/{endpoint}"
     authorized_session = AuthorizedSession(credentials)
     logger.info("api url %s", api_url)
-    return authorized_session.request("POST", api_url, timeout=90, json=payload)
+    return authorized_session.request("POST", api_url, timeout=180, json=payload)
 
 
 def handler(cloud_event) -> str:
