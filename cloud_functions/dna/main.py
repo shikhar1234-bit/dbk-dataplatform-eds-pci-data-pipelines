@@ -60,7 +60,9 @@ def serialize_complex_objects(config: Dict[str, Any]) -> None:
 
 
 def create_config(config: Dict[str, Any], event_data: Dict[str, str]) -> None:
-    config["bucket_name"] = event_data.get("bucket")
+    bucket_name = event_data.get("bucket")
+    config["bucket_name"] = bucket_name
+    config["target_bucket_name"] = f"{bucket_name}-obfuscated"
     config["landing_file_path"] = event_data.get("name")
     file_path = event_data.get("name").split("/", 1)[1]
     config["archive_file_path"] = f"archive/{file_path}"

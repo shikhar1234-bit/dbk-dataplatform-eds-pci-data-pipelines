@@ -174,7 +174,7 @@ run_dataproc_spark = dataproc.DataprocSubmitJobOperator(
             'args': [
                 "--input_bucket", "{{dag_run.conf['bucket_name']}}",
                 "--input_file_path", "{{ dag_run.conf['processed_file_path']}}",
-                "--output_bucket", "{{dag_run.conf['bucket_name']}}",
+                "--output_bucket", "{{dag_run.conf['target_bucket_name']}}",
                 "--output_file_path", "{{dag_run.conf['staging_file_path']}}",
                 "--post_process_config", "{{dag_run.conf['post_process_config']}}",
             ]

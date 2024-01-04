@@ -57,19 +57,19 @@ end = DummyOperator(task_id="end_task", trigger_rule=TriggerRule.ALL_SUCCESS, da
 
 
 # download file
-def copy_file(bucket_name, folder_path, file_format, target_file_path):
+def copy_file(source_bucket_name, folder_path, file_format, target_bucket_name, target_file_path):
     # Initialize the GCS client
     try:
         storage_client = storage.Client()
-        bucket = storage_client.bucket(bucket_name)
-
+        source_bucket = storage_client.bucket(source_bucket_name)
+        target_bucket = storage_client.bucket(target_bucket_name)
         # Check if the _SUCCESS file exists in the folder
-        success_blob = bucket.blob(f"{folder_path}/_SUCCESS")
+        success_blob = source_bucket.blob(f"{folder_path}/_SUCCESS")
         if not success_blob.exists():
             raise Exception("_SUCCESS file does not exist.")
 
         # List all objects in the folder
-        blobs = list(bucket.list_blobs(prefix=folder_path))
+        blobs = list(source_bucket.list_blobs(prefix=folder_path))
         cnt = 0
         folder_path = f"{folder_path}/"
         file_extension = f".{file_format.lower()}"
@@ -82,20 +82,21 @@ def copy_file(bucket_name, folder_path, file_format, target_file_path):
             cnt += 1
         if cnt != 2:
             raise Exception(f"There should be only one data file in staging folder, got {cnt-1}")
-        bucket.copy_blob(source_blob, bucket, target_file_path)
+        source_bucket.copy_blob(source_blob, target_bucket, target_file_path)
     except Exception as e:
         raise Exception(f"Error in copying file: {e}")
 
 
 # Define a Python function to rename spark written file
 def rename_and_copy_file(**kwargs):
-    bucket_name = kwargs['dag_run'].conf.get('bucket_name')
+    source_bucket_name = kwargs['dag_run'].conf.get('bucket_name')
     staging_file_path = kwargs['dag_run'].conf.get('staging_file_path')
+    target_bucket_name = kwargs['dag_run'].conf.get('target_bucket_name')
     target_file_path = kwargs['dag_run'].conf.get('target_file_path')
     file_format = json.loads(kwargs['dag_run'].conf.get('post_process_config')).get('output_data').get('format')
     # rename and copy  file
     try:
-        copy_file(bucket_name, staging_file_path, file_format, target_file_path)
+        copy_file(source_bucket_name, staging_file_path, file_format, target_bucket_name, target_file_path)
     except Exception as e:
         raise Exception(f"Error uploading modified data: {e}")
 
