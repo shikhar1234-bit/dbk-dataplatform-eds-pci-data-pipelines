@@ -82,7 +82,7 @@ def serialize_complex_objects(config: Dict[str, Any]) -> None:
 
 
 def handler(cloud_event):
-    event_data = json.loads(base64.b64decode(cloud_event["data"]).decode("utf-8"))
+    event_data = json.loads(base64.b64decode(cloud_event.data["message"]["data"]).decode("utf-8"))
     logger.info("Event message data - %s ", event_data)
     bucket_name = event_data["bucket"]
     landing_file_path = event_data["name"]
