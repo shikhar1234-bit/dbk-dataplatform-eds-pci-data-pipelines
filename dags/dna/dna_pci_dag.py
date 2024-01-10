@@ -91,7 +91,7 @@ def copy_file(bucket_name, folder_path, file_format, target_file_path):
 
 # Define a Python function to rename spark written file
 def rename_and_copy_file(**kwargs):
-    bucket_name = kwargs['dag_run'].conf.get('bucket_name')
+    bucket_name = kwargs['dag_run'].conf.get('target_bucket_name')
     staging_file_path = kwargs['dag_run'].conf.get('staging_file_path')
     target_file_path = kwargs['dag_run'].conf.get('target_file_path')
     file_format = json.loads(kwargs['dag_run'].conf.get('post_process_config')).get('output_data').get('format')
