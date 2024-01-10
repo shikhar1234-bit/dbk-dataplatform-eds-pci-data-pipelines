@@ -149,7 +149,8 @@ def extract_header_and_trailer_records(**kwargs):
 
 # Define a Python function to add header/trailer and print the modified data
 def attach_header_and_trailer_records(**kwargs):
-    bucket_name = kwargs['dag_run'].conf.get('bucket_name')
+    source_bucket_name = kwargs['dag_run'].conf.get('bucket_name')
+    target_bucket_name = kwargs['dag_run'].conf.get('target_bucket_name')
     staging_file_path = kwargs['dag_run'].conf.get('staging_file_path')
     target_file_path = kwargs['dag_run'].conf.get('target_file_path')
     file_format = json.loads(kwargs['dag_run'].conf.get('post_process_config')).get('output_data').get('format')
@@ -158,7 +159,7 @@ def attach_header_and_trailer_records(**kwargs):
     trailers = kwargs['ti'].xcom_pull(key='trailers')
 
     # Download the processed text file
-    temp_csv_file_path = download_csv_and_save_to_temp_file(bucket_name, file_format, staging_file_path)
+    temp_csv_file_path = download_csv_and_save_to_temp_file(source_bucket_name, file_format, staging_file_path)
 
     # Initialize an empty string for modified data
     modified_data = headers + '\n'
@@ -170,7 +171,7 @@ def attach_header_and_trailer_records(**kwargs):
 
     modified_data += trailers
 
-    target_blob = storage.Client().bucket(bucket_name).blob(target_file_path)
+    target_blob = storage.Client().bucket(target_bucket_name).blob(target_file_path)
     try:
         target_blob.upload_from_string(modified_data)
     except Exception as e:

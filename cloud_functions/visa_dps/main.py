@@ -66,7 +66,7 @@ def trigger_dag(payload: Dict[str, Any]) -> google.auth.transport.Response:
     api_url = f"{airflow_uri}/{endpoint}"
     authorized_session = AuthorizedSession(credentials)
     logger.info("api url %s", api_url)
-    return authorized_session.request("POST", api_url, timeout=90, json=payload)
+    return authorized_session.request("POST", api_url, timeout=180, json=payload)
 
 
 def serialize_complex_objects(config: Dict[str, Any]) -> None:
@@ -96,6 +96,7 @@ def handler(cloud_event):
                 datasource_name)
     config = get_config_from_firestore(firestore_collection_name, datasource_name)
     config["bucket_name"] = bucket_name
+    config["target_bucket_name"] = f"{bucket_name}-obfuscated"
     config["landing_file_path"] = landing_file_path
     file_path = landing_file_path.split("/", 1)[1]
     config["archive_file_path"] = f"archive/{file_path}"
