@@ -6,6 +6,8 @@ import functions_framework
 from google.cloud import logging as cloud_logging
 import traceback
 import time
+import base64
+import json
 
 logging_config = {}
 storage_client = storage.Client()
@@ -80,13 +82,13 @@ def copy(source_bucket_name: str, source_blob_name: str, target_bucket_name: str
 
 def handler(cloud_event):
     """
-    This functions handles cloud events and performs neccessary actions
+    This functions handles cloud events and performs necessary actions
     :param cloud_event: cloud function generated dict
     :return: string response
     
     """
 
-    event_data = cloud_event.data
+    event_data = json.loads(base64.b64decode(cloud_event.data["message"]["data"]).decode("utf-8"))
     bucket_name = event_data["bucket"]
     landing_file_path = event_data["name"]
     file_name = landing_file_path.split("/")[-1]
