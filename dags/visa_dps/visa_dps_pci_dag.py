@@ -149,7 +149,7 @@ def extract_header_and_trailer_records(**kwargs):
 
 # Define a Python function to add header/trailer and print the modified data
 def attach_header_and_trailer_records(**kwargs):
-    source_bucket_name = kwargs['dag_run'].conf.get('bucket_name')
+    source_bucket_name = kwargs['dag_run'].conf.get('target_bucket_name')
     target_bucket_name = kwargs['dag_run'].conf.get('target_bucket_name')
     staging_file_path = kwargs['dag_run'].conf.get('staging_file_path')
     target_file_path = kwargs['dag_run'].conf.get('target_file_path')
@@ -234,7 +234,7 @@ run_dataproc_spark = dataproc.DataprocSubmitJobOperator(
             'args': [
                 "--input_bucket", "{{dag_run.conf['bucket_name']}}",
                 "--input_file_path", "{{ dag_run.conf['processed_file_path']}}",
-                "--output_bucket", "{{dag_run.conf['bucket_name']}}",
+                "--output_bucket", "{{dag_run.conf['target_bucket_name']}}",
                 "--output_file_path", "{{dag_run.conf['staging_file_path']}}",
                 "--post_process_config", "{{dag_run.conf['post_process_config']}}"
             ]
