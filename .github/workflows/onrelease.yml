@@ -67,10 +67,12 @@ jobs:
 
             for vendor in ${{ steps.get-vendors-cf.outputs.vendor_list_cf }};do
               if [ -d "cloud_functions/$vendor" ]; then
+                cp -r "${{ github.workspace }}/cloud_functions/commons" "${{ github.workspace }}/cloud_functions/$vendor"
                 echo "Deploying cloud functions to project $project_id for $vendor"
                 gcloud functions deploy dataload_cloudfunction_$vendor --project $project_id \
                   --source "${{ github.workspace }}/cloud_functions/$vendor/" --entry-point=main \
                   --region=us-central1
+                rm -rf "${{ github.workspace }}/cloud_functions/$vendor/commons"  
               fi
             done
   
@@ -113,16 +115,21 @@ jobs:
       - name: Deploy Dags to composer
         run: |
             project_id=${{ env.projectId }}
-
+            dag_bucket=$(gcloud composer environments list --project $project_id --locations ${{ env.composerClusterLocation }} --format="get(config.dagGcsPrefix)"|xargs)
             for vendor in ${{ steps.get-vendors-dags.outputs.vendor_list_dags }};do
               if [ -d "dags/$vendor" ]; then
                 echo "Deploying dags to project $project_id for $vendor"
-                dag_bucket=$(gcloud composer environments list --project $project_id --locations ${{ env.composerClusterLocation }} --format="get(config.dagGcsPrefix)"|xargs)
                 for bucket in $dag_bucket;do
                   gsutil cp "${{ github.workspace }}/dags/$vendor/**" $bucket/
                 done
               fi
             done
+            echo "Deploying dags/commons directory to project $project_id"
+            gsutil cp -r "${{ github.workspace }}/dags/commons" $dag_bucket
+            echo "Done copying the common code dag"
+            echo "Deploy utilities Dag to composer bucket dags folder"
+            gsutil cp -r "${{ github.workspace }}/dags/utils/**" $dag_bucket
+            echo "Done copying the utilities dag"
             
       - name: copy files for dataproc cluster
         run: |
