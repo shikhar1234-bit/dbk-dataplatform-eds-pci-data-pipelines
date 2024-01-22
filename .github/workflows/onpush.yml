@@ -4,6 +4,7 @@ on:
     branches:
       - "dev"
       - "qal"
+      - "feature/dev-readme"
 
 permissions:
   id-token: write
