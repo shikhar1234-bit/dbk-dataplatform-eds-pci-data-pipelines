@@ -106,6 +106,9 @@ def handler(cloud_event):
     firestore_collection_name = f"eds-{vendor}"
     config = get_config_from_firestore(firestore_collection_name, datasource_name)
     create_config(config, event_data)
+    #dbk-eds-pci-dev-e012-us-dna-data/target/cardagreement/2024-01-01
+    bucket_name = 'dbk-eds-pci-dev-e012-us-dna-data'
+    landing_file_path = 'target/cardagreement/2024-01-01/CARDAGREEMENT.parquet'
     blob_copy = copy(bucket_name, landing_file_path, output_bucket_name, output_file_path)
 
     if blob_copy is not None:
