@@ -119,7 +119,7 @@ jobs:
             for vendor in ${{ steps.get-vendors-dags.outputs.vendor_list_dags }};do
               if [ -d "dags/$vendor" ]; then
                 echo "Deploying dags to project $project_id for $vendor"
-                gsutil cp "${{ github.workspace }}/dags/$vendor/**" $bucket/
+                gsutil cp "${{ github.workspace }}/dags/$vendor/**" $dag_bucket/
               fi
             done
             
