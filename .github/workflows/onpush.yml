@@ -53,9 +53,9 @@ jobs:
         run: |
             project_id=${{ env.projectId }}
 
-            for file in ${{ steps.changed-cf.outputs.all_changed_files }};do
-              vendor=$(echo $file | awk -F/ '{print$2}')
-              if [ -d "cloud_functions/$vendor" ]; then
+            for file in ./cloud_functions/*; do
+              vendor=$(echo $file | awk -F/ '{print $3}')
+              if [ -d "cloud_functions/$vendor" ] && [ "$vendor" != "commons" ]; then
                 cp -r "${{ github.workspace }}/cloud_functions/commons" "${{ github.workspace }}/cloud_functions/$vendor"
                 echo "Deploying cloud functions to project $project_id for $vendor"
                 gcloud functions deploy dataload_cloudfunction_$vendor --project $project_id \
@@ -114,17 +114,9 @@ jobs:
               vendor=$(echo $file | awk -F/ '{print$2}')
               if [ -d "dags/$vendor" ]; then
                 echo "Deploying dags to project $project_id for $vendor"
-                for bucket in $dag_bucket;do
-                  gsutil cp "${{ github.workspace }}/dags/$vendor/**" $bucket/
-                done
+                gsutil cp "${{ github.workspace }}/dags/$vendor/**" $bucket/
               fi
             done
-            echo "Deploying dags/commons directory to project $project_id"
-            gsutil cp -r "${{ github.workspace }}/dags/commons" $dag_bucket
-            echo "Done copying the common code dag"
-            echo "Deploy utilities Dag to composer bucket dags folder"
-            gsutil cp -r "${{ github.workspace }}/dags/utils/**" $dag_bucket
-            echo "Done copying the utilities dag"
 
       - name: Get Dataproc changed files
         id: changed-dataproc-files
