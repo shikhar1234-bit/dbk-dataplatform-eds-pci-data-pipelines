@@ -4,7 +4,6 @@ import os
 
 log = logger.get_logger(__name__)
 
-
 class GCPStorageManager:
     """
     A class to manage gcs operations.
