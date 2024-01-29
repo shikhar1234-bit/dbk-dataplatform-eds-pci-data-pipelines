@@ -11,7 +11,6 @@ logger.setLevel(logging.INFO)
 FIRESTORE_GCS_FOLDER = 'firestore'
 EDS_VENDOR_FILE_NAME_LIST = ["eds-dna.json", "eds-visa-dps.json", "eds-pscu.json"]
 
-
 def arg_parser() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--folder_path", action="store", required=True)
@@ -75,7 +74,7 @@ def update_vendor_configs(collection_ref: CollectionReference, config_data: dict
         if firestore_document_ref.get().exists:
             print("Overwriting existing document %s", document_name)
         else:
-            print("Adding new document %s".format(document_name))
+            print("Adding new document %s", document_name)
         firestore_document_ref.set(firestore_document)
 
 

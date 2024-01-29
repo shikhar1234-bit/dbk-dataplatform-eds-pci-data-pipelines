@@ -63,7 +63,6 @@ def copy(source_bucket_name: str, source_blob_name: str, target_bucket_name: str
     :param target_bucket_name: Name of the destination bucket
     :param target_blob_name: Destination file path
     :return:
-    
     """
     source_bucket = storage_client.bucket(source_bucket_name)
     source_blob = source_bucket.blob(source_blob_name)

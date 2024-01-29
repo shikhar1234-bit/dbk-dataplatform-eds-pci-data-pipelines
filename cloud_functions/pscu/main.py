@@ -31,7 +31,6 @@ firestore_client = firestore.Client()
 datasource_names = ["omaha_cardholder", "omaha_transaction", "cardholder_promotion", "cardholder_user_defined",
                     "cardholder_loyalty", "cardholder_detail"]
 
-
 def get_config_from_firestore(firestore_collection_name: str, firestore_document_name: str) -> Dict[str, Any]:
     """
     Get and returns config stored in firestore.
