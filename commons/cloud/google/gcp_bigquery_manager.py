@@ -5,7 +5,7 @@ from google.cloud.bigquery import LoadJobConfig, WriteDisposition, ParquetOption
 from commons.logger import logger
 
 log = logger.get_logger(__name__)
-
+SUPPORTED_FORMATS = ['NEWLINE_DELIMITED_JSON','PARQUET','CSV']
 
 class GCPBigqueryManager:
     """
@@ -94,8 +94,54 @@ class GCPBigqueryManager:
         :param table_name:
         :return: table instance
         """
-        table = self.client.get_table(f'{dataset_name}.{table_name}')
+        try:
+            table = self.client.get_table(f'{dataset_name}.{table_name}')
+            log.info('{%s}.{%s} exists!', dataset_name, table_name)
+        except Exception:
+            table = None
+            log.info('{%s}.{%s} does not exist!', dataset_name, table_name)
         return table
+
+    def get_loadjobconfig(self, dataset_name: str, table_name: str, disposition: WriteDisposition, fileformat: str) -> LoadJobConfig:
+        table = self.get_table(dataset_name, table_name)
+        if fileformat not in SUPPORTED_FORMATS:
+            raise ValueError(f'Unsupported file format {fileformat} received while loading data.')
+
+        if not table:
+            # create a table using autodetect feature if table is not already present in bigquery
+            config = LoadJobConfig(
+                    autodetect=True,
+                    write_disposition=disposition,
+                    source_format=fileformat
+                )
+        else:
+            # create a table using schema if table is already present in bigquery
+            table_schema = table.schema
+            match fileformat:
+                case 'NEWLINE_DELIMITED_JSON':
+                    config = LoadJobConfig(
+                        schema=table_schema,
+                        ignore_unknown_values=True,
+                        write_disposition=disposition,
+                        source_format=fileformat
+                    )
+                case 'PARQUET':
+                    parquet_options = ParquetOptions()
+                    parquet_options.enable_list_inference = True
+                    config = LoadJobConfig(
+                        schema=table_schema,
+                        write_disposition=disposition,
+                        parquet_options=parquet_options,
+                        source_format=fileformat
+                    )
+                case 'CSV':
+                    config = LoadJobConfig(
+                        schema=table_schema,
+                        skip_leading_rows=1,
+                        write_disposition=disposition,
+                        source_format=fileformat
+                    )
+        return config
 
     def load_to_bq_uri(self, dataset_name: str, table_name: str, disposition: WriteDisposition, fileformat: str,
                        uri: str):
@@ -107,38 +153,11 @@ class GCPBigqueryManager:
         :param fileformat: file format of file
         :param uri: uri of the file
         """
-        table = self.get_table(dataset_name, table_name)
-        table_schema = table.schema
-        match fileformat:
-            case 'NEWLINE_DELIMITED_JSON':
-                config = LoadJobConfig(
-                    schema=table_schema,
-                    ignore_unknown_values=True,
-                    write_disposition=disposition,
-                    source_format=fileformat
-                )
-            case 'PARQUET':
-                parquet_options = ParquetOptions()
-                parquet_options.enable_list_inference = True
-                config = LoadJobConfig(
-                    schema=table_schema,
-                    write_disposition=disposition,
-                    parquet_options=parquet_options,
-                    source_format=fileformat
-                )
-            case 'CSV':
-                config = LoadJobConfig(
-                    schema=table_schema,
-                    skip_leading_rows=1,
-                    write_disposition=disposition,
-                    source_format=fileformat
-                )
-            case _:
-                raise ValueError(f"Unsupported file format {fileformat}")
+        config = self.get_loadjobconfig(dataset_name, table_name, disposition, fileformat)
         log.info("loading data to table %s.%s", dataset_name, table_name)
         load_job = self.client.load_table_from_uri(
             source_uris=uri,
-            destination=table,
+            destination=table_name,
             job_config=config
         )
         load_job.result()
