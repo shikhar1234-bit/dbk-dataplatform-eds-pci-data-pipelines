@@ -387,7 +387,13 @@
           "header": false,
           "coalesce": true
         }
-      }
+      },
+      "logging_config": {
+                "vendor_name": "VISA_DPS",
+                "vendor_type": "CARD PROCESSOR",
+                "component": "PCI_GENERIC_PIPELINE",
+                "datasource_name": "AUTHORIZATION"
+            }
     }
   },
   {
@@ -778,7 +784,13 @@
           "header": false,
           "coalesce": true
         }
-      }
+      },
+      "logging_config": {
+                "vendor_name": "VISA_DPS",
+                "vendor_type": "CARD PROCESSOR",
+                "component": "PCI_GENERIC_PIPELINE",
+                "datasource_name": "SETTLEMENT"
+            }
     }
   }
 ]
