@@ -58,7 +58,7 @@ jobs:
         id: get-vendors-cf
         run: |
             cd ${{ github.workspace }}
-            vendor_list_cf=$(find cloud_functions -maxdepth 1 -type d ! -name cloud_functions | awk -F/ '{print$3}' |xargs)
+            vendor_list_cf=$(find cloud_functions -maxdepth 1 -type d ! -name cloud_functions | awk -F/ '{print$2}' |xargs)
             echo "vendor_list_cf=$vendor_list_cf" >> $GITHUB_OUTPUT
   
       - name: Deploy cloud functions 
@@ -66,11 +66,13 @@ jobs:
             project_id=${{ env.projectId }}
 
             for vendor in ${{ steps.get-vendors-cf.outputs.vendor_list_cf }};do
-              if [ -d "cloud_functions/$vendor" ]; then
+              if [ -d "cloud_functions/$vendor" ] && [ "$vendor" != "commons" ]; then
+                cp -r "${{ github.workspace }}/cloud_functions/commons" "${{ github.workspace }}/cloud_functions/$vendor"
                 echo "Deploying cloud functions to project $project_id for $vendor"
                 gcloud functions deploy dataload_cloudfunction_$vendor --project $project_id \
                   --source "${{ github.workspace }}/cloud_functions/$vendor/" --entry-point=main \
                   --region=us-central1
+                rm -rf "${{ github.workspace }}/cloud_functions/$vendor/commons"  
               fi
             done
   
@@ -107,20 +109,17 @@ jobs:
         id: get-vendors-dags
         run: |
             cd ${{ github.workspace }}
-            vendor_list_dags=$(find dags -maxdepth 1 -type d ! -name dags | awk -F/ '{print$3}' |xargs)
+            vendor_list_dags=$(find dags -maxdepth 1 -type d ! -name dags | awk -F/ '{print$2}' |xargs)
             echo "vendor_list_dags=$vendor_list_dags" >> $GITHUB_OUTPUT
 
       - name: Deploy Dags to composer
         run: |
             project_id=${{ env.projectId }}
-
+            dag_bucket=$(gcloud composer environments list --project $project_id --locations ${{ env.composerClusterLocation }} --format="get(config.dagGcsPrefix)"|xargs)
             for vendor in ${{ steps.get-vendors-dags.outputs.vendor_list_dags }};do
               if [ -d "dags/$vendor" ]; then
                 echo "Deploying dags to project $project_id for $vendor"
-                dag_bucket=$(gcloud composer environments list --project $project_id --locations ${{ env.composerClusterLocation }} --format="get(config.dagGcsPrefix)"|xargs)
-                for bucket in $dag_bucket;do
-                  gsutil cp "${{ github.workspace }}/dags/$vendor/**" $bucket/
-                done
+                gsutil cp "${{ github.workspace }}/dags/$vendor/**" $dag_bucket/
               fi
             done
             
@@ -145,7 +144,7 @@ jobs:
             kNamespace=dbk-eds
             ksaName=dbk-eds-ksa
             kClusterAdminUser=dev-admin
-            composerClusterName=composer_pci_cluster_a
+            composerClusterName=${{ env.composerClusterName }}
             composerClusterLocation=${{ env.composerClusterLocation }}
             gsaName=composer-gke-pod-operator
 

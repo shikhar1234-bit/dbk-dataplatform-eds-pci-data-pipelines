@@ -62,8 +62,6 @@ def update_vendor_configs(collection_ref: CollectionReference, config_data: dict
     Args:
         collection_ref: Firestore collection reference
         config_data: Dictionary object contains documents and key-value pairs of configs
-    Return:
-        None
     """
     # Iterate over each record in the JSON Config
     for record in config_data:
@@ -88,6 +86,7 @@ def load_config(folder_name, file_name):
         file_name Config file name
     Returns:
         A dict which has config information
+
     """
     file_path = os.path.join(folder_name, file_name)
     config_data = json.load(open(file_path))
