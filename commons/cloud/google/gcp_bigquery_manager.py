@@ -1,8 +1,10 @@
 import pandas as pd
+from google.cloud import bigquery
 from google.cloud.bigquery.client import Client, Table
 from google.cloud.bigquery.table import RowIterator
 from google.cloud.bigquery import LoadJobConfig, WriteDisposition, ParquetOptions
 from commons.logger import logger
+from typing import Union
 
 log = logger.get_logger(__name__)
 SUPPORTED_FORMATS = ['NEWLINE_DELIMITED_JSON','PARQUET','CSV']
@@ -77,6 +79,28 @@ class GCPBigqueryManager:
         table_df.to_csv(local_filepath, index=False)
         return local_filepath
 
+    def create_dataset(self, project_name: str, dataset_name: str) -> None:
+        """
+        Creates a dataset
+
+        :param project_name: Cloud project name.
+        :param dataset_name: Dataset name in bigquery
+        :return:
+        """
+        self.client.create_dataset(bigquery.Dataset(f'{project_name}.{dataset_name}'))
+        log.info('created dataset %s',dataset_name)
+
+    def delete_dataset(self, project_name: str, dataset_name: str, delete_contents: bool = False, not_found_ok: bool = False) -> None:
+        """
+        Deletes a dataset
+
+        :param project_name: Cloud project name.
+        :param dataset_name: Dataset name in bigquery
+        :return:
+        """
+        self.client.delete_dataset(bigquery.Dataset(f'{project_name}.{dataset_name}'),delete_contents=delete_contents, not_found_ok=not_found_ok)
+        log.info('created dataset %s',dataset_name)
+
     def truncate_table(self, project_name: str, dataset_name: str, table_name: str):
         """
         This function is used to truncate data in a table
@@ -143,7 +167,7 @@ class GCPBigqueryManager:
                     )
         return config
 
-    def load_to_bq_uri(self, dataset_name: str, table_name: str, disposition: WriteDisposition, fileformat: str,
+    def load_to_bq_uri(self, dataset_name: str, table_name: str, disposition: Union[WriteDisposition,str], fileformat: str,
                        uri: str):
         """
         This function loads data from uri provided
