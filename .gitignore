@@ -1,0 +1,7 @@
+*.pyc
+.idea
+*.log
+venv
+.DS_Store
+.test_reports
+.coverage_reports
