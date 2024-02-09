@@ -39,7 +39,7 @@ def load_file_to_bigquery(bigquery_manager: GCPBigqueryManager, args: Namespace)
     entity_name = args.TARGET_FILE_PATH.split('/')[2]
     temp_table_name = f"temp_{entity_name}_{''.join(random.choice(string.ascii_lowercase) for _ in range(5))}"
     bigquery_manager.create_dataset(args.PROJECT_NAME,DATASET)
-    bigquery_manager.load_to_bq_uri(DATASET,temp_table_name,'WRITE_TRUNCATE',args.CLOUDDLP_CONFIG['file_format'],f'gs://{args.BUCKET_NAME}/{args.TARGET_FILE_PATH}')
+    bigquery_manager.load_to_bq_uri(DATASET,temp_table_name,'WRITE_TRUNCATE',args.CLOUDDLP_CONFIG['file_format'],f'gs://{args.BUCKET_NAME}/{args.TARGET_FILE_PATH}',True)
     return temp_table_name
 
 def delete_bigquery_dataset(bigquery_manager: GCPBigqueryManager, args: Namespace):

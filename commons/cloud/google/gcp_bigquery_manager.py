@@ -126,20 +126,29 @@ class GCPBigqueryManager:
             log.info('{%s}.{%s} does not exist!', dataset_name, table_name)
         return table
 
-    def get_loadjobconfig(self, dataset_name: str, table_name: str, disposition: WriteDisposition, fileformat: str) -> LoadJobConfig:
+    def get_loadjobconfig(self, dataset_name: str, table_name: str, disposition: WriteDisposition, fileformat: str, autodetect:bool) -> LoadJobConfig:
+        """
+        Get load job config
+        :param dataset_name:
+        :param table_name:
+        :param disposition:
+        :param fileformat:
+        :param autodetect:
+        :return: load job config
+        """
         table = self.get_table(dataset_name, table_name)
         if fileformat not in SUPPORTED_FORMATS:
             raise ValueError(f'Unsupported file format {fileformat} received while loading data.')
 
-        if not table:
-            # create a table using autodetect feature if table is not already present in bigquery
+        if autodetect:
+            # create a table using autodetect feature
             config = LoadJobConfig(
                     autodetect=True,
                     write_disposition=disposition,
                     source_format=fileformat
                 )
         else:
-            # create a table using schema if table is already present in bigquery
+            # create a table using schema
             table_schema = table.schema
             match fileformat:
                 case 'NEWLINE_DELIMITED_JSON':
@@ -168,7 +177,7 @@ class GCPBigqueryManager:
         return config
 
     def load_to_bq_uri(self, dataset_name: str, table_name: str, disposition: Union[WriteDisposition,str], fileformat: str,
-                       uri: str):
+                       uri: str, autodetect:bool = False):
         """
         This function loads data from uri provided
         :param dataset_name: name of dataset
@@ -177,7 +186,7 @@ class GCPBigqueryManager:
         :param fileformat: file format of file
         :param uri: uri of the file
         """
-        config = self.get_loadjobconfig(dataset_name, table_name, disposition, fileformat)
+        config = self.get_loadjobconfig(dataset_name, table_name, disposition, fileformat,autodetect)
         log.info("loading data to table %s.%s", dataset_name, table_name)
         load_job = self.client.load_table_from_uri(
             source_uris=uri,
