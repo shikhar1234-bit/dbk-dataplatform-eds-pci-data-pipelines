@@ -145,8 +145,7 @@
             "clouddlp_config": {
                 "file_format": "PARQUET",
                 "info_types": [
-                    {"name": "CREDIT_CARD_NUMBER"},
-                    {"name": "GENERIC_ID"}
+                    {"name": "CREDIT_CARD_NUMBER"}
                 ],
                 "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
             }
