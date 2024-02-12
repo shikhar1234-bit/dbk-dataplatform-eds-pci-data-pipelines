@@ -1,5 +1,5 @@
 from cloud_dlp.baseclass import CloudDlp
-from typing import Dict,Optional,Literal
+from typing import Dict,Optional
 from argparse import Namespace
 from google.cloud import dlp_v2
 from commons.logger import logger
@@ -58,7 +58,7 @@ class Inspect(CloudDlp):
         }
         return inspect_job_config
 
-    def write_out_to_gcs(self,clouddlp_response_table:str) -> Optional[Literal]:
+    def write_out_to_gcs(self,clouddlp_response_table:str) -> str:
         """
         This function writes clouddlp inspect response to gcs
         :param clouddlp_response_table: response table name
