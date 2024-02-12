@@ -141,6 +141,13 @@
                 "vendor_type": "CORE",
                 "component": "PCI_GENERIC_PIPELINE",
                 "datasource_name": "CARDAGREEMENT"
+            },
+            "clouddlp_config": {
+                "file_format": "PARQUET",
+                "info_types": [
+                    {"name": "CREDIT_CARD_NUMBER"}
+                ],
+                "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
             }
         }
     },
@@ -232,6 +239,13 @@
                 "vendor_type": "CORE",
                 "component": "PCI_GENERIC_PIPELINE",
                 "datasource_name": "ACCTEXTORGID"
+            },
+            "clouddlp_config": {
+                "file_format": "PARQUET",
+                "info_types": [
+                    {"name": "FINANCIAL_ACCOUNT_NUMBER"}
+                ],
+                "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
             }
         }
     }

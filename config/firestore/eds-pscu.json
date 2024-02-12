@@ -633,6 +633,13 @@
                 "vendor_type": "CARD PROCESSOR",
                 "component": "PCI_GENERIC_PIPELINE",
                 "datasource_name": "OMAHA_CARDHOLDER"
+            },
+            "clouddlp_config": {
+                "file_format": "CSV",
+                "info_types": [
+                    {"name": "FINANCIAL_ACCOUNT_NUMBER"}
+                ],
+                "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
             }
         }
     },
@@ -823,7 +830,15 @@
                 "vendor_type": "CARD PROCESSOR",
                 "component": "PCI_GENERIC_PIPELINE",
                 "datasource_name": "OMAHA_TRANSACTION"
+            },
+            "clouddlp_config": {
+                "file_format": "CSV",
+                "info_types": [
+                    {"name": "FINANCIAL_ACCOUNT_NUMBER"}
+                ],
+                "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
             }
+            
         }
 
     },
@@ -1058,7 +1073,15 @@
                 "vendor_type": "CARD PROCESSOR",
                 "component": "PCI_GENERIC_PIPELINE",
                 "datasource_name": "CARDHOLDER_USER_DEFINED"
+            },
+            "clouddlp_config": {
+                "file_format": "CSV",
+                "info_types": [
+                    {"name": "FINANCIAL_ACCOUNT_NUMBER"}
+                ],
+                "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
             }
+            
         }
 
     },
@@ -1218,7 +1241,15 @@
                 "vendor_type": "CARD PROCESSOR",
                 "component": "PCI_GENERIC_PIPELINE",
                 "datasource_name": "CARDHOLDER_PROMOTION"
+            },
+            "clouddlp_config": {
+                "file_format": "CSV",
+                "info_types": [
+                    {"name": "FINANCIAL_ACCOUNT_NUMBER"}
+                ],
+                "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
             }
+            
         }
     },
     {
@@ -1368,7 +1399,15 @@
                 "vendor_type": "CARD PROCESSOR",
                 "component": "PCI_GENERIC_PIPELINE",
                 "datasource_name": "CARDHOLDER_LOYALTY"
+            },
+            "clouddlp_config": {
+                "file_format": "CSV",
+                "info_types": [
+                    {"name": "FINANCIAL_ACCOUNT_NUMBER"}
+                ],
+                "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
             }
+            
         }
     },
     {
@@ -1600,7 +1639,15 @@
                 "vendor_type": "CARD PROCESSOR",
                 "component": "PCI_GENERIC_PIPELINE",
                 "datasource_name": "CARDHOLDER_DETAIL"
+            },
+            "clouddlp_config": {
+                "file_format": "CSV",
+                "info_types": [
+                    {"name": "FINANCIAL_ACCOUNT_NUMBER"}
+                ],
+                "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
+                }
             }
-        }
+            
     }
 ]
