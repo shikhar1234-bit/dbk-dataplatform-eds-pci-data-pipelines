@@ -205,7 +205,7 @@ pii_pci_checker = kubernetes_pod_operator.KubernetesPodOperator(
     arguments=[
         "--PROJECT_NAME", gcp_project_id,
         "--CLOUDDLP_CONFIG", "{{dag_run.conf['clouddlp_config']}}",
-        "--BUCKET_NAME", "{{dag_run.conf['bucket_name']}}",
+        "--BUCKET_NAME", "{{dag_run.conf['target_bucket_name']}}",
         "--TARGET_FILE_PATH", "{{dag_run.conf['target_file_path']}}",
         "--LOGGING_CONFIG", "{{dag_run.conf['logging_config']}}"
     ],

@@ -1,10 +1,11 @@
-from baseclass import CloudDlp
+from cloud_dlp.baseclass import CloudDlp
 from typing import Dict,Optional,LiteralString
 from argparse import Namespace
 from google.cloud import dlp_v2
 from commons.logger import logger
 import tempfile
 from app_config import DATASET
+from commons.cloud.google.gcp_credential_manager import GCPCredentialManager, GCS_SERVICE, CLOUD_LOGGING_SERVICE
 from commons.cloud.google.gcp_bigquery_manager import GCPBigqueryManager
 from commons.cloud.google.gcp_storage_manager import GCPStorageManager
 
@@ -14,10 +15,12 @@ class Inspect(CloudDlp):
     """
     Class for Inspect service
     """
-    def __int__(self, table_name:str, args: Namespace, bigquery_manager:GCPBigqueryManager):
-        super().__init__()
+    def __init__(self, table_name:str, args: Namespace, bigquery_manager: GCPBigqueryManager):
+        super().__init__(table_name,args)
         self.bigquery_manager = bigquery_manager
-        self.storage_manager = GCPStorageManager()
+        gcp_credentialmanager = GCPCredentialManager()
+        client = gcp_credentialmanager.connect(GCS_SERVICE)
+        self.storage_manager = GCPStorageManager(client)
 
 
     def get_inspect_config(self, clouddlp_response_table:str) -> Dict:
@@ -28,7 +31,7 @@ class Inspect(CloudDlp):
             'storage_config': {
                 "big_query_options": {
                     "table_reference": {
-                        "project_id": self.args.PROJECT_ID,
+                        "project_id": self.args.PROJECT_NAME,
                         "dataset_id": DATASET,
                         "table_id": self.table_name,
                     }
@@ -43,7 +46,7 @@ class Inspect(CloudDlp):
                     'save_findings': {
                         'output_config': {
                             'table': {
-                                "project_id": self.args.PROJECT_ID,
+                                "project_id": self.args.PROJECT_NAME,
                                 "dataset_id": DATASET,
                                 "table_id": clouddlp_response_table
                             }
@@ -62,6 +65,7 @@ class Inspect(CloudDlp):
         :return: gcs uri
         """
         df = self.bigquery_manager.read_full_table(self.args.PROJECT_NAME, DATASET, clouddlp_response_table)
+        log.info("response dataframe shape %s", df.shape)
         if df.shape[0] == 0:
             return None
         local_temp_folder = tempfile.TemporaryDirectory()
@@ -78,11 +82,12 @@ class Inspect(CloudDlp):
         """
         dlp_client = dlp_v2.DlpServiceClient()
         clouddlp_response_table = self.table_name.replace('temp', 'clouddlp_stat')
+        log.info('clouddlp response table name %s', clouddlp_response_table)
         inspect_config = self.get_inspect_config(clouddlp_response_table)
-        parent=f'projects/{self.args.PROJECT_ID}'
+        parent=f'projects/{self.args.PROJECT_NAME}'
+        log.info('clouddlp inspect config %s parent %s', inspect_config,parent)
         dlp_client.create_dlp_job(
             request={"parent": parent, "inspect_job": inspect_config}
         )
         response_uri = self.write_out_to_gcs(clouddlp_response_table)
-        log.info('cloud dlp response file uri - %s',response_uri)
         return response_uri

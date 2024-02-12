@@ -246,13 +246,6 @@ run_dataproc_spark = dataproc.DataprocSubmitJobOperator(
     dag=dag
 )
 
-attach_header_trailer_records = PythonOperator(
-    task_id="attach_header_trailer_records",
-    python_callable=attach_header_and_trailer_records,
-    provide_context=True,
-    dag=dag,
-)
-
 pii_pci_checker_image = f"{image_repo_location}/pii_pci_checker:{tag}"
 pii_pci_checker_script_path = "./src/main.py"
 
@@ -268,8 +261,8 @@ pii_pci_checker = kubernetes_pod_operator.KubernetesPodOperator(
     arguments=[
         "--PROJECT_NAME", gcp_project_id,
         "--CLOUDDLP_CONFIG", "{{dag_run.conf['clouddlp_config']}}",
-        "--BUCKET_NAME", "{{dag_run.conf['bucket_name']}}",
-        "--TARGET_FILE_PATH", "{{dag_run.conf['target_file_path']}}",
+        "--BUCKET_NAME", "{{dag_run.conf['target_bucket_name']}}",
+        "--TARGET_FILE_PATH", "{{dag_run.conf['staging_file_path']}}",
         "--LOGGING_CONFIG", "{{dag_run.conf['logging_config']}}"
     ],
     get_logs=True,
@@ -279,4 +272,11 @@ pii_pci_checker = kubernetes_pod_operator.KubernetesPodOperator(
     trigger_rule=TriggerRule.ALL_SUCCESS,
 )
 
-start >> run_archive >> extract_header_and_trailer_records >> create_dataproc_cluster >> run_dataproc_spark >> attach_header_trailer_records >> pii_pci_checker >> end
+attach_header_trailer_records = PythonOperator(
+    task_id="attach_header_trailer_records",
+    python_callable=attach_header_and_trailer_records,
+    provide_context=True,
+    dag=dag,
+)
+
+start >> run_archive >> extract_header_and_trailer_records >> create_dataproc_cluster >> run_dataproc_spark >> pii_pci_checker >> attach_header_trailer_records >> end
