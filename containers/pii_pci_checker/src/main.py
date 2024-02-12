@@ -5,7 +5,7 @@ import json
 import random
 import string
 from app_config import DATASET
-from commons.cloud.google.gcp_credential_manager import GCPCredentialManager, GCS_SERVICE, CLOUD_LOGGING_SERVICE
+from commons.cloud.google.gcp_credential_manager import GCPCredentialManager, BIGQUERY_SERVICE, CLOUD_LOGGING_SERVICE
 from commons.cloud.google.gcp_bigquery_manager import GCPBigqueryManager
 from cloud_dlp.inspect import Inspect
 from commons.logger import logger
@@ -58,7 +58,7 @@ def get_bigquery_manager() -> GCPBigqueryManager:
     :return: bigquery_manager
     """
     gcp_credentialmanager = GCPCredentialManager()
-    client = gcp_credentialmanager.connect(GCS_SERVICE)
+    client = gcp_credentialmanager.connect(BIGQUERY_SERVICE)
     return GCPBigqueryManager(client)
 
 def main():
@@ -72,13 +72,15 @@ def main():
         bigquery_manager = get_bigquery_manager()
         #load data into a temporary bq dataset and table
         temp_table_name = load_file_to_bigquery(bigquery_manager,args)
+        log.info('loaded file data to temporary table %s',temp_table_name)
         #get table name and inspect for sensitive information using info_types
-        # table_data = get_table_data(bigquery_manager,args,temp_table_name)
         inspect = Inspect(temp_table_name,args,bigquery_manager)
         response_file_uri = inspect.process()
+        log.info('cloud dlp response file uri - %s', response_file_uri)
         #raise an alert if findings are available in response uri
         if response_file_uri is not None:
             error_message = f"File gs://{args.BUCKET_NAME}/{args.TARGET_FILE_PATH} has non-obfuscated sensitive information - {response_file_uri}"
+            log.info('cloud logger error msg - %s', error_message)
             cloud_logger.log_failure(time.time() - start_time, error_message, traceback.format_exc())
         #delete temporary dataset
         delete_bigquery_dataset(bigquery_manager, args)

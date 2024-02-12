@@ -87,7 +87,7 @@ class GCPBigqueryManager:
         :param dataset_name: Dataset name in bigquery
         :return:
         """
-        self.client.create_dataset(bigquery.Dataset(f'{project_name}.{dataset_name}'))
+        self.client.create_dataset(bigquery.Dataset(f'{project_name}.{dataset_name}'),exists_ok=True)
         log.info('created dataset %s',dataset_name)
 
     def delete_dataset(self, project_name: str, dataset_name: str, delete_contents: bool = False, not_found_ok: bool = False) -> None:
@@ -126,7 +126,7 @@ class GCPBigqueryManager:
             log.info('{%s}.{%s} does not exist!', dataset_name, table_name)
         return table
 
-    def get_loadjobconfig(self, dataset_name: str, table_name: str, disposition: WriteDisposition, fileformat: str, autodetect:bool) -> LoadJobConfig:
+    def get_loadjobconfig(self, table: Table, disposition: WriteDisposition, fileformat: str, autodetect:bool) -> LoadJobConfig:
         """
         Get load job config
         :param dataset_name:
@@ -136,7 +136,6 @@ class GCPBigqueryManager:
         :param autodetect:
         :return: load job config
         """
-        table = self.get_table(dataset_name, table_name)
         if fileformat not in SUPPORTED_FORMATS:
             raise ValueError(f'Unsupported file format {fileformat} received while loading data.')
 
@@ -186,11 +185,12 @@ class GCPBigqueryManager:
         :param fileformat: file format of file
         :param uri: uri of the file
         """
-        config = self.get_loadjobconfig(dataset_name, table_name, disposition, fileformat,autodetect)
+        table = self.get_table(dataset_name, table_name)
+        config = self.get_loadjobconfig(table, disposition, fileformat,autodetect)
         log.info("loading data to table %s.%s", dataset_name, table_name)
         load_job = self.client.load_table_from_uri(
             source_uris=uri,
-            destination=table_name,
+            destination=f'{dataset_name}.{table_name}',
             job_config=config
         )
         load_job.result()

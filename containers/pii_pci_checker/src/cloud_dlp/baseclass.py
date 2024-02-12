@@ -4,10 +4,9 @@ class CloudDlp(ABC):
     """
     Base class for CloudDlp services
     """
-    def __init__(self, table_name:str, args:Namespace):
+    def __init__(self,table_name,args):
         self.table_name = table_name
         self.args = args
-
 
     @abstractmethod
     def process(self):
