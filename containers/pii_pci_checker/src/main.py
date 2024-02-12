@@ -21,10 +21,10 @@ log = logger.get_logger(__name__)
 
 def arg_parser() -> Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--PROJECT_NAME", action="store", type=json.loads, default=None)
+    parser.add_argument("--PROJECT_NAME", action="store", type=str, default=None)
     parser.add_argument("--BUCKET_NAME", action="store", type=str, required=True)
     parser.add_argument("--TARGET_FILE_PATH", action="store", type=str, required=True)
-    parser.add_argument("--CLOUDDLP_CONFIG", action="store", type=str, required=True)
+    parser.add_argument("--CLOUDDLP_CONFIG", action="store", type=json.loads, required=True)
     parser.add_argument("--LOGGING_CONFIG", action="store", type=json.loads, required=True)
     return parser.parse_args()
 
