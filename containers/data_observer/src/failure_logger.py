@@ -10,7 +10,7 @@ log = logger.get_logger(__name__)
 
 # CONSTANTS
 PROCESSING_STATE = "DATA_INGESTION"
-CLOUD_LOGGER_NAME = "midas-cloud-logging"
+CLOUD_LOGGER_NAME = "pci-cloud-logging"
 
 
 class FailureLogger(ABC):
@@ -34,7 +34,7 @@ class FailureLogger(ABC):
         :return: logging config
         """
         return {
-            "component": "MIDAS_GENERIC_PIPELINE",
+            "component": "PCI_GENERIC_PIPELINE",
             "datasource_name": vendor_bucket_info['vendor_name'],
             "details": {
                 "file_date": self.args.DATE,
