@@ -393,7 +393,15 @@
                 "vendor_type": "CARD PROCESSOR",
                 "component": "PCI_GENERIC_PIPELINE",
                 "datasource_name": "AUTHORIZATION"
-            }
+      },
+      "clouddlp_config": {
+        "file_format": "CSV",
+        "info_types": [
+            {"name": "FINANCIAL_ACCOUNT_NUMBER"},
+            {"name": "GENERIC_ID"}
+        ],
+        "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
+      }
     }
   },
   {
@@ -790,7 +798,15 @@
                 "vendor_type": "CARD PROCESSOR",
                 "component": "PCI_GENERIC_PIPELINE",
                 "datasource_name": "SETTLEMENT"
-            }
+      },
+      "clouddlp_config": {
+        "file_format": "CSV",
+        "info_types": [
+            {"name": "FINANCIAL_ACCOUNT_NUMBER"},
+            {"name": "GENERIC_ID"}
+        ],
+        "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
+        }
     }
   }
 ]
