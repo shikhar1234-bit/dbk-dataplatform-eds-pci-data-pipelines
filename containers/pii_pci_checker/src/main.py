@@ -38,10 +38,12 @@ def load_file_to_bigquery(bigquery_manager: GCPBigqueryManager, args: Namespace)
     """
     entity_name = args.TARGET_FILE_PATH.split('/')[2]
     temp_table_name = f"temp_{entity_name}_{''.join(random.choice(string.ascii_lowercase) for _ in range(5))}"
-    bigquery_manager.load_to_bq_uri(DATASET,temp_table_name,'WRITE_TRUNCATE',args.CLOUDDLP_CONFIG['file_format'],f'gs://{args.BUCKET_NAME}/{args.TARGET_FILE_PATH}',True)
+    bigquery_manager.load_to_bq_uri(DATASET, temp_table_name, 'WRITE_TRUNCATE', args.CLOUDDLP_CONFIG['file_format'],
+                                    f'gs://{args.BUCKET_NAME}/{args.TARGET_FILE_PATH}', True)
     return temp_table_name
 
-def delete_bigquery_temptable(bigquery_manager: GCPBigqueryManager, args: Namespace, temp_table_name:str):
+
+def delete_bigquery_temptable(bigquery_manager: GCPBigqueryManager, args: Namespace, temp_table_name: str):
     """
     This function deletes temporary bigquery table
     :param bigquery_manager: bigquery manager
@@ -49,7 +51,8 @@ def delete_bigquery_temptable(bigquery_manager: GCPBigqueryManager, args: Namesp
     :param args: parsed arguments
     :return:
     """
-    bigquery_manager.delete_bq_table(args.PROJECT_NAME,DATASET,temp_table_name,True)
+    bigquery_manager.delete_bq_table(args.PROJECT_NAME, DATASET, temp_table_name, True)
+
 
 def get_bigquery_manager() -> GCPBigqueryManager:
     """
@@ -59,6 +62,7 @@ def get_bigquery_manager() -> GCPBigqueryManager:
     gcp_credentialmanager = GCPCredentialManager()
     client = gcp_credentialmanager.connect(BIGQUERY_SERVICE)
     return GCPBigqueryManager(client)
+
 
 def main():
     start_time = time.time()
@@ -70,19 +74,19 @@ def main():
         cloud_logger = GCPCloudLoggingManager(gcp_credential_manager.connect(CLOUD_LOGGING_SERVICE), CLOUD_LOGGER_NAME,
                                               PROCESSING_STATE, args.LOGGING_CONFIG)
         bigquery_manager = get_bigquery_manager()
-        #load data into a temporary bq dataset and table
-        temp_table_name = load_file_to_bigquery(bigquery_manager,args)
-        log.info('loaded file data to temporary table %s',temp_table_name)
-        #get table name and inspect for sensitive information using info_types
-        inspect = Inspect(temp_table_name,args,bigquery_manager)
+        # load data into a temporary bq dataset and table
+        temp_table_name = load_file_to_bigquery(bigquery_manager, args)
+        log.info('loaded file data to temporary table %s', temp_table_name)
+        # get table name and inspect for sensitive information using info_types
+        inspect = Inspect(temp_table_name, args, bigquery_manager)
         response_file_uri = inspect.process()
         log.info('cloud dlp response file uri - %s', response_file_uri)
-        #raise an alert if findings are available in response uri
+        # raise an alert if findings are available in response uri
         if response_file_uri is not None:
             error_message = f"File gs://{args.BUCKET_NAME}/{args.TARGET_FILE_PATH} has non-obfuscated sensitive information - {response_file_uri}"
             log.info('cloud logger error msg - %s', error_message)
             cloud_logger.log_failure(time.time() - start_time, error_message, traceback.format_exc())
-        #delete temporary table
+        # delete temporary table
         delete_bigquery_temptable(bigquery_manager, args, temp_table_name)
         if args.LOGGING_CONFIG is not None:
             cloud_logger.log_success(time.time() - start_time)

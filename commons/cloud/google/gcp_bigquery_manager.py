@@ -7,7 +7,8 @@ from commons.logger import logger
 from typing import Union
 
 log = logger.get_logger(__name__)
-SUPPORTED_FORMATS = ['NEWLINE_DELIMITED_JSON','PARQUET','CSV']
+SUPPORTED_FORMATS = ['NEWLINE_DELIMITED_JSON', 'PARQUET', 'CSV']
+
 
 class GCPBigqueryManager:
     """
@@ -65,8 +66,7 @@ class GCPBigqueryManager:
         df: pd.DataFrame = self.execute_bq_query(query).to_dataframe()
         return df
 
-
-    def export_to_gcs(self, project_name: str, dataset_name: str, table_name: str, gcs_uri:str, format:str):
+    def export_to_gcs(self, project_name: str, dataset_name: str, table_name: str, gcs_uri: str, format: str):
         """
         Read data from table and export it to gcs.
 
@@ -79,11 +79,9 @@ class GCPBigqueryManager:
         df = self.read_full_table(project_name, dataset_name, table_name)
         match format:
             case 'CSV':
-                df.to_csv(gcs_uri,index=False)
+                df.to_csv(gcs_uri, index=False)
             case _:
                 raise ValueError(f'export format {format} not supported.')
-
-
 
     def download(self, project_name: str, dataset_name: str, table_name: str, local_filepath: str) -> str:
         """
@@ -107,10 +105,11 @@ class GCPBigqueryManager:
         :param dataset_name: Dataset name in bigquery
         :return:
         """
-        self.client.create_dataset(bigquery.Dataset(f'{project_name}.{dataset_name}'),exists_ok=True)
-        log.info('created dataset %s',dataset_name)
+        self.client.create_dataset(bigquery.Dataset(f'{project_name}.{dataset_name}'), exists_ok=True)
+        log.info('created dataset %s', dataset_name)
 
-    def delete_dataset(self, project_name: str, dataset_name: str, delete_contents: bool = False, not_found_ok: bool = False) -> None:
+    def delete_dataset(self, project_name: str, dataset_name: str, delete_contents: bool = False,
+                       not_found_ok: bool = False) -> None:
         """
         Deletes a dataset
 
@@ -118,8 +117,9 @@ class GCPBigqueryManager:
         :param dataset_name: Dataset name in bigquery
         :return:
         """
-        self.client.delete_dataset(bigquery.Dataset(f'{project_name}.{dataset_name}'),delete_contents=delete_contents, not_found_ok=not_found_ok)
-        log.info('created dataset %s',dataset_name)
+        self.client.delete_dataset(bigquery.Dataset(f'{project_name}.{dataset_name}'), delete_contents=delete_contents,
+                                   not_found_ok=not_found_ok)
+        log.info('created dataset %s', dataset_name)
 
     def truncate_table(self, project_name: str, dataset_name: str, table_name: str):
         """
@@ -146,7 +146,8 @@ class GCPBigqueryManager:
             log.info('{%s}.{%s} does not exist!', dataset_name, table_name)
         return table
 
-    def get_loadjobconfig(self, table: Table, disposition: WriteDisposition, fileformat: str, autodetect:bool) -> LoadJobConfig:
+    def get_loadjobconfig(self, table: Table, disposition: WriteDisposition, fileformat: str,
+                          autodetect: bool) -> LoadJobConfig:
         """
         Get load job config
         :param dataset_name:
@@ -162,10 +163,10 @@ class GCPBigqueryManager:
         if autodetect:
             # create a table using autodetect feature
             config = LoadJobConfig(
-                    autodetect=True,
-                    write_disposition=disposition,
-                    source_format=fileformat
-                )
+                autodetect=True,
+                write_disposition=disposition,
+                source_format=fileformat
+            )
         else:
             # create a table using schema
             table_schema = table.schema
@@ -195,8 +196,9 @@ class GCPBigqueryManager:
                     )
         return config
 
-    def load_to_bq_uri(self, dataset_name: str, table_name: str, disposition: Union[WriteDisposition,str], fileformat: str,
-                       uri: str, autodetect:bool = False):
+    def load_to_bq_uri(self, dataset_name: str, table_name: str, disposition: Union[WriteDisposition, str],
+                       fileformat: str,
+                       uri: str, autodetect: bool = False):
         """
         This function loads data from uri provided
         :param dataset_name: name of dataset
@@ -206,7 +208,7 @@ class GCPBigqueryManager:
         :param uri: uri of the file
         """
         table = self.get_table(dataset_name, table_name)
-        config = self.get_loadjobconfig(table, disposition, fileformat,autodetect)
+        config = self.get_loadjobconfig(table, disposition, fileformat, autodetect)
         log.info("loading data to table %s.%s", dataset_name, table_name)
         load_job = self.client.load_table_from_uri(
             source_uris=uri,

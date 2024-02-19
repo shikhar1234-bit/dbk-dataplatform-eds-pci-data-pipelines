@@ -1,30 +1,30 @@
 from cloud_dlp.baseclass import CloudDlp
-from typing import Dict,Optional
+from typing import Dict
 from argparse import Namespace
 from google.cloud import dlp_v2
 from commons.logger import logger
-import tempfile
 from app_config import DATASET
-from commons.cloud.google.gcp_credential_manager import GCPCredentialManager, GCS_SERVICE, CLOUD_LOGGING_SERVICE
+from commons.cloud.google.gcp_credential_manager import GCPCredentialManager, GCS_SERVICE
 from commons.cloud.google.gcp_bigquery_manager import GCPBigqueryManager
 from commons.cloud.google.gcp_storage_manager import GCPStorageManager
 
 log = logger.get_logger(__name__)
 FILE_FORMAT = 'CSV'
 
+
 class Inspect(CloudDlp):
     """
     Class for Inspect service
     """
-    def __init__(self, table_name:str, args: Namespace, bigquery_manager: GCPBigqueryManager):
-        super().__init__(table_name,args)
+
+    def __init__(self, table_name: str, args: Namespace, bigquery_manager: GCPBigqueryManager):
+        super().__init__(table_name, args)
         self.bigquery_manager = bigquery_manager
         gcp_credentialmanager = GCPCredentialManager()
         client = gcp_credentialmanager.connect(GCS_SERVICE)
         self.storage_manager = GCPStorageManager(client)
 
-
-    def get_inspect_config(self, clouddlp_response_table:str) -> Dict:
+    def get_inspect_config(self, clouddlp_response_table: str) -> Dict:
         """
         This function generates inspect_config
         """
@@ -59,17 +59,15 @@ class Inspect(CloudDlp):
         }
         return inspect_job_config
 
-    def delete_bigquery_responsetable(self,clouddlp_response_table):
+    def delete_bigquery_responsetable(self, clouddlp_response_table):
         """
         This function deletes temporary bigquery table
-        :param bigquery_manager: bigquery manager
         :param clouddlp_response_table: temporary response table name
-        :param args: parsed arguments
         :return:
         """
         self.bigquery_manager.delete_bq_table(self.args.PROJECT_NAME, DATASET, clouddlp_response_table, True)
 
-    def write_out_to_gcs(self,clouddlp_response_table:str) -> str:
+    def write_out_to_gcs(self, clouddlp_response_table: str) -> str | None:
         """
         This function writes clouddlp inspect response to gcs
         :param clouddlp_response_table: response table name
@@ -82,7 +80,8 @@ class Inspect(CloudDlp):
         response_file_name = f'{clouddlp_response_table}.{FILE_FORMAT.lower()}'
         response_cloud_path = f"{'/'.join(self.args.TARGET_FILE_PATH.split('/')[:-1])}/{response_file_name}"
         response_uri = f'gs://{self.args.CLOUDDLP_CONFIG["response_bucket_name"].format(GCP_PROJECT_ID=self.args.PROJECT_NAME)}/{response_cloud_path}'
-        self.bigquery_manager.export_to_gcs(self.args.PROJECT_NAME, DATASET, clouddlp_response_table, response_uri, FILE_FORMAT)
+        self.bigquery_manager.export_to_gcs(self.args.PROJECT_NAME, DATASET, clouddlp_response_table, response_uri,
+                                            FILE_FORMAT)
         return response_uri
 
     def process(self):
@@ -93,8 +92,8 @@ class Inspect(CloudDlp):
         clouddlp_response_table = self.table_name.replace('temp', 'clouddlp_stat')
         log.info('clouddlp response table name %s', clouddlp_response_table)
         inspect_config = self.get_inspect_config(clouddlp_response_table)
-        parent=f'projects/{self.args.PROJECT_NAME}'
-        log.info('clouddlp inspect config %s parent %s', inspect_config,parent)
+        parent = f'projects/{self.args.PROJECT_NAME}'
+        log.info('clouddlp inspect config %s parent %s', inspect_config, parent)
         dlp_client.create_dlp_job(
             request={"parent": parent, "inspect_job": inspect_config}
         )
