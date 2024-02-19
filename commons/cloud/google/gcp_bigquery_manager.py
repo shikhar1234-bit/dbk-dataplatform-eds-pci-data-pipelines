@@ -69,7 +69,6 @@ class GCPBigqueryManager:
     def export_to_gcs(self, project_name: str, dataset_name: str, table_name: str, gcs_uri: str, format: str):
         """
         Read data from table and export it to gcs.
-
         :param project_name: Cloud project name.
         :param dataset_name: Dataset name in bigquery
         :param table_name: The bigquery table name
@@ -115,6 +114,8 @@ class GCPBigqueryManager:
 
         :param project_name: Cloud project name.
         :param dataset_name: Dataset name in bigquery
+        :param delete_contents: delete contents in dataset
+        :param not_found_ok: not found ok check
         :return:
         """
         self.client.delete_dataset(bigquery.Dataset(f'{project_name}.{dataset_name}'), delete_contents=delete_contents,
@@ -150,8 +151,7 @@ class GCPBigqueryManager:
                           autodetect: bool) -> LoadJobConfig:
         """
         Get load job config
-        :param dataset_name:
-        :param table_name:
+        :param table:
         :param disposition:
         :param fileformat:
         :param autodetect:
@@ -206,6 +206,7 @@ class GCPBigqueryManager:
         :param disposition: load method to table
         :param fileformat: file format of file
         :param uri: uri of the file
+        :param autodetect: auto-detect schema check
         """
         table = self.get_table(dataset_name, table_name)
         config = self.get_loadjobconfig(table, disposition, fileformat, autodetect)
