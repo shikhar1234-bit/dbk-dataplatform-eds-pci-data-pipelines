@@ -10,6 +10,7 @@ from commons.cloud.google.gcp_bigquery_manager import GCPBigqueryManager
 from commons.cloud.google.gcp_storage_manager import GCPStorageManager
 
 log = logger.get_logger(__name__)
+FILE_FORMAT = 'CSV'
 
 class Inspect(CloudDlp):
     """
@@ -58,6 +59,16 @@ class Inspect(CloudDlp):
         }
         return inspect_job_config
 
+    def delete_bigquery_responsetable(self,clouddlp_response_table):
+        """
+        This function deletes temporary bigquery table
+        :param bigquery_manager: bigquery manager
+        :param clouddlp_response_table: temporary response table name
+        :param args: parsed arguments
+        :return:
+        """
+        self.bigquery_manager.delete_bq_table(self.args.PROJECT_NAME, DATASET, clouddlp_response_table, True)
+
     def write_out_to_gcs(self,clouddlp_response_table:str) -> str:
         """
         This function writes clouddlp inspect response to gcs
@@ -68,13 +79,11 @@ class Inspect(CloudDlp):
         log.info("response dataframe shape %s", df.shape)
         if df.shape[0] == 0:
             return None
-        local_temp_folder = tempfile.TemporaryDirectory()
-        response_file_name = f'{clouddlp_response_table}.csv'
+        response_file_name = f'{clouddlp_response_table}.{FILE_FORMAT.lower()}'
         response_cloud_path = f"{'/'.join(self.args.TARGET_FILE_PATH.split('/')[:-1])}/{response_file_name}"
-        response_local_path = f'{local_temp_folder.name}/{response_file_name}'
-        df.to_csv(response_local_path)
-        self.storage_manager.write(self.args.CLOUDDLP_CONFIG['response_bucket_name'].format(GCP_PROJECT_ID=self.args.PROJECT_NAME),response_cloud_path,response_local_path)
-        return f'gs://{self.args.CLOUDDLP_CONFIG["response_bucket_name"].format(GCP_PROJECT_ID=self.args.PROJECT_NAME)}/{response_cloud_path}'
+        response_uri = f'gs://{self.args.CLOUDDLP_CONFIG["response_bucket_name"].format(GCP_PROJECT_ID=self.args.PROJECT_NAME)}/{response_cloud_path}'
+        self.bigquery_manager.export_to_gcs(self.args.PROJECT_NAME, DATASET, clouddlp_response_table, response_uri, FILE_FORMAT)
+        return response_uri
 
     def process(self):
         """
@@ -90,4 +99,5 @@ class Inspect(CloudDlp):
             request={"parent": parent, "inspect_job": inspect_config}
         )
         response_uri = self.write_out_to_gcs(clouddlp_response_table)
+        self.delete_bigquery_responsetable(clouddlp_response_table)
         return response_uri

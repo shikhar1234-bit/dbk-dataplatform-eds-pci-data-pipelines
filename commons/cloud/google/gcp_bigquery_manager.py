@@ -65,6 +65,26 @@ class GCPBigqueryManager:
         df: pd.DataFrame = self.execute_bq_query(query).to_dataframe()
         return df
 
+
+    def export_to_gcs(self, project_name: str, dataset_name: str, table_name: str, gcs_uri:str, format:str):
+        """
+        Read data from table and export it to gcs.
+
+        :param project_name: Cloud project name.
+        :param dataset_name: Dataset name in bigquery
+        :param table_name: The bigquery table name
+        :param gcs_uri: uri of blob
+        :param format: file format
+        """
+        df = self.read_full_table(project_name, dataset_name, table_name)
+        match format:
+            case 'CSV':
+                df.to_csv(gcs_uri,index=False)
+            case _:
+                raise ValueError(f'export format {format} not supported.')
+
+
+
     def download(self, project_name: str, dataset_name: str, table_name: str, local_filepath: str) -> str:
         """
         Writes the table data as a csv file and return its file path.
