@@ -40,7 +40,8 @@ class Inspect(CloudDlp):
             },
             'inspect_config': {
                 'info_types': self.args.CLOUDDLP_CONFIG['info_types'],
-                'include_quote': True
+                'include_quote': True,
+                "min_likelihood": dlp_v2.Likelihood.POSSIBLE
             },
             'actions': [
                 {
@@ -48,11 +49,9 @@ class Inspect(CloudDlp):
                         'output_config': {
                             'table': {
                                 "project_id": self.args.PROJECT_NAME,
-                                "dataset_id": DATASET,
-                                "table_id": clouddlp_response_table
+                                "dataset_id": DATASET
                             }
                         }
-
                     },
                 },
             ]
@@ -89,14 +88,15 @@ class Inspect(CloudDlp):
         This function performs inspect functionality using cloud dlp library
         """
         dlp_client = dlp_v2.DlpServiceClient()
-        clouddlp_response_table = self.table_name.replace('temp', 'clouddlp_stat')
+        # clouddlp_response_table = self.table_name.replace('temp', 'clouddlp_stat')
         log.info('clouddlp response table name %s', clouddlp_response_table)
         inspect_config = self.get_inspect_config(clouddlp_response_table)
         parent = f'projects/{self.args.PROJECT_NAME}'
         log.info('clouddlp inspect config %s parent %s', inspect_config, parent)
-        dlp_client.create_dlp_job(
+        response = dlp_client.create_dlp_job(
             request={"parent": parent, "inspect_job": inspect_config}
         )
+        clouddlp_response_table = response.inspect_details.requested_options.job_config.actions[0].save_findings.output_config.table.table_id
         response_uri = self.write_out_to_gcs(clouddlp_response_table)
         self.delete_bigquery_responsetable(clouddlp_response_table)
         return response_uri

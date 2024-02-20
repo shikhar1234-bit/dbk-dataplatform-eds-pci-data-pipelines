@@ -9,4 +9,4 @@ It is calculated using the `os.path` module to join the absolute path of the cur
 directory.
 """
 ROOT_DIR: str = os.path.realpath(os.path.join(os.path.dirname(__file__), '..'))
-DATASET:str = "clouddlp_dataset"
+DATASET:str = "cloud_dlp"
