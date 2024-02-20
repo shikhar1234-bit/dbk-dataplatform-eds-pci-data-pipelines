@@ -24,7 +24,7 @@ class Inspect(CloudDlp):
         client = gcp_credentialmanager.connect(GCS_SERVICE)
         self.storage_manager = GCPStorageManager(client)
 
-    def get_inspect_config(self, clouddlp_response_table: str) -> Dict:
+    def get_inspect_config(self) -> Dict:
         """
         This function generates inspect_config
         """
@@ -88,15 +88,15 @@ class Inspect(CloudDlp):
         This function performs inspect functionality using cloud dlp library
         """
         dlp_client = dlp_v2.DlpServiceClient()
-        # clouddlp_response_table = self.table_name.replace('temp', 'clouddlp_stat')
-        log.info('clouddlp response table name %s', clouddlp_response_table)
-        inspect_config = self.get_inspect_config(clouddlp_response_table)
+        inspect_config = self.get_inspect_config()
         parent = f'projects/{self.args.PROJECT_NAME}'
         log.info('clouddlp inspect config %s parent %s', inspect_config, parent)
         response = dlp_client.create_dlp_job(
             request={"parent": parent, "inspect_job": inspect_config}
         )
-        clouddlp_response_table = response.inspect_details.requested_options.job_config.actions[0].save_findings.output_config.table.table_id
+        clouddlp_response_table = response.inspect_details.requested_options.job_config.actions[
+            0].save_findings.output_config.table.table_id
+        log.info('clouddlp response table name %s', clouddlp_response_table)
         response_uri = self.write_out_to_gcs(clouddlp_response_table)
         self.delete_bigquery_responsetable(clouddlp_response_table)
         return response_uri
