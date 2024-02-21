@@ -29,20 +29,20 @@ except:
     tag = os.environ["DOCKER_IMAGE_TAG"]
 
 CLUSTER_CONFIG = dataproc.ClusterGenerator(
-    project_id=gcp_project_id,
-    image_version='2.1-debian11',
-    service_account=f"composer2-worker@{gcp_project_id}.iam.gserviceaccount.com",
-    master_machine_type=Variable.get("DATAPROC_MASTER_MACHINE_TYPE", "n2-standard-4"),
-    worker_machine_type=Variable.get("DATAPROC_WORKER_MACHINE_TYPE", "n2-standard-2"),
-    num_masters=int(Variable.get("DATAPROC_MASTER_NUM_INSTANCES", 1)),
-    num_workers=int(Variable.get("DATAPROC_WORKER_NUM_INSTANCES", 2)),
-    metadata={"PIP_PACKAGES": "jsonschema==4.17.3 google-cloud-bigquery==3.6.0 "
-                              "google-cloud-storage==2.7.0"
-              },
-    subnetwork_uri=os.getenv("SUBNETWORK_URI"),
-    internal_ip_only=True,
-    idle_delete_ttl=600
-).make()
+        project_id=gcp_project_id,
+        image_version='2.1-debian11',
+        service_account=f"composer2-worker@{gcp_project_id}.iam.gserviceaccount.com",
+        master_machine_type=Variable.get("DATAPROC_MASTER_MACHINE_TYPE", "n2-standard-4"),
+        worker_machine_type=Variable.get("DATAPROC_WORKER_MACHINE_TYPE", "n2-standard-2"),
+        num_masters=int(Variable.get("DATAPROC_MASTER_NUM_INSTANCES", 1)),
+        num_workers=int(Variable.get("DATAPROC_WORKER_NUM_INSTANCES", 2)),
+        metadata={"PIP_PACKAGES": "jsonschema==4.17.3 google-cloud-bigquery==3.6.0 "
+                                "google-cloud-storage==2.7.0"
+                },
+        subnetwork_uri=os.getenv("SUBNETWORK_URI"),
+        internal_ip_only=True,
+        idle_delete_ttl=600
+    ).make()
 
 dag_id = "visa_dps_pci_dag"
 args = {"owner": "airflow", "retries": Variable.get("DAG_RETRIES", 7), "retry_delay": datetime.timedelta(minutes=5)}
@@ -71,7 +71,7 @@ def download_file(bucket_name, source_blob_name):
         raise Exception(f"Error downloading file: {e}")
 
 
-def download_csv_and_save_to_temp_file(bucket_name, file_format, folder_path):
+def download_csv_and_save_to_temp_file(bucket_name, file_format, folder_path, kwargs):
     # Initialize the GCS client
     try:
         storage_client = storage.Client()
@@ -93,6 +93,7 @@ def download_csv_and_save_to_temp_file(bucket_name, file_format, folder_path):
                 continue
             elif blob.name != success_blob.name and blob.name.endswith(file_extension):
                 source_blob = blob
+                kwargs['ti'].xcom_push(key='source_blob', value=source_blob.name)
             cnt += 1
         if cnt != 2:
             raise Exception(f"There should be only one data file in staging folder, got {cnt-1}")
@@ -159,7 +160,7 @@ def attach_header_and_trailer_records(**kwargs):
     trailers = kwargs['ti'].xcom_pull(key='trailers')
 
     # Download the processed text file
-    temp_csv_file_path = download_csv_and_save_to_temp_file(source_bucket_name, file_format, staging_file_path)
+    temp_csv_file_path = download_csv_and_save_to_temp_file(source_bucket_name, file_format, staging_file_path, kwargs)
 
     # Initialize an empty string for modified data
     modified_data = headers + '\n'
@@ -246,6 +247,13 @@ run_dataproc_spark = dataproc.DataprocSubmitJobOperator(
     dag=dag
 )
 
+attach_header_trailer_records = PythonOperator(
+    task_id="attach_header_trailer_records",
+    python_callable=attach_header_and_trailer_records,
+    provide_context=True,
+    dag=dag,
+)
+
 pii_pci_checker_image = f"{image_repo_location}/pii_pci_checker:{tag}"
 pii_pci_checker_script_path = "./src/main.py"
 
@@ -262,7 +270,7 @@ pii_pci_checker = kubernetes_pod_operator.KubernetesPodOperator(
         "--PROJECT_NAME", gcp_project_id,
         "--CLOUDDLP_CONFIG", "{{dag_run.conf['clouddlp_config']}}",
         "--BUCKET_NAME", "{{dag_run.conf['target_bucket_name']}}",
-        "--TARGET_FILE_PATH", "{{dag_run.conf['staging_file_path']}}",
+        "--TARGET_FILE_PATH", "{{ti.xcom_pull(task_ids='attach_header_trailer_records',key='source_blob')}}",
         "--LOGGING_CONFIG", "{{dag_run.conf['logging_config']}}"
     ],
     get_logs=True,
@@ -272,11 +280,6 @@ pii_pci_checker = kubernetes_pod_operator.KubernetesPodOperator(
     trigger_rule=TriggerRule.ALL_SUCCESS,
 )
 
-attach_header_trailer_records = PythonOperator(
-    task_id="attach_header_trailer_records",
-    python_callable=attach_header_and_trailer_records,
-    provide_context=True,
-    dag=dag,
-)
 
-start >> run_archive >> extract_header_and_trailer_records >> create_dataproc_cluster >> run_dataproc_spark >> pii_pci_checker >> attach_header_trailer_records >> end
+
+start >> run_archive >> extract_header_and_trailer_records >> create_dataproc_cluster >> run_dataproc_spark >> attach_header_trailer_records >> pii_pci_checker >> end
