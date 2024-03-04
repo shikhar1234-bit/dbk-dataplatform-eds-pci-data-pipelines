@@ -18,7 +18,7 @@ class ObfuscateColumnsTransformer(BaseTransformer):
                 "Obfuscate_columns":[
                         {
                             'column_name': 'load_date',
-                            'type': 'hashing',
+                            'type': 'hashing'('masking),
                             'details':{
                                 'algorithm': 'SHA-2',
                                 'bit_length':256 (Only for SHA-2 algorithm, bit length can be 256 or 224 or 384 etc)
