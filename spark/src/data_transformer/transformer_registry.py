@@ -2,6 +2,7 @@ from data_transformer.add_columns import AddColumnsTransformer
 from data_transformer.cast_columns import CastColumnsTransformer
 from data_transformer.obfuscate_columns import ObfuscateColumnsTransformer
 from data_transformer.replace_characters import ReplaceCharactersTransformer
+from data_transformer.copy_columns import CopyColumnsTransformer
 from commons.logger import logger
 from typing import Any
 
@@ -14,7 +15,8 @@ class TransformerRegistry:
             AddColumnsTransformer.get_name(): AddColumnsTransformer,
             CastColumnsTransformer.get_name(): CastColumnsTransformer,
             ObfuscateColumnsTransformer.get_name(): ObfuscateColumnsTransformer,
-            ReplaceCharactersTransformer.get_name(): ReplaceCharactersTransformer
+            ReplaceCharactersTransformer.get_name(): ReplaceCharactersTransformer,
+            CopyColumnsTransformer.get_name(): CopyColumnsTransformer
 
         }
 
