@@ -1,9 +1,10 @@
-from typing import List, Any
+from typing import Any
 from jsonschema import validate
 from data_transformer.mask_column_config_schema import masking_columns_schema
 from data_transformer.base_obfuscator import BaseObfuscator
 from commons.logger import logger
-from pyspark.sql.functions import regexp_replace
+from pyspark.sql.functions import lit, udf
+from pyspark.sql.types import StringType
 
 log = logger.get_logger(__name__)
 
@@ -17,16 +18,17 @@ class MaskingColumnsObfuscator(BaseObfuscator):
         :param dataframe
             transform_config: a dictionary containing column name, it's value and datatype
             Example -
-                "mask_columns":[
-                        {
-                            'column_name': 'load_date',
-                            'type': 'masking',
-                            'details':{
-                                'regexp': '.(?=.{4})',
-                                'replace_char': '*'
-                            }
-                         }
-                    ]
+                "obfuscate_columns":[
+                    {
+                        'column_name': 'email',
+                        'type': 'masking',
+                        'details':{
+                            "unmasked_characters_from_start_length" : 4,
+                            "unmasked_characters_from_end_length" : 4,
+                            "masking_character" : "*"
+                        }
+                    }
+                ]
             dataframe: dataframe object
         """
 
@@ -68,13 +70,27 @@ class MaskingColumnsObfuscator(BaseObfuscator):
         self.__obfuscate_column_in_dataframe(column_name, details)
         log.info('obfuscating column successful')
 
+    @udf(returnType=StringType())
+    def __mask_columns(self, column, unmasked_characters_from_start_length, unmasked_characters_from_end_length,
+                       masking_character):
+        remaining_char_length = len(column) - (unmasked_characters_from_start_length +
+                                               unmasked_characters_from_end_length)
+        masked_string = remaining_char_length * masking_character
+
+        return column[0, unmasked_characters_from_start_length] + masked_string + \
+               column[-unmasked_characters_from_end_length:]
+
     def __obfuscate_column_in_dataframe(self, col_name, details) -> None:
         """
         Obfuscate a column in the dataframe
         Parameters:
             col_name: column which needs to be added
-            details: algorithm to use for obfuscation like md5 or sha2 etc
+            details: masking details like which character to mask and which to exclude e.g - unmask first 4 characters
         """
-        regexp = details['regexp']
-        replace_char = details['replace_char']
-        self.dataframe = self.dataframe.withColumn(col_name, regexp_replace(col_name, regexp, replace_char))
+        unmasked_characters_from_start_length = details.get("unmasked_characters_from_start_length", 0)
+        unmasked_characters_from_end_length = details.get("unmasked_characters_from_end_length", 0)
+        masking_character = details.get("masking_character", "*")
+        self.dataframe = self.dataframe.withColumn(col_name, self.__mask_columns(self.dataframe[col_name],
+                                                                                 lit(unmasked_characters_from_start_length),
+                                                                                 lit(unmasked_characters_from_end_length),
+                                                                                 masking_character))

@@ -16,15 +16,24 @@ class ObfuscateColumnsTransformer(BaseTransformer):
             transform_config: a dictionary containing column name, it's value and datatype
             Example -
                 "Obfuscate_columns":[
-                        {
-                            'column_name': 'load_date',
-                            'type': 'hashing'('masking),
-                            'details':{
-                                'algorithm': 'SHA-2',
-                                'bit_length':256 (Only for SHA-2 algorithm, bit length can be 256 or 224 or 384 etc)
-                            }
-                         }
-                    ]
+                    {
+                        'column_name': 'load_date',
+                        'type': 'hashing',
+                        'details':{
+                            'algorithm': 'SHA-2',
+                            'bit_length':256 (Only for SHA-2 algorithm, bit length can be 256 or 224 or 384 etc)
+                        }
+                     },
+                    {
+                        'column_name': 'email',
+                        'type': 'masking',
+                        'details':{
+                            "unmasked_characters_from_start_length" : 4,
+                            "unmasked_characters_from_end_length" : 4,
+                            "masking_character" : "*"
+                        }
+                    }
+                ]
             dataframe: dataframe object
         """
 
