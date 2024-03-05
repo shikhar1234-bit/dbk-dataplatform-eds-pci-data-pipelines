@@ -85,7 +85,7 @@ def main():
         if response_file_uri is not None:
             error_message = f"File gs://{args.BUCKET_NAME}/{args.TARGET_FILE_PATH} has non-obfuscated sensitive information - {response_file_uri}"
             log.info('cloud logger error msg - %s', error_message)
-            cloud_logger.log_failure(time.time() - start_time, error_message, traceback.format_exc())
+            cloud_logger.log_failure(time.time() - start_time, error_message, traceback.format_exc(),status='WARNING')
         # delete temporary table
         delete_bigquery_temptable(bigquery_manager, args, temp_table_name)
         if args.LOGGING_CONFIG is not None:

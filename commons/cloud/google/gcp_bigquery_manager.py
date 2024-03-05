@@ -75,12 +75,19 @@ class GCPBigqueryManager:
         :param gcs_uri: uri of blob
         :param format: file format
         """
-        df = self.read_full_table(project_name, dataset_name, table_name)
         match format:
-            case 'CSV':
-                df.to_csv(gcs_uri, index=False)
+            case 'NEWLINE_DELIMITED_JSON':
+                job_config = bigquery.job.ExtractJobConfig(destination_format='NEWLINE_DELIMITED_JSON')
             case _:
                 raise ValueError(f'export format {format} not supported.')
+        job = self.client.extract_table(
+            f'{project_name}.{dataset_name}.{table_name}',
+            gcs_uri,
+            job_config=job_config
+        )
+        job.result()
+        if job.state == "DONE":
+            log.info("Load job successful")
 
     def download(self, project_name: str, dataset_name: str, table_name: str, local_filepath: str) -> str:
         """

@@ -63,7 +63,7 @@ class GCPCloudLoggingManager:
         )
 
     def log_failure(self, time_elapsed: float, error_message: str, stack_trace: str,
-                    error_code: Optional[str] = None) -> None:
+                    error_code: Optional[str] = None, status: Optional[str] = 'FAILURE') -> None:
         """
         Logs failure on cloud logger.
 
@@ -76,7 +76,7 @@ class GCPCloudLoggingManager:
         self.cloud_logger.log_struct(
             {
                 "workflow_identifier": self.logging_config.get("workflow_identifier"),
-                "status": "FAILURE",
+                "status": status,
                 "vendor_name": self.logging_config.get("vendor_name"),
                 "vendor_type": self.logging_config.get("vendor_type"),
                 "component": self.logging_config.get("component"),
