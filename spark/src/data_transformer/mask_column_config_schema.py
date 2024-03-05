@@ -6,8 +6,8 @@ masking_columns_schema = {
         "details": {
             "type": "object",
             "properties": {
-                "unmasked_characters_from_start_length": {"type": "string"},
-                "unmasked_characters_from_end_length": {"type": "string"},
+                "unmasked_characters_from_start_length": {"type": "number"},
+                "unmasked_characters_from_end_length": {"type": "number"},
                 "masking_character": {"type": "string"}
             },
         },
