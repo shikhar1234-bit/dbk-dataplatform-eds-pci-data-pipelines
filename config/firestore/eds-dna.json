@@ -6,18 +6,19 @@
                 "obfuscate_columns": [
                     {
                         "column_name": "CARDNBR",
-                        "type": "HASHING",
+                        "type": "MASKING",
                         "details": {
-                            "algorithm": "SHA-2",
-                            "bit_length": 256
+                            "unmasked_characters_from_start_length" : 0,
+                            "unmasked_characters_from_end_length" : 4,
+                            "masking_character" : "*"
                         }
                     },
                     {
                         "column_name": "EXTCARDNBR",
                         "type": "HASHING",
                         "details": {
-                            "algorithm": "SHA-2",
-                            "bit_length": 256
+                            "unmasked_characters_from_end_length" : 4,
+                            "masking_character" : "*"
                         }
                     }
                 ],
