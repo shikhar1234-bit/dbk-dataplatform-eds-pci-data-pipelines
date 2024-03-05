@@ -5,7 +5,7 @@
             "post_process_config": {
                 "obfuscate_columns": [
                     {
-                        "column_name": "CARDNBR",
+                        "column_name": "CARDNBR_masked",
                         "type": "MASKING",
                         "details": {
                             "unmasked_characters_from_start_length" : 0,
@@ -14,7 +14,7 @@
                         }
                     },
                     {
-                        "column_name": "EXTCARDNBR",
+                        "column_name": "EXTCARDNBR_masked",
                         "type": "HASHING",
                         "details": {
                             "unmasked_characters_from_end_length" : 4,
@@ -135,7 +135,17 @@
                         "type": "struct"
                     },
                     "compression": "SNAPPY"
-                }
+                },
+                "copy_columns": [
+                    {
+                        "column_name": "CARDNBR",
+                        "reference_column_name": "CARDNBR_masked"
+                    },
+                    {
+                        "column_name": "EXTCARDNBR_masked",
+                        "reference_column_name": "str"
+                    }
+                ]
             },
             "logging_config": {
                 "vendor_name": "DNA",

@@ -22,7 +22,6 @@ def arg_parser() -> argparse.Namespace:
 def update_firestore_config(args):
     """
     This function read config file from GCS and update collection in Firestore
-
     """
     # Config required for cloud function
     project_id = args['gcp_project_id']
