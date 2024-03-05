@@ -87,8 +87,8 @@ class MaskingColumnsObfuscator(BaseObfuscator):
             col_name: column which needs to be added
             details: masking details like which character to mask and which to exclude e.g - unmask first 4 characters
         """
-        unmasked_characters_from_start_length = details.get("unmasked_characters_from_start_length", 0)
-        unmasked_characters_from_end_length = details.get("unmasked_characters_from_end_length", 0)
+        unmasked_characters_from_start_length = int(details.get("unmasked_characters_from_start_length", 0))
+        unmasked_characters_from_end_length = int(details.get("unmasked_characters_from_end_length", 0))
         masking_character = details.get("masking_character", "*")
         self.dataframe = self.dataframe.withColumn(col_name, self.__mask_columns(self.dataframe[col_name],
                                                                                  lit(unmasked_characters_from_start_length),
