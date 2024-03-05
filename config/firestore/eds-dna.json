@@ -142,8 +142,8 @@
                         "reference_column_name": "CARDNBR_masked"
                     },
                     {
-                        "column_name": "EXTCARDNBR_masked",
-                        "reference_column_name": "str"
+                        "column_name": "EXTCARDNBR",
+                        "reference_column_name": "EXTCARDNBR_masked"
                     }
                 ]
             },
