@@ -21,7 +21,7 @@ class MaskingColumnsObfuscator(BaseObfuscator):
                 "obfuscate_columns":[
                     {
                         'column_name': 'email',
-                        'type': 'masking',
+                        'type': 'MASKING',
                         'details':{
                             "unmasked_characters_from_start_length" : 4,
                             "unmasked_characters_from_end_length" : 4,
@@ -84,13 +84,13 @@ class MaskingColumnsObfuscator(BaseObfuscator):
         """
         Obfuscate a column in the dataframe
         Parameters:
-            col_name: column which needs to be added
+            col_name: column which needs to be masked
             details: masking details like which character to mask and which to exclude e.g - unmask first 4 characters
         """
-        unmasked_characters_from_start_length = int(details.get("unmasked_characters_from_start_length", 0))
-        unmasked_characters_from_end_length = int(details.get("unmasked_characters_from_end_length", 0))
+        unmasked_characters_from_start_length = details.get("unmasked_characters_from_start_length", 0)
+        unmasked_characters_from_end_length = details.get("unmasked_characters_from_end_length", 0)
         masking_character = details.get("masking_character", "*")
         self.dataframe = self.dataframe.withColumn(col_name, self.__mask_columns(self.dataframe[col_name],
                                                                                  lit(unmasked_characters_from_start_length),
                                                                                  lit(unmasked_characters_from_end_length),
-                                                                                 masking_character))
+                                                                                 lit(masking_character)))
