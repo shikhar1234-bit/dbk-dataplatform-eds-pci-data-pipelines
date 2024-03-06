@@ -7,9 +7,9 @@ from app_config import DATASET
 from commons.cloud.google.gcp_credential_manager import GCPCredentialManager, GCS_SERVICE
 from commons.cloud.google.gcp_bigquery_manager import GCPBigqueryManager
 from commons.cloud.google.gcp_storage_manager import GCPStorageManager
-
+import time
 log = logger.get_logger(__name__)
-FILE_FORMAT = 'CSV'
+FILE_FORMAT = 'NEWLINE_DELIMITED_JSON'
 
 
 class Inspect(CloudDlp):
@@ -76,7 +76,7 @@ class Inspect(CloudDlp):
         log.info("response dataframe shape %s", df.shape)
         if df.shape[0] == 0:
             return None
-        response_file_name = f'{clouddlp_response_table}.{FILE_FORMAT.lower()}'
+        response_file_name = f'{clouddlp_response_table}.json'
         response_cloud_path = f"{'/'.join(self.args.TARGET_FILE_PATH.split('/')[:-1])}/{response_file_name}"
         response_uri = f'gs://{self.args.CLOUDDLP_CONFIG["response_bucket_name"].format(GCP_PROJECT_ID=self.args.PROJECT_NAME)}/{response_cloud_path}'
         self.bigquery_manager.export_to_gcs(self.args.PROJECT_NAME, DATASET, clouddlp_response_table, response_uri,
@@ -97,6 +97,15 @@ class Inspect(CloudDlp):
         clouddlp_response_table = response.inspect_details.requested_options.job_config.actions[
             0].save_findings.output_config.table.table_id
         log.info('clouddlp response table name %s', clouddlp_response_table)
+        while(response.state != dlp_v2.types.DlpJob.JobState.DONE and response.state != dlp_v2.types.DlpJob.JobState.FAILED):
+            response = dlp_client.get_dlp_job(request={"name": response.name})
+        else:
+            if response.state == dlp_v2.types.DlpJob.JobState.FAILED:
+                time.sleep(60)
+                raise Exception(f'cloud dlp job {response.name} failed!')
+            elif response.state == dlp_v2.types.DlpJob.JobState.DONE:
+                time.sleep(60)
+                log.info('clouddlp job %s is successful', response.name)
         response_uri = self.write_out_to_gcs(clouddlp_response_table)
         self.delete_bigquery_responsetable(clouddlp_response_table)
         return response_uri
