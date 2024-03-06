@@ -70,14 +70,15 @@ class MaskingColumnsObfuscator(BaseObfuscator):
         self.__obfuscate_column_in_dataframe(column_name, details)
         log.info('obfuscating column successful')
 
+    @staticmethod
     @udf(returnType=StringType())
-    def __mask_columns(self, column, unmasked_characters_from_start_length, unmasked_characters_from_end_length,
-                       masking_character):
+    def mask_columns(column, unmasked_characters_from_start_length, unmasked_characters_from_end_length,
+                     masking_character):
         remaining_char_length = len(column) - (unmasked_characters_from_start_length +
                                                unmasked_characters_from_end_length)
         masked_string = remaining_char_length * masking_character
 
-        return column[0, unmasked_characters_from_start_length] + masked_string + \
+        return column[0: unmasked_characters_from_start_length] + masked_string + \
                column[-unmasked_characters_from_end_length:]
 
     def __obfuscate_column_in_dataframe(self, col_name, details) -> None:
@@ -90,7 +91,7 @@ class MaskingColumnsObfuscator(BaseObfuscator):
         unmasked_characters_from_start_length = details.get("unmasked_characters_from_start_length", 0)
         unmasked_characters_from_end_length = details.get("unmasked_characters_from_end_length", 0)
         masking_character = details.get("masking_character", "*")
-        self.dataframe = self.dataframe.withColumn(col_name, self.__mask_columns(self.dataframe[col_name],
-                                                                                 lit(unmasked_characters_from_start_length),
-                                                                                 lit(unmasked_characters_from_end_length),
-                                                                                 lit(masking_character)))
+        self.dataframe = self.dataframe.withColumn(col_name, self.mask_columns(col_name,
+                                                                               lit(unmasked_characters_from_start_length),
+                                                                               lit(unmasked_characters_from_end_length),
+                                                                               lit(masking_character)))

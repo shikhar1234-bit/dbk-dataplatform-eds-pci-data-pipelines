@@ -30,6 +30,14 @@
                     {
                         "column_name": "EXTCARDNBR",
                         "column_type": "str"
+                    },
+                    {
+                        "column_name": "CARDNBR_masked",
+                        "column_type": "str"
+                    },
+                    {
+                        "column_name": "EXTCARDNBR_masked",
+                        "column_type": "str"
                     }
                 ],
                 "output_data": {

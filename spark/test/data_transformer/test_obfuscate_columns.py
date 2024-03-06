@@ -7,6 +7,7 @@ from commons.logger import logger
 
 log = logger.get_logger(__name__)
 
+
 @pytest.mark.parametrize('test_case', test_cases['positive_test_cases'])
 def test_positive(spark_session, transformer_registry, test_case):
     input_data = test_case['input']['data']
