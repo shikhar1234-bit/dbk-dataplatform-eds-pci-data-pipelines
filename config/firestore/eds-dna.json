@@ -138,12 +138,12 @@
                 },
                 "copy_columns": [
                     {
-                        "column_name": "CARDNBR",
-                        "reference_column_name": "CARDNBR_masked"
+                        "column_name": "CARDNBR_masked",
+                        "reference_column_name": "CARDNBR"
                     },
                     {
-                        "column_name": "EXTCARDNBR",
-                        "reference_column_name": "EXTCARDNBR_masked"
+                        "column_name": "EXTCARDNBR_masked",
+                        "reference_column_name": "EXTCARDNBR"
                     }
                 ]
             },
