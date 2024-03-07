@@ -270,6 +270,47 @@ test_cases = {
                     'type': 'MASKING'
                 }
             ],
+        },
+        {
+            "input": {
+                "data": [
+                    ("Tom", "20", "tom7654@gmail.com"),
+                    ("Joseph", "21", "joseph876h@gmail.com"),
+                    ("Krish", "19", "krish7gf5@gmail.com"),
+                    ("John", "18", "john12@gmail.com"),
+                    (None, "18", "vic_rocks404@gmail.com")
+
+                ],
+                "schema": StructType([
+                    StructField("name", StringType(), True),
+                    StructField("age", StringType(), True),
+                    StructField("email", StringType(), True)
+                ])
+            },
+            "output": {
+                "data": [
+                    ("Tom", "20", "tom7654@gmail.com"),
+                    ("**seph", "21", "joseph876h@gmail.com"),
+                    ("*rish", "19", "krish7gf5@gmail.com"),
+                    ("John", "18", "john12@gmail.com"),
+                    (None, "18", "vic_rocks404@gmail.com")
+                ],
+                "schema": StructType([
+                    StructField("name", StringType(), True),
+                    StructField("age", StringType(), True),
+                    StructField("email", StringType(), True)
+                ])
+            },
+            "obfuscate_columns": [
+                {
+                    'column_name': 'name',
+                    'details': {
+                        'unmasked_characters_from_end_length': 4,
+                        'masking_character': '*'
+                    },
+                    'type': 'MASKING'
+                }
+            ],
         }
 
     ],

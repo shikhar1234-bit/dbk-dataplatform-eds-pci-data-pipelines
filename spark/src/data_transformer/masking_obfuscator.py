@@ -74,6 +74,8 @@ class MaskingColumnsObfuscator(BaseObfuscator):
     @udf(returnType=StringType())
     def mask_columns(column, unmasked_characters_from_start_length, unmasked_characters_from_end_length,
                      masking_character):
+        if not isinstance(column, str):
+            return None
         remaining_char_length = len(column) - (unmasked_characters_from_start_length +
                                                unmasked_characters_from_end_length)
         masked_string = remaining_char_length * masking_character
