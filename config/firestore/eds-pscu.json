@@ -5,6 +5,38 @@
             "post_process_config": {
                 "obfuscate_columns": [
                     {
+                        "column_name": "CHD_ACCOUNT_NUMBER",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "CHD_CROSS_REFERENCE_ACCT_NO",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "CHD_NEW_XREF_NO_1",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "CHD_NEW_XREF_NO_2",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
                         "column_name": "CHD_ACCOUNT_NUMBER_masked",
                         "type": "MASKING",
                         "details": {
@@ -610,6 +642,22 @@
             "post_process_config": {
                 "obfuscate_columns": [
                     {
+                        "column_name": "RDT_CHD_ACCOUNT_NUMBER",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "RDT_ENTERED_CHD_ACCT",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
                         "column_name": "RDT_CHD_ACCOUNT_NUMBER_masked",
                         "type": "MASKING",
                         "details": {
@@ -811,6 +859,14 @@
             "pre_process_config": {},
             "post_process_config": {
                 "obfuscate_columns": [
+                    {
+                        "column_name": "CHD_ACCOUNT_NUMBER",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
                     {
                         "column_name": "CHD_ACCOUNT_NUMBER_masked",
                         "type": "MASKING",
@@ -1056,6 +1112,14 @@
             "post_process_config": {
                 "obfuscate_columns": [
                     {
+                        "column_name": "CHD_ACCOUNT_NUMBER",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
                         "column_name": "CHD_ACCOUNT_NUMBER_masked",
                         "type": "MASKING",
                         "details": {
@@ -1224,6 +1288,14 @@
             "post_process_config": {
                 "obfuscate_columns": [
                     {
+                        "column_name": "CHD_ACCOUNT_NUMBER",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
                         "column_name": "CHD_ACCOUNT_NUMBER_masked",
                         "type": "MASKING",
                         "details": {
@@ -1382,6 +1454,22 @@
             "pre_process_config": {},
             "post_process_config": {
                 "obfuscate_columns": [
+                    {
+                        "column_name": "PINS_OUT_KEY_FULL_ACCOUNT",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "PINS_OUT_PI_ID",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
                     {
                         "column_name": "PINS_OUT_KEY_FULL_ACCOUNT_masked",
                         "type": "MASKING",

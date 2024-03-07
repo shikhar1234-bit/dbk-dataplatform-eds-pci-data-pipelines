@@ -4,6 +4,15 @@
             "pre_process_config": {},
             "post_process_config": {
                 "obfuscate_columns": [
+
+                    {
+                        "column_name": "dps_acct_num",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
                     {
                         "column_name": "dps_acct_num_masked",
                         "type": "MASKING",
@@ -403,6 +412,14 @@
             "pre_process_config": {},
             "post_process_config": {
                 "obfuscate_columns": [
+                    {
+                        "column_name": "dps_acct_num",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
                     {
                         "column_name": "dps_acct_num_masked",
                         "type": "MASKING",

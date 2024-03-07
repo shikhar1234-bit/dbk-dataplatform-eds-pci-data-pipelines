@@ -5,6 +5,22 @@
             "post_process_config": {
                 "obfuscate_columns": [
                     {
+                        "column_name": "CARDNBR",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "EXTCARDNBR",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
                         "column_name": "CARDNBR_masked",
                         "type": "MASKING",
                         "details": {
@@ -23,15 +39,11 @@
                 ],
                 "cast_columns": [
                     {
-                        "column_name": "CARDNBR_masked",
+                        "column_name": "CARDNBR",
                         "column_type": "str"
                     },
                     {
                         "column_name": "CARDNBR_masked",
-                        "column_type": "str"
-                    },
-                    {
-                        "column_name": "EXTCARDNBR_masked",
                         "column_type": "str"
                     }
                 ],
@@ -171,6 +183,14 @@
             "pre_process_config": {},
             "post_process_config": {
                 "obfuscate_columns": [
+                    {
+                        "column_name": "EXTACCTNBR",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
                     {
                         "column_name": "EXTACCTNBR_masked",
                         "type": "MASKING",
