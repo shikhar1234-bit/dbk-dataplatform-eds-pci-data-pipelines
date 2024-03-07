@@ -3,32 +3,6 @@
         "omaha_cardholder": {
             "pre_process_config": {},
             "post_process_config": {
-                "cast_columns": [
-                    {
-                        "column_name": "CHD_ACCOUNT_NUMBER",
-                        "column_type": "str"
-                    },
-                    {
-                        "column_name": "CHD_CHECKING_ACCT_NO",
-                        "column_type": "str"
-                    },
-                    {
-                        "column_name": "CHD_CROSS_REFERENCE_ACCT_NO",
-                        "column_type": "str"
-                    },
-                    {
-                        "column_name": "CHD_SAVINGS_ACCT_NO",
-                        "column_type": "str"
-                    },
-                    {
-                        "column_name": "CHD_SOC_SECURITY_NO",
-                        "column_type": "str"
-                    },
-                    {
-                        "column_name": "CHD_SECONDARY_SOC_SEC_NO",
-                        "column_type": "str"
-                    }
-                ],
                 "obfuscate_columns": [
                     {
                         "column_name": "CHD_ACCOUNT_NUMBER",
@@ -39,39 +13,7 @@
                         }
                     },
                     {
-                        "column_name": "CHD_CHECKING_ACCT_NO",
-                        "type": "HASHING",
-                        "details": {
-                            "algorithm": "SHA-2",
-                            "bit_length": 256
-                        }
-                    },
-                    {
                         "column_name": "CHD_CROSS_REFERENCE_ACCT_NO",
-                        "type": "HASHING",
-                        "details": {
-                            "algorithm": "SHA-2",
-                            "bit_length": 256
-                        }
-                    },
-                    {
-                        "column_name": "CHD_SAVINGS_ACCT_NO",
-                        "type": "HASHING",
-                        "details": {
-                            "algorithm": "SHA-2",
-                            "bit_length": 256
-                        }
-                    },
-                    {
-                        "column_name": "CHD_SOC_SECURITY_NO",
-                        "type": "HASHING",
-                        "details": {
-                            "algorithm": "SHA-2",
-                            "bit_length": 256
-                        }
-                    },
-                    {
-                        "column_name": "CHD_SECONDARY_SOC_SEC_NO",
                         "type": "HASHING",
                         "details": {
                             "algorithm": "SHA-2",
@@ -92,6 +34,38 @@
                         "details": {
                             "algorithm": "SHA-2",
                             "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "CHD_ACCOUNT_NUMBER_masked",
+                        "type": "MASKING",
+                        "details": {
+                            "unmasked_characters_from_end_length" : 4,
+                            "masking_character" : "*"
+                        }
+                    },
+                    {
+                        "column_name": "CHD_CROSS_REFERENCE_ACCT_NO_masked",
+                        "type": "MASKING",
+                        "details": {
+                            "unmasked_characters_from_end_length" : 4,
+                            "masking_character" : "*"
+                        }
+                    },
+                    {
+                        "column_name": "CHD_NEW_XREF_NO_1_masked",
+                        "type": "MASKING",
+                        "details": {
+                            "unmasked_characters_from_end_length" : 4,
+                            "masking_character" : "*"
+                        }
+                    },
+                    {
+                        "column_name": "CHD_NEW_XREF_NO_2_masked",
+                        "type": "MASKING",
+                        "details": {
+                            "unmasked_characters_from_end_length" : 4,
+                            "masking_character" : "*"
                         }
                     }
                 ],
@@ -626,7 +600,25 @@
                     "delimiter": "|",
                     "header": true,
                     "coalesce": true
-                }
+                },
+                "copy_columns": [
+                    {
+                        "column_name": "CHD_ACCOUNT_NUMBER_masked",
+                        "reference_column_name": "CHD_ACCOUNT_NUMBER"
+                    },
+                    {
+                        "column_name": "CHD_CROSS_REFERENCE_ACCT_NO_masked",
+                        "reference_column_name": "CHD_CROSS_REFERENCE_ACCT_NO"
+                    },
+                    {
+                        "column_name": "CHD_NEW_XREF_NO_1_masked",
+                        "reference_column_name": "CHD_NEW_XREF_NO_1"
+                    },
+                    {
+                        "column_name": "CHD_NEW_XREF_NO_2_masked",
+                        "reference_column_name": "CHD_NEW_XREF_NO_2"
+                    }
+                ]
             },
             "logging_config": {
                 "vendor_name": "PSCU",
@@ -658,7 +650,7 @@
                         }
                     },
                     {
-                        "column_name": "RDT_MRCH_ACCOUNT_NUMBER",
+                        "column_name": "RDT_ENTERED_CHD_ACCT",
                         "type": "HASHING",
                         "details": {
                             "algorithm": "SHA-2",
@@ -666,11 +658,19 @@
                         }
                     },
                     {
-                        "column_name": "RDT_ENTERED_CHD_ACCT_NO",
-                        "type": "HASHING",
+                        "column_name": "RDT_CHD_ACCOUNT_NUMBER_masked",
+                        "type": "MASKING",
                         "details": {
-                            "algorithm": "SHA-2",
-                            "bit_length": 256
+                            "unmasked_characters_from_end_length" : 4,
+                            "masking_character" : "*"
+                        }
+                    },
+                    {
+                        "column_name": "RDT_ENTERED_CHD_ACCT_NO_masked",
+                        "type": "MASKING",
+                        "details": {
+                            "unmasked_characters_from_end_length" : 4,
+                            "masking_character" : "*"
                         }
                     }
                 ],
@@ -824,7 +824,17 @@
                     "delimiter": "|",
                     "header": true,
                     "coalesce": true
-                }
+                },
+                "copy_columns": [
+                    {
+                        "column_name": "RDT_CHD_ACCOUNT_NUMBER_masked",
+                        "reference_column_name": "RDT_CHD_ACCOUNT_NUMBER"
+                    },
+                    {
+                        "column_name": "RDT_ENTERED_CHD_ACCT_NO_masked",
+                        "reference_column_name": "RDT_ENTERED_CHD_ACCT_NO"
+                    }
+                ]
             },
             "logging_config": {
                 "vendor_name": "PSCU",
@@ -848,12 +858,6 @@
         "cardholder_user_defined": {
             "pre_process_config": {},
             "post_process_config": {
-                "cast_columns": [
-                    {
-                        "column_name": "CHD_ACCOUNT_NUMBER",
-                        "column_type": "str"
-                    }
-                ],
                 "obfuscate_columns": [
                     {
                         "column_name": "CHD_ACCOUNT_NUMBER",
@@ -861,6 +865,14 @@
                         "details": {
                             "algorithm": "SHA-2",
                             "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "CHD_ACCOUNT_NUMBER_masked",
+                        "type": "MASKING",
+                        "details": {
+                            "unmasked_characters_from_end_length" : 4,
+                            "masking_character" : "*"
                         }
                     }
                 ],
@@ -1068,7 +1080,13 @@
                     "delimiter": "|",
                     "header": true,
                     "coalesce": true
-                }
+                },
+                "copy_columns": [
+                    {
+                        "column_name": "CHD_ACCOUNT_NUMBER_masked",
+                        "reference_column_name": "CHD_ACCOUNT_NUMBER"
+                    }
+                ]
             },
             "logging_config": {
                 "vendor_name": "PSCU",
@@ -1092,12 +1110,6 @@
         "cardholder_promotion": {
             "pre_process_config": {},
             "post_process_config": {
-                "cast_columns": [
-                    {
-                        "column_name": "CHD_ACCOUNT_NUMBER",
-                        "column_type": "str"
-                    }
-                ],
                 "obfuscate_columns": [
                     {
                         "column_name": "CHD_ACCOUNT_NUMBER",
@@ -1105,6 +1117,14 @@
                         "details": {
                             "algorithm": "SHA-2",
                             "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "CHD_ACCOUNT_NUMBER_masked",
+                        "type": "MASKING",
+                        "details": {
+                            "unmasked_characters_from_end_length" : 4,
+                            "masking_character" : "*"
                         }
                     }
                 ],
@@ -1237,7 +1257,13 @@
                     "delimiter": "|",
                     "header": true,
                     "coalesce": true
-                }
+                },
+                "copy_columns": [
+                    {
+                        "column_name": "CHD_ACCOUNT_NUMBER_masked",
+                        "reference_column_name": "CHD_ACCOUNT_NUMBER"
+                    }
+                ]
             },
             "logging_config": {
                 "vendor_name": "PSCU",
@@ -1260,12 +1286,6 @@
         "cardholder_loyalty": {
             "pre_process_config": {},
             "post_process_config": {
-                "cast_columns": [
-                    {
-                        "column_name": "CHD_ACCOUNT_NUMBER",
-                        "column_type": "str"
-                    }
-                ],
                 "obfuscate_columns": [
                     {
                         "column_name": "CHD_ACCOUNT_NUMBER",
@@ -1273,6 +1293,14 @@
                         "details": {
                             "algorithm": "SHA-2",
                             "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "CHD_ACCOUNT_NUMBER_masked",
+                        "type": "MASKING",
+                        "details": {
+                            "unmasked_characters_from_end_length" : 4,
+                            "masking_character" : "*"
                         }
                     }
                 ],
@@ -1396,7 +1424,13 @@
                     "delimiter": "|",
                     "header": true,
                     "coalesce": true
-                }
+                },
+                "copy_columns": [
+                    {
+                        "column_name": "CHD_ACCOUNT_NUMBER_masked",
+                        "reference_column_name": "CHD_ACCOUNT_NUMBER"
+                    }
+                ]
             },
             "logging_config": {
                 "vendor_name": "PSCU",
@@ -1429,7 +1463,7 @@
                         }
                     },
                     {
-                        "column_name": "ALTC_OUT_ALTR_CUST_ID",
+                        "column_name": "PINS_OUT_PI_ID",
                         "type": "HASHING",
                         "details": {
                             "algorithm": "SHA-2",
@@ -1437,11 +1471,19 @@
                         }
                     },
                     {
-                        "column_name": "PINS_OUT_PI_ID",
-                        "type": "HASHING",
+                        "column_name": "PINS_OUT_KEY_FULL_ACCOUNT_masked",
+                        "type": "MASKING",
                         "details": {
-                            "algorithm": "SHA-2",
-                            "bit_length": 256
+                            "unmasked_characters_from_end_length" : 4,
+                            "masking_character" : "*"
+                        }
+                    },
+                    {
+                        "column_name": "PINS_OUT_PI_ID_masked",
+                        "type": "MASKING",
+                        "details": {
+                            "unmasked_characters_from_end_length" : 4,
+                            "masking_character" : "*"
                         }
                     }
                 ],
@@ -1637,7 +1679,17 @@
                     "delimiter": "|",
                     "header": true,
                     "coalesce": true
-                }
+                },
+                "copy_columns": [
+                    {
+                        "column_name": "PINS_OUT_KEY_FULL_ACCOUNT_masked",
+                        "reference_column_name": "PINS_OUT_KEY_FULL_ACCOUNT"
+                    },
+                    {
+                        "column_name": "PINS_OUT_PI_ID_masked",
+                        "reference_column_name": "PINS_OUT_PI_ID"
+                    }
+                ]
             },
             "logging_config": {
                 "vendor_name": "PSCU",
@@ -1653,7 +1705,7 @@
                 ],
                 "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
                 }
-            }
+        }
             
     }
 ]
