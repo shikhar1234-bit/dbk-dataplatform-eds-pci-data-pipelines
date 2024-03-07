@@ -8,7 +8,6 @@
                         "column_name": "CARDNBR_masked",
                         "type": "MASKING",
                         "details": {
-                            "unmasked_characters_from_start_length" : 0,
                             "unmasked_characters_from_end_length" : 4,
                             "masking_character" : "*"
                         }
@@ -173,10 +172,9 @@
             "post_process_config": {
                 "obfuscate_columns": [
                     {
-                        "column_name": "EXTACCTNBR",
+                        "column_name": "EXTACCTNBR_masked",
                         "type": "MASKING",
                         "details": {
-                            "unmasked_characters_from_start_length" : 0,
                             "unmasked_characters_from_end_length" : 4,
                             "masking_character" : "*"
                         }
