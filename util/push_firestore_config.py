@@ -11,6 +11,7 @@ logger.setLevel(logging.INFO)
 FIRESTORE_GCS_FOLDER = 'firestore'
 EDS_VENDOR_FILE_NAME_LIST = ["eds-dna.json", "eds-visa-dps.json", "eds-pscu.json"]
 
+
 def arg_parser() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--folder_path", action="store", required=True)
@@ -22,6 +23,7 @@ def arg_parser() -> argparse.Namespace:
 def update_firestore_config(args):
     """
     This function read config file from GCS and update collection in Firestore
+
     """
     # Config required for cloud function
     project_id = args['gcp_project_id']

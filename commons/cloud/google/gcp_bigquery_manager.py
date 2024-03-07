@@ -1,10 +1,13 @@
 import pandas as pd
+from google.cloud import bigquery
 from google.cloud.bigquery.client import Client, Table
 from google.cloud.bigquery.table import RowIterator
 from google.cloud.bigquery import LoadJobConfig, WriteDisposition, ParquetOptions
 from commons.logger import logger
+from typing import Union
 
 log = logger.get_logger(__name__)
+SUPPORTED_FORMATS = ['NEWLINE_DELIMITED_JSON', 'PARQUET', 'CSV']
 
 
 class GCPBigqueryManager:
@@ -63,6 +66,29 @@ class GCPBigqueryManager:
         df: pd.DataFrame = self.execute_bq_query(query).to_dataframe()
         return df
 
+    def export_to_gcs(self, project_name: str, dataset_name: str, table_name: str, gcs_uri: str, format: str):
+        """
+        Read data from table and export it to gcs.
+        :param project_name: Cloud project name.
+        :param dataset_name: Dataset name in bigquery
+        :param table_name: The bigquery table name
+        :param gcs_uri: uri of blob
+        :param format: file format
+        """
+        match format:
+            case 'NEWLINE_DELIMITED_JSON':
+                job_config = bigquery.job.ExtractJobConfig(destination_format='NEWLINE_DELIMITED_JSON')
+            case _:
+                raise ValueError(f'export format {format} not supported.')
+        job = self.client.extract_table(
+            f'{project_name}.{dataset_name}.{table_name}',
+            gcs_uri,
+            job_config=job_config
+        )
+        job.result()
+        if job.state == "DONE":
+            log.info("Load job successful")
+
     def download(self, project_name: str, dataset_name: str, table_name: str, local_filepath: str) -> str:
         """
         Writes the table data as a csv file and return its file path.
@@ -76,6 +102,32 @@ class GCPBigqueryManager:
         table_df: pd.DataFrame = self.read_full_table(project_name, dataset_name, table_name)
         table_df.to_csv(local_filepath, index=False)
         return local_filepath
+
+    def create_dataset(self, project_name: str, dataset_name: str) -> None:
+        """
+        Creates a dataset
+
+        :param project_name: Cloud project name.
+        :param dataset_name: Dataset name in bigquery
+        :return:
+        """
+        self.client.create_dataset(bigquery.Dataset(f'{project_name}.{dataset_name}'), exists_ok=True)
+        log.info('created dataset %s', dataset_name)
+
+    def delete_dataset(self, project_name: str, dataset_name: str, delete_contents: bool = False,
+                       not_found_ok: bool = False) -> None:
+        """
+        Deletes a dataset
+
+        :param project_name: Cloud project name.
+        :param dataset_name: Dataset name in bigquery
+        :param delete_contents: delete contents in dataset
+        :param not_found_ok: not found ok check
+        :return:
+        """
+        self.client.delete_dataset(bigquery.Dataset(f'{project_name}.{dataset_name}'), delete_contents=delete_contents,
+                                   not_found_ok=not_found_ok)
+        log.info('created dataset %s', dataset_name)
 
     def truncate_table(self, project_name: str, dataset_name: str, table_name: str):
         """
@@ -94,11 +146,66 @@ class GCPBigqueryManager:
         :param table_name:
         :return: table instance
         """
-        table = self.client.get_table(f'{dataset_name}.{table_name}')
+        try:
+            table = self.client.get_table(f'{dataset_name}.{table_name}')
+            log.info('{%s}.{%s} exists!', dataset_name, table_name)
+        except Exception:
+            table = None
+            log.info('{%s}.{%s} does not exist!', dataset_name, table_name)
         return table
 
-    def load_to_bq_uri(self, dataset_name: str, table_name: str, disposition: WriteDisposition, fileformat: str,
-                       uri: str):
+    def get_loadjobconfig(self, table: Table, disposition: WriteDisposition, fileformat: str,
+                          autodetect: bool) -> LoadJobConfig:
+        """
+        Get load job config
+        :param table:
+        :param disposition:
+        :param fileformat:
+        :param autodetect:
+        :return: load job config
+        """
+        if fileformat not in SUPPORTED_FORMATS:
+            raise ValueError(f'Unsupported file format {fileformat} received while loading data.')
+
+        if autodetect:
+            # create a table using autodetect feature
+            config = LoadJobConfig(
+                autodetect=True,
+                write_disposition=disposition,
+                source_format=fileformat
+            )
+        else:
+            # create a table using schema
+            table_schema = table.schema
+            match fileformat:
+                case 'NEWLINE_DELIMITED_JSON':
+                    config = LoadJobConfig(
+                        schema=table_schema,
+                        ignore_unknown_values=True,
+                        write_disposition=disposition,
+                        source_format=fileformat
+                    )
+                case 'PARQUET':
+                    parquet_options = ParquetOptions()
+                    parquet_options.enable_list_inference = True
+                    config = LoadJobConfig(
+                        schema=table_schema,
+                        write_disposition=disposition,
+                        parquet_options=parquet_options,
+                        source_format=fileformat
+                    )
+                case 'CSV':
+                    config = LoadJobConfig(
+                        schema=table_schema,
+                        skip_leading_rows=1,
+                        write_disposition=disposition,
+                        source_format=fileformat
+                    )
+        return config
+
+    def load_to_bq_uri(self, dataset_name: str, table_name: str, disposition: Union[WriteDisposition, str],
+                       fileformat: str,
+                       uri: str, autodetect: bool = False):
         """
         This function loads data from uri provided
         :param dataset_name: name of dataset
@@ -106,39 +213,14 @@ class GCPBigqueryManager:
         :param disposition: load method to table
         :param fileformat: file format of file
         :param uri: uri of the file
+        :param autodetect: auto-detect schema check
         """
         table = self.get_table(dataset_name, table_name)
-        table_schema = table.schema
-        match fileformat:
-            case 'NEWLINE_DELIMITED_JSON':
-                config = LoadJobConfig(
-                    schema=table_schema,
-                    ignore_unknown_values=True,
-                    write_disposition=disposition,
-                    source_format=fileformat
-                )
-            case 'PARQUET':
-                parquet_options = ParquetOptions()
-                parquet_options.enable_list_inference = True
-                config = LoadJobConfig(
-                    schema=table_schema,
-                    write_disposition=disposition,
-                    parquet_options=parquet_options,
-                    source_format=fileformat
-                )
-            case 'CSV':
-                config = LoadJobConfig(
-                    schema=table_schema,
-                    skip_leading_rows=1,
-                    write_disposition=disposition,
-                    source_format=fileformat
-                )
-            case _:
-                raise ValueError(f"Unsupported file format {fileformat}")
+        config = self.get_loadjobconfig(table, disposition, fileformat, autodetect)
         log.info("loading data to table %s.%s", dataset_name, table_name)
         load_job = self.client.load_table_from_uri(
             source_uris=uri,
-            destination=table,
+            destination=f'{dataset_name}.{table_name}',
             job_config=config
         )
         load_job.result()

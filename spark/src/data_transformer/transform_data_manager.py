@@ -15,7 +15,7 @@ class TransformDataManager:
     CSV_FORMAT = 'CSV'
     PARQUET_FORMAT = 'PARQUET'
     FIXED_LENGTH_FILE_FORMAT = 'FIXED_LENGTH_FILE'
-    ORDER_OF_TRANSFORMATION = ["add_columns", "replace_characters", "cast_columns", "obfuscate_columns"]
+    ORDER_OF_TRANSFORMATION = ["add_columns", "copy_columns", "replace_characters", "cast_columns", "obfuscate_columns"]
 
     def __init__(self, args):
         """

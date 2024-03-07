@@ -2,8 +2,7 @@ name: Deploy PCI Pipeline to Non-prod Envs
 on:
   push:
     branches:
-      - "dev"
-      - "qal"
+      - "develop"
       
 permissions:
   id-token: write

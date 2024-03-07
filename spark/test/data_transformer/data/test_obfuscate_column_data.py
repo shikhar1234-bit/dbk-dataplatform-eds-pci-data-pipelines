@@ -110,31 +110,35 @@ test_cases = {
         },
         {
             "input": {
-            "data": [
-                ("Tom", 20, "6432 5687 1398 5432"),
-                ("Joseph", 21, "7633 6543 9876 0032"),
-                ("Krish", 19, "4634 1871 8742 3400"),
-                ("John", 18, "2341 1975 0000 1230"),
+                "data": [
+                    ("Tom", 20, "6432 5687 1398 5432"),
+                    ("Joseph", 21, "7633 6543 9876 0032"),
+                    ("Krish", 19, "4634 1871 8742 3400"),
+                    ("John", 18, "2341 1975 0000 1230"),
 
-            ],
-            "schema": StructType([
-                StructField("name", StringType(), True),
-                StructField("age", IntegerType(), True),
-                StructField("card_no", StringType(), True)])
-        },
+                ],
+                "schema": StructType([
+                    StructField("name", StringType(), True),
+                    StructField("age", IntegerType(), True),
+                    StructField("card_no", StringType(), True)])
+            },
             "output": {
-    "data": [
-        ("Tom", 20, "14a59d1a3747b60e6204a65ea6c977c2a930b149c737b2e837cb9afc85c1a92acc3894e7e054342bc6c8e63f9c7a9068"),
-        ("Joseph", 21, "eaa6c5809a4e78c37b84ca9cfb3bbfa1d39a5ed5e724a8a32f6c9eae7e9b597ca765a60012e5d6fba400356694d08ff7"),
-        ("Krish", 19, "38e761c8830bda6925a1053179b2c6761a7f6da472ebdd14c833cc8b845be056356a378c52862f80f5d03b46c47c00e0"),
-        ("John", 18, "c7b83334cd186cd9bd30b032d2f5560d75901f735cd230ca416f28da5703704f74a580a3d76b6a651a9a234207199641"),
+                "data": [
+                    ("Tom", 20,
+                     "14a59d1a3747b60e6204a65ea6c977c2a930b149c737b2e837cb9afc85c1a92acc3894e7e054342bc6c8e63f9c7a9068"),
+                    ("Joseph", 21,
+                     "eaa6c5809a4e78c37b84ca9cfb3bbfa1d39a5ed5e724a8a32f6c9eae7e9b597ca765a60012e5d6fba400356694d08ff7"),
+                    ("Krish", 19,
+                     "38e761c8830bda6925a1053179b2c6761a7f6da472ebdd14c833cc8b845be056356a378c52862f80f5d03b46c47c00e0"),
+                    ("John", 18,
+                     "c7b83334cd186cd9bd30b032d2f5560d75901f735cd230ca416f28da5703704f74a580a3d76b6a651a9a234207199641"),
 
-    ],
-    "schema": StructType([
-        StructField("name", StringType(), True),
-        StructField("age", IntegerType(), True),
-        StructField("card_no", StringType(), True)])
-},
+                ],
+                "schema": StructType([
+                    StructField("name", StringType(), True),
+                    StructField("age", IntegerType(), True),
+                    StructField("card_no", StringType(), True)])
+            },
             "obfuscate_columns": [
                 {
                     'column_name': 'card_no',
@@ -149,31 +153,31 @@ test_cases = {
         },
         {
             "input": {
-            "data": [
-                ("Tom", 20, "6432 5687 1398 5432"),
-                ("Joseph", 21, "7633 6543 9876 0032"),
-                ("Krish", 19, "4634 1871 8742 3400"),
-                ("John", 18, "2341 1975 0000 1230"),
+                "data": [
+                    ("Tom", 20, "6432 5687 1398 5432"),
+                    ("Joseph", 21, "7633 6543 9876 0032"),
+                    ("Krish", 19, "4634 1871 8742 3400"),
+                    ("John", 18, "2341 1975 0000 1230"),
 
-            ],
-            "schema": StructType([
-                StructField("name", StringType(), True),
-                StructField("age", IntegerType(), True),
-                StructField("card_no", StringType(), True)])
-        },
+                ],
+                "schema": StructType([
+                    StructField("name", StringType(), True),
+                    StructField("age", IntegerType(), True),
+                    StructField("card_no", StringType(), True)])
+            },
             "output": {
-    "data": [
-        ("Tom", 20, "6ef52886307d0bd2a81054cc11e14133"),
-        ("Joseph", 21, "3c23a37628c2ed3bcb0a3153e44981bd"),
-        ("Krish", 19, "ae93bd1b23b638c3db9ac7f47a8fdb18"),
-        ("John", 18, "e0e48dea3c8e4115b2ef486673cc96d4"),
+                "data": [
+                    ("Tom", 20, "6ef52886307d0bd2a81054cc11e14133"),
+                    ("Joseph", 21, "3c23a37628c2ed3bcb0a3153e44981bd"),
+                    ("Krish", 19, "ae93bd1b23b638c3db9ac7f47a8fdb18"),
+                    ("John", 18, "e0e48dea3c8e4115b2ef486673cc96d4"),
 
-    ],
-    "schema": StructType([
-        StructField("name", StringType(), True),
-        StructField("age", IntegerType(), True),
-        StructField("card_no", StringType(), True)])
-},
+                ],
+                "schema": StructType([
+                    StructField("name", StringType(), True),
+                    StructField("age", IntegerType(), True),
+                    StructField("card_no", StringType(), True)])
+            },
             "obfuscate_columns": [
                 {
                     'column_name': 'card_no',
@@ -184,6 +188,88 @@ test_cases = {
                 }
             ]
 
+        },
+        {
+            "input": {
+                "data": [
+                    ("Tom", "20", "tom7654@gmail.com"),
+                    ("Joseph", "21", "Joseph876h@gmail.com"),
+                    ("Krish", "19", "Krish7gf5@gmail.com"),
+                    ("John", "18", "John12@gmail.com")
+
+                ],
+                "schema": StructType([
+                    StructField("name", StringType(), True),
+                    StructField("age", StringType(), True),
+                    StructField("email", StringType(), True)
+                ])
+            },
+            "output": {
+                "data": [
+                    ("Tom", "20", "*******@gmail.com"),
+                    ("Joseph", "21", "**********@gmail.com"),
+                    ("Krish", "19", "*********@gmail.com"),
+                    ("John", "18", "******@gmail.com")
+                ],
+                "schema": StructType([
+                    StructField("name", StringType(), True),
+                    StructField("age", StringType(), True),
+                    StructField("email", StringType(), True)
+                ])
+            },
+            "obfuscate_columns": [
+                {
+                    'column_name': 'email',
+                    'details': {
+
+                        'unmasked_characters_from_start_length': 0,
+                        'unmasked_characters_from_end_length': 10,
+                        'masking_character': '*'
+                    },
+                    'type': 'MASKING'
+                }
+            ],
+        },
+        {
+            "input": {
+                "data": [
+                    ("Tom", "20", "tom7654@gmail.com"),
+                    ("Joseph", "21", "joseph876h@gmail.com"),
+                    ("Krish", "19", "krish7gf5@gmail.com"),
+                    ("John", "18", "john12@gmail.com")
+
+                ],
+                "schema": StructType([
+                    StructField("name", StringType(), True),
+                    StructField("age", StringType(), True),
+                    StructField("email", StringType(), True)
+                ])
+            },
+            "output": {
+                "data": [
+                    ("Tom", "20", "tom****@gmail.com"),
+                    ("Joseph", "21", "jos*******@gmail.com"),
+                    ("Krish", "19", "kri******@gmail.com"),
+                    ("John", "18", "joh***@gmail.com")
+                ],
+                "schema": StructType([
+                    StructField("name", StringType(), True),
+                    StructField("age", StringType(), True),
+                    StructField("email", StringType(), True)
+                ])
+            },
+            "obfuscate_columns": [
+                {
+                    'column_name': 'email',
+                    'details': {
+
+                        'unmasked_characters_from_start_length': 3,
+                        'unmasked_characters_from_end_length': 10,
+                        'masking_character': '*'
+                    },
+                    'type': 'MASKING'
+                }
+            ],
         }
 
     ],

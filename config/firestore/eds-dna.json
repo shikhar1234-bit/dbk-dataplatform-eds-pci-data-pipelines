@@ -5,19 +5,20 @@
             "post_process_config": {
                 "obfuscate_columns": [
                     {
-                        "column_name": "CARDNBR",
-                        "type": "HASHING",
+                        "column_name": "CARDNBR_masked",
+                        "type": "MASKING",
                         "details": {
-                            "algorithm": "SHA-2",
-                            "bit_length": 256
+                            "unmasked_characters_from_start_length" : 0,
+                            "unmasked_characters_from_end_length" : 4,
+                            "masking_character" : "*"
                         }
                     },
                     {
-                        "column_name": "EXTCARDNBR",
+                        "column_name": "EXTCARDNBR_masked",
                         "type": "HASHING",
                         "details": {
-                            "algorithm": "SHA-2",
-                            "bit_length": 256
+                            "unmasked_characters_from_end_length" : 4,
+                            "masking_character" : "*"
                         }
                     }
                 ],
@@ -28,6 +29,14 @@
                     },
                     {
                         "column_name": "EXTCARDNBR",
+                        "column_type": "str"
+                    },
+                    {
+                        "column_name": "CARDNBR_masked",
+                        "column_type": "str"
+                    },
+                    {
+                        "column_name": "EXTCARDNBR_masked",
                         "column_type": "str"
                     }
                 ],
@@ -134,13 +143,31 @@
                         "type": "struct"
                     },
                     "compression": "SNAPPY"
-                }
+                },
+                "copy_columns": [
+                    {
+                        "column_name": "CARDNBR_masked",
+                        "reference_column_name": "CARDNBR"
+                    },
+                    {
+                        "column_name": "EXTCARDNBR_masked",
+                        "reference_column_name": "EXTCARDNBR"
+                    }
+                ]
             },
             "logging_config": {
                 "vendor_name": "DNA",
                 "vendor_type": "CORE",
                 "component": "PCI_GENERIC_PIPELINE",
                 "datasource_name": "CARDAGREEMENT"
+            },
+            "clouddlp_config": {
+                "file_format": "PARQUET",
+                "info_types": [
+                    {"name": "CREDIT_CARD_NUMBER"},
+                    {"name": "FINANCIAL_ACCOUNT_NUMBER"}
+                ],
+                "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
             }
         }
     },
@@ -232,6 +259,14 @@
                 "vendor_type": "CORE",
                 "component": "PCI_GENERIC_PIPELINE",
                 "datasource_name": "ACCTEXTORGID"
+            },
+            "clouddlp_config": {
+                "file_format": "PARQUET",
+                "info_types": [
+                    {"name": "CREDIT_CARD_NUMBER"},
+                    {"name": "FINANCIAL_ACCOUNT_NUMBER"}
+                ],
+                "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
             }
         }
     }
