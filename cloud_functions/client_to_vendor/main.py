@@ -43,7 +43,7 @@ def get_config_from_firestore(firestore_collection_name: str, firestore_document
     return config_dict
 
 
-def create_config(config: Dict[str, Any], event_data: Dict[str, str]) -> None:
+def create_config(config: Dict[str, Any], event_data: Dict[str, str], fi_id: str) -> None:
     file_path = event_data.get("name").split("/", 1)[1]
     config["logging_config"]["workflow_identifier"] = ""
     config["logging_config"]["file_path"] = f"gs://{event_data.get('bucket')}/archive/{file_path}"
@@ -51,6 +51,7 @@ def create_config(config: Dict[str, Any], event_data: Dict[str, str]) -> None:
     config["logging_config"]["details"]["file_size"] = event_data.get("size")
     config["logging_config"]["details"]["file_created_timestamp"] = event_data.get("timeCreated")
     config["logging_config"]["details"]["file_date"] = event_data.get("name").split("/")[2]
+    config["logging_config"]["fi_id"] = fi_id
     global logging_config
     logging_config = config["logging_config"]
 
@@ -102,7 +103,7 @@ def handler(cloud_event):
 
     firestore_collection_name = f"eds-{vendor}"
     config = get_config_from_firestore(firestore_collection_name, datasource_name)
-    create_config(config, event_data)
+    create_config(config, event_data, fi_id)
     blob_copy = copy(bucket_name, landing_file_path, output_bucket_name, output_file_path)
 
     if blob_copy is not None:
@@ -117,6 +118,7 @@ def log_success(time_elapsed: float):
         {
             "workflow_identifier": logging_config.get("workflow_identifier"),
             "status": "SUCCESS",
+            "fi_id": logging_config.get("fi_id"),
             "vendor_name": logging_config.get("vendor_name"),
             "vendor_type": logging_config.get("vendor_type"),
             "component": logging_config.get("component"),
@@ -143,6 +145,7 @@ def log_failure(time_elapsed: float, error: Exception):
         {
             "workflow_identifier": logging_config.get("workflow_identifier"),
             "status": "FAILURE",
+            "fi_id": logging_config.get("fi_id"),
             "vendor_name": logging_config.get("vendor_name"),
             "vendor_type": logging_config.get("vendor_type"),
             "component": logging_config.get("component"),

@@ -77,6 +77,7 @@ def create_config(config: Dict[str, Any], event_data: Dict[str, str]) -> None:
     config["logging_config"]["details"]["file_size"] = event_data.get("size")
     config["logging_config"]["details"]["file_created_timestamp"] = event_data.get("timeCreated")
     config["logging_config"]["details"]["file_date"] = event_data.get("name").split("/")[3]
+    config["logging_config"]["fi_id"] = event_data.get("name").split("/")[1]
     global logging_config
     logging_config = config["logging_config"]
 
@@ -137,6 +138,7 @@ def log_success(time_elapsed: float):
         {
             "workflow_identifier": logging_config.get("workflow_identifier"),
             "status": "SUCCESS",
+            "fi_id": logging_config.get("fi_id"),
             "vendor_name": logging_config.get("vendor_name"),
             "vendor_type": logging_config.get("vendor_type"),
             "component": logging_config.get("component"),
@@ -163,6 +165,7 @@ def log_failure(time_elapsed: float, error: Exception):
         {
             "workflow_identifier": logging_config.get("workflow_identifier"),
             "status": "FAILURE",
+            "fi_id": logging_config.get("fi_id"),
             "vendor_name": logging_config.get("vendor_name"),
             "vendor_type": logging_config.get("vendor_type"),
             "component": logging_config.get("component"),
