@@ -650,7 +650,7 @@
                         }
                     },
                     {
-                        "column_name": "RDT_ENTERED_CHD_ACCT",
+                        "column_name": "RDT_ENTERED_CHD_ACCT_NO",
                         "type": "HASHING",
                         "details": {
                             "algorithm": "SHA-2",
