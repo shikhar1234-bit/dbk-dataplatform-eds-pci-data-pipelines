@@ -76,11 +76,10 @@ class MaskingColumnsObfuscator(BaseObfuscator):
                      masking_character):
         if not isinstance(column, str):
             return None
-        remaining_char_length = len(column) - (unmasked_characters_from_start_length +
-                                               unmasked_characters_from_end_length)
-        masked_string = remaining_char_length * masking_character
+        if len(column) <= 4:
+            return column
 
-        return column[0: unmasked_characters_from_start_length] + masked_string + \
+        return column[0: unmasked_characters_from_start_length] + masking_character + \
                column[-unmasked_characters_from_end_length:]
 
     def __obfuscate_column_in_dataframe(self, col_name, details) -> None:
