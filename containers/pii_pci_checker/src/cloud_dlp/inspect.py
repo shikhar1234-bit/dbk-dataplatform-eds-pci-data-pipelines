@@ -8,6 +8,7 @@ from commons.cloud.google.gcp_credential_manager import GCPCredentialManager, GC
 from commons.cloud.google.gcp_bigquery_manager import GCPBigqueryManager
 from commons.cloud.google.gcp_storage_manager import GCPStorageManager
 import time
+
 log = logger.get_logger(__name__)
 FILE_FORMAT = 'NEWLINE_DELIMITED_JSON'
 
@@ -72,9 +73,7 @@ class Inspect(CloudDlp):
         :param clouddlp_response_table: response table name
         :return: gcs uri
         """
-        df = self.bigquery_manager.read_full_table(self.args.PROJECT_NAME, DATASET, clouddlp_response_table)
-        log.info("response dataframe shape %s", df.shape)
-        if df.shape[0] == 0:
+        if not self.bigquery_manager.table_has_data(self.args.PROJECT_NAME, DATASET, clouddlp_response_table):
             return None
         response_file_name = f'{clouddlp_response_table}.json'
         response_cloud_path = f"{'/'.join(self.args.TARGET_FILE_PATH.split('/')[:-1])}/{response_file_name}"
@@ -97,14 +96,14 @@ class Inspect(CloudDlp):
         clouddlp_response_table = response.inspect_details.requested_options.job_config.actions[
             0].save_findings.output_config.table.table_id
         log.info('clouddlp response table name %s', clouddlp_response_table)
-        while(response.state != dlp_v2.types.DlpJob.JobState.DONE and response.state != dlp_v2.types.DlpJob.JobState.FAILED):
+        while (
+                response.state != dlp_v2.types.DlpJob.JobState.DONE and response.state != dlp_v2.types.DlpJob.JobState.FAILED):
             response = dlp_client.get_dlp_job(request={"name": response.name})
         else:
+            time.sleep(60)
             if response.state == dlp_v2.types.DlpJob.JobState.FAILED:
-                time.sleep(60)
                 raise Exception(f'cloud dlp job {response.name} failed!')
             elif response.state == dlp_v2.types.DlpJob.JobState.DONE:
-                time.sleep(60)
                 log.info('clouddlp job %s is successful', response.name)
         response_uri = self.write_out_to_gcs(clouddlp_response_table)
         self.delete_bigquery_responsetable(clouddlp_response_table)

@@ -13,7 +13,7 @@ from commons.cloud.google.gcp_cloud_logging_manager import GCPCloudLoggingManage
 import time
 import traceback
 
-CLOUD_LOGGER_NAME = "midas-cloud-logging"
+CLOUD_LOGGER_NAME = "pci-cloud-logging"
 PROCESSING_STATE = "DATA_VERIFICATION"
 
 log = logger.get_logger(__name__)
