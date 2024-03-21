@@ -388,11 +388,7 @@
                 ],
                 "cast_columns": [
                     {
-                        "column_name": "dps_acct_id2",
-                        "column_type": "str"
-                    },
-                    {
-                        "column_name": "tokn_num",
+                        "column_name": "dps_acct_num",
                         "column_type": "str"
                     }
                 ]
@@ -805,11 +801,7 @@
                 ],
                 "cast_columns": [
                     {
-                        "column_name": "dps_acct_id2",
-                        "column_type": "str"
-                    },
-                    {
-                        "column_name": "tokn_num",
+                        "column_name": "dps_acct_num",
                         "column_type": "str"
                     }
                 ]
