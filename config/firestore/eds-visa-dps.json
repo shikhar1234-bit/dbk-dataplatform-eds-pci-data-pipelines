@@ -409,6 +409,813 @@
                         "name": "FINANCIAL_ACCOUNT_NUMBER"
                     }
                 ],
+                "table_schema": [
+                    {
+                      "name": "dps_acct_id2",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Identifies the account number, attached to the card record, involved for a single account transaction. It is the 'to' account in a transfer transaction.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_acqr_bin_ctry_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Identifies the Acquring ISO Country Code.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_acqr_inst_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A number, up to nine digits, identifying the transaction acquirer.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_msg_rsn_cd_acqr_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 4-digit ISO code that indicates the reversal reason for a transaction, see Acq_Message_Reason tab\nExample: 1004-Terminal processed,  1389-Transaction blocked",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_acqr_ntwk_id_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The name (ID) for the network through which the transaction was acquired. See Network_Rollup tab\nExample: ILK - Interlink; MMS - Maestro; BII,BUX,VISA,VMS,VSA,VSC,VSN,VSV - VISA",
+                      "fields": []
+                    },
+                    {
+                      "name": "sndr_ref_num",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "An identification number up to 23-digits, assigned by the acquiring processor and included in a VisaNet clearing transaction.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_act_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 3-digit ISO code that indicates the reason why a transaction has been accepted, denied, or reversed. See Action_Code_Table tab\nExample: \n904 - Format error\n906 - Cutover in process \n909 - System malfunction\n000 - Approved\n116 - Declined for Not Sufficient Funds\n117 - Declined for Incorrect PIN",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_actn_rlup2_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A Visa Data Manager (Visa DPS reporting tool used for reporting and analysis) grouping of an action code (field DPS_ACTN_RLUP2_CD). See Action_Code_Table tab for details.\n1. Approved (included in both auth and settl files)\n2. Reversed (included in both auth and settl files)\n3. Denied (included in only auth files)\n4. Denied Reversal (included in only auth files)",
+                      "fields": []
+                    },
+                    {
+                      "name": "alp_acct_prod_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A one or two character code that identifies the global product type, applies to credit transactions processed by VisaNet. For example,\n- A: Visa Traditional\n- AX: American Express\n- E: Proprietary ATM\n- G2: Visa Business Check Card\n- M: MasterCard",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_advc_rvrsl_ind_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character ISO code that indicates whether the transaction is an advice,\npartial reversal, or full reversal. Indicators are as follows:\n- : Not an advice or reversal\n- A: Advice\n- P: Partial Reversal\n- R: Full Reversal",
+                      "fields": []
+                    },
+                    {
+                      "name": "auth_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A code that an issuer, its authorizing processor, or stand-in processor provides to indicate approval of a transaction. The code is returned in the authorization response.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_auth_by_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character code identifying the party that provided the transaction authorization response. Indicators are as follows:\nA: Acquirer or Acquirer Network\nI:  Issuer\nN:  Visa Debit Processing Service\nS:  Stand-in\nC:  See original\nO:  On-behalf of issuer STIP\nP:  Processor/issuer front-end",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_avs_rslt_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character ISO code that indicates the reason the transaction's Address Verification Service (AVS) check passed or failed.\nA: Address matches, but ZIP code does not match\nB: Street addresses match for international transaction. Postal code not verified due to incompatible formats.\nC: Street address and postal code not verified for international transaction due to incompatible formats.\nD: Street addresses and postal codes match for international transaction\nE: Error response for Merchant Category Code\nF: Address does compare and five-digit ZIP code does compare (UK only)\nG: Address information is unavailable; international transaction; non-AVS participant\nI: Address information not verified for international transaction\nM: Street addresses and postal codes match for international transaction\nN: Address and ZIP code do not match\nP: Postal codes match for international transaction. Street address not verified due to incompatible formats.\nR: Retry: system unavailable or timed out\nmore..",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_acct_rng6",
+                      "mode": "NULLABLE",
+                      "type": "INTEGER",
+                      "description": "Business Identification Number or Bank Identification Number, typically first six digits of card number, assigned by Visa (or other networks), to uniquely identify financial institutions.",
+                      "fields": []
+                    },
+                    {
+                      "name": "bus_appln_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Two-character code that provides additional information regarding the usage and application of the transaction\nSee Business_Application_ID tab",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_crd_acptr_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A unique code identifying the card acceptor that defines the point of sale for the transaction in both local and interchange environment",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_crd_exp_dt",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The expiration date, in YYYYMM format, of the card that was associated with the transaction.",
+                      "fields": []
+                    },
+                    {
+                      "name": "crd_id_mthd_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The method used to identify the cardholder. For example,\n- --: Invalid Value\n- 0: Not Specified (BASEI/SMS)\n- 1: Signature\n- 2: PIN\n- 3: No PIN Pad; Unattended Terminal\n- 4: Mail/Telephone or ECI\nNote: Applies only to the Visa, Interlink, and Plus networks.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_acct_num",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The primary account number (PAN) of the card that was associated with the transaction.",
+                      "fields": []
+                    },
+                    {
+                      "name": "cp_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "VDM defined field that indicates if the card was present at the point of service or not present (i.e. used online or over the phone).",
+                      "fields": []
+                    },
+                    {
+                      "name": "cntctless_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Indicator if the transaction was a Tap to Pay transaction by a Contactless card.",
+                      "fields": []
+                    },
+                    {
+                      "name": "cros_brdr_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "VDM defined field to indicate if the transaction occurred outside of the Issuer BIN Country Code.",
+                      "fields": []
+                    },
+                    {
+                      "name": "crypto_prch_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Indicator if transaction was used for purchase of Cryptocurrency.\nY or 7: Yes\nN: No",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_cvv_rslt_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character ISO code that indicates the result of the Card Verification Value\nF: Failed\nN: Not Checked\nP: Passed",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_cvv2_resp_typ_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character ISO code that indicates the result of the Card Verification Value 2 (CVV2) edit check.\nM: Matched\nN: CVV2 does not match\nS: CVV2 should be on card but merchant reported CVV2 is missing\nP: When the expiration date is missing, if the issuer has provided Visa with keys\nU: When the expiration date is missing, if the issuer did not provide Visa with keys",
+                      "fields": []
+                    },
+                    {
+                      "name": "dvc_prvsng_dvc_typ_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 2-character value that describes the device. Device Types are as follows:\n00: Unkown\n01:  Mobile Phone\n02:  Tablet\n03: Watch\n04:  Mobile Phone or Wallet\n99:  Unknown\n10:  Unknown",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_moto_eci_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "An ISO component that provides information about how the Visa and non-Visa network Electronic Commerce or Mail/Telephone Order transaction took place.  See ECI_MOTO_Code",
+                      "fields": []
+                    },
+                    {
+                      "name": "eci_moto_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "An ISO component that provides information about how the Visa network\nElectronic Commerce or Mail/Telephone Order transaction took place. For\nexample,\n- 1: Single transaction for a Mail/Telephone Order\n- 2: Recurring transaction\n- 8: Non-secure electronic commerce transaction",
+                      "fields": []
+                    },
+                    {
+                      "name": "ec_goods_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A one-character code that indicates if the transaction is e-commerce.\nN: No\nY: Yes",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_chip_fallbk_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "On a \"fallback\" transaction the EMV chip is unable to be processed, requiring the card to be swiped at the point-of-sale\n- Not applicable\n- 0: Not Fallback\n- 1: Fallback",
+                      "fields": []
+                    },
+                    {
+                      "name": "trk_svc_crd_typ_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A one-character code that indicates the capability of the card used in the transaction.\n :Undefined\n0: Undefined\nC: Chip Card\nM: Magstripe Card",
+                      "fields": []
+                    },
+                    {
+                      "name": "emv_tran_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A one-character code that indicates if the transaction involved EMV.\nY: Transaction is EMV, based on a POS Entry Mode of 05 or 95.\nN: Transaction is not EMV.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_fee_pgm_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A code that identifies the interchange fee program, if any, for which a transaction qualifies.See Fee_Program_Code tab\n101-U.S. Standard, Credit  ,\n 105-U.S. Electron Card , \n110-U.S. Corporate Card - Standard \netc..",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_dvc_form_fctr_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character ISO code that indicates the type of card used in the transaction.\nFor example,\n0: Full-size standard card\n1: Full-size contactless card\n5: Mobile device",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_proc_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Value defined by DPS used in routing of the transaction and reporting",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_isa_ind_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Set when an International Service Assessment (ISA) fee was imposed for a multi-currency purchase. \n:NO ISSUER ISA CHARGE , -:INVALID VALUE , A:AISC ISA ASSESSED , B:BASE PURC ACQ ISA ASSESSED , C:SINGLE CURRENCY ISA , D:SCUR PRCH INC ACCT FUND AISA ASSESSED , E:ENHANCED PUR ACQ ISA ASSESSED , R:ISSUER ISA REBATE , S:ISSUER ISA CHARGE , T:MCUR PRCH INC ACCT FUND ISA ASSESSED",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_issr_ntwk_id_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Not a valid field; please use Acquirer Network ID instead\nThe name (ID) for the network through which the transaction was sent to reach the issuing institution.\nNote: 'Not a Network' indicates there was no network match. For example, on-us (ONS) transactions or declined transactions for which no network routing occurred. See Network_Rollup",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_issr_ons_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character code that indicates whether or not an ATM transaction was on-us (i.e., whether the transaction acquiring and transaction approval was performed by the same financial institution).\nY: Indicates the transaction is on-us.\nN: Indicates the transaction is off-us",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_local_tran_ts",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The date and time the transaction took place (timestamp). This date and time reflect the time zone of the applicable merchant.",
+                      "fields": []
+                    },
+                    {
+                      "name": "mcc_bill_pay_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Indicates if the MCC has been defined as Bill-Pay Category.  See Merchant_Groups\nY: Yes\nN or NULL: No",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_catg_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 3- or 4-digit ISO code that indicates the type of merchant associated with the transaction. See Merchant_Groups table",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_nm_prsd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A VDM-defined roll-up category of the merchant identifier value, with Merchant Corporate Name being the top of the Heiarchy.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_ctry_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "INTEGER",
+                      "description": "Merchant Country Code supplied in the transaction",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_dba_nm",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A VDM-defined high-level roll-up category of the merchant identifier value, with Merchant DBA rolls up to a Merchant Coporate Name.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_descr_nm",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A description of the merchant involved in the transaction.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_nm",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Identifies the specific merchant name where the POS terminal is located.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_nrmlzd_nm",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A VDM-defined roll-up category of the merchant identifier value, with the Merchant Sub-DBA rolls up to Merchant DBA.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_vrfcn_val_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A unique numeric value assigned by Visa and the Acquirer that specifically identifies the merchant. Note: to match the VDM report builder, use the character string of 1,6.  substr(a11.MRCH_VRFCN_VAL,1,6)",
+                      "fields": []
+                    },
+                    {
+                      "name": "pin_present",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character code that indicates if a PIN was present in the transaction.\nN: No\nY: Yes",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_pin_verified_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character ISO code that indicatesthe result of the PIN Verification edit check.\n-: Not Applicable\nB: Verified and Bad\nG: Verified and Good\nN: Not verified by Debit Processing Service",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_posentry_mode_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 2-character ISO code that indicates the method in which the card number was entered. \n00: Unspecified\n01: Manual entry, no terminal (draft capture\n02: Magnetic stripe read\n04: Optical Character Recognition (OCR) read\n05: Integrated circuit card (ICC) read - CVV\n06: Key-entered\n 07,Contactless chip transaction using VSDC\n81,Stored - Mobile Device\n90: Full track read and transmitted - CVV da\n91: Contactless chip transaction using magne\n95: Integrated circuit card (ICC) read - CVV",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_pos_on_prms_ind_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character code that indicates whether or not the point-of-sale device used to acquire the transaction was on premise or off premise.\nblank: \nOn Premise\n1: Off Premise\nNot Defined",
+                      "fields": []
+                    },
+                    {
+                      "name": "pos_pin_cpbty_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character code that indicates the capability of the device used to acquire the transaction\n- : Unknown\n0: Unspecified\n1: PIN Entry Capability\n2: No PIN Entry Capability\n6: PIN Pad Inoperative",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_from_acct_typ_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The financial account type, attached to the card record and, included in the transaction message\n00:\tUnspecified \n09:\tOther       \n10:\tSavings     \n20:\tChecking    \n30:\tCredit      \n40:\tUniversal   \n50:\tInvestment  \n90:\tLoan        ",
+                      "fields": []
+                    },
+                    {
+                      "name": "posterm_cpbty_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The acceptance capabilities of the POS terminal\n UNSPECIFIED\n Invalid Value\n0: UNKNOWN\n1: MANUAL/NO TERMINAL\n2: MAGNETIC STRIPE READER\n3: BAR CODE READER\n4: OPTICAL CHARACTER RECOGNITION READER\n5: INTEGRATED CIRCUIT CARD READER\n6: KEY ENTRY\n7: MICR READ&IMAGE-CPBL(POS CHK SVC)US ONLY\n8: CONTACTLESS\n9: KEY ENTRY/FILE\nN: NOT PROVIDED IN ORIGINAL TRAN\nS: MICR READ\nT: CONTACTLESS\nU: CONTACTLESS VIA MAG STRIPE RULES",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_proc_ts",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The time (Mountain Time) a transaction was processed by Visa DPS.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_spcl_tran_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A Visa DPS-defined code applicable to tokenized transactions.\nB -  Account Verification Request\nC -  Cloud Based Payment, also known as Host Card Emulation (HCE) Payment\nT -  Tokenized Transaction\nV -  VbV (Verified by Visa) Enrollment Authorization Request\nNot Applicable",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_to_acct_typ_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The 'to' account number in a transfer transaction (populated for Visa AP-client transactions).",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_prod_typ_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The card product type used for reporting. Examples of product types are as follows:\nC:\tCredit\nD:\tDebit\nM:\tCombo Credit/Debit\nP:\tPrepaid\nN:\tNot Defined",
+                      "fields": []
+                    },
+                    {
+                      "name": "vau_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Merchants send authorization request through their acquirers including the Visa Account Updater (VAU) indicator. VisaNet determines Real Time VAU eligibility based on defined criteria. If eligible, VisaNet sends inquiry to VAU. If not, transaction proceeds to authorization request. \n0: No\n1: Yes",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_issr_rpt_inst_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Value defined by DPS used in routing of the transaction and reporting, derived by VDM. ",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_ntwk_rtrvl_ref_num",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A document reference number supplied by the system retaining the original source document and used to assist in locating that document or a copy of the document. This value remains unchanged throughout the life of the transaction",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_setlmt_curr_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Visa DPS Settlement Currency assigned to the transaction",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_setlmt_dt",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Date transaction settled at DPS. ",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_stip_rsn_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 4-digit ISO code that indicates the reason for which stand-in processing (STIP) occurred. See STIP_Reason_Codes tab\nFor example,\n- 1001: Issuer signed off\n- 1376: No communication keys available for use\n- 1378: ATM over dispense",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_addr_txt",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The street address where the terminal is located",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_city",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The city where the terminal is located.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_term_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The terminal identification number, as assigned by the terminal owner",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_pstl_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The alpha-numeric postal code where the terminal is located. In the US, this is referred to as zip code.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_st_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The US state or Canadian province where the terminal is located. See State_Rollup tab\nIn the case of a blank or - value for the Terminal State Desc, use the Merchant State Code or Merchant Country field for additional insights",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_st_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The US state or Canadian province code where the terminal is located.",
+                      "fields": []
+                    },
+                    {
+                      "name": "tokn_asrnc_lvl_val",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Conditionally sent by the acquirer, during provisioning, for token create messages.",
+                      "fields": []
+                    },
+                    {
+                      "name": "tokn_expirn_dt",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The expiration date of the token.",
+                      "fields": []
+                    },
+                    {
+                      "name": "tokn_num",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The token number associated with the card",
+                      "fields": []
+                    },
+                    {
+                      "name": "dvc_prvsng_refnc_num",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The token reference number assigned in the provision message",
+                      "fields": []
+                    },
+                    {
+                      "name": "tokn_reqstr_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A Visa-assigned identifier indicating the party that requested the token.  See Token Requestor ID Lookup",
+                      "fields": []
+                    },
+                    {
+                      "name": "tokn_sta_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character code that describes the status of the token.\nA:  Active for Payment\nD:  Permanently Disabled\nI: Inactive, Not Active Yet\nS: Temporarily Suspended",
+                      "fields": []
+                    },
+                    {
+                      "name": "tokn_typ_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A character code that describes the token type.\nC: Card on file\nS: Secure element\nH: Cloud-based payment/ HCE\nE: E-Commerce Enabler",
+                      "fields": []
+                    },
+                    {
+                      "name": "toknzn_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character code that indicates if a token was associated with the transaction.\nN: No\nY: Yes",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_tran_clsfn_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A classification of transactions, as follows:\nA: Authorization\nAD: Adjustment\nCL: Clearing\nCM: Completion\nF: Financial\nFO: Financial Over-dispense\nNF: Non-financial\nPA: Pre-authorization\nRE: Resubmission\nTN: Token Notification",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_tran_clsfn_grp_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A VDM-defined grouping of transaction classifications by the following categories:\nA: \tAuthorization = Transaction Classification = A, PA, NF, F\nF: \tFinancial = AD, CL, CM, F, FO, RE\nN: \tNon-Financial = NF, TN\nO: \tOther",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_tran_curr_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A code that indicates the local currency of the acquirer or source location of the transaction. For example,\n- 124: Canada\n- 840: United States of America",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_tran_dr_cr_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A value that indicates whether the transaction amount is a debit or credit.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_tran_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A Visa-assigned value uniquely identifying a transaction.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_tran_typ_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 2-digit ISO code that indicates the type of transaction performed by the cardholder.  See Transaction_Type Table\nExample: \n00-Purchases   \n01-Cash Withdrawals  \n02- Debit Adjustments          ",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_trnsmn_ts",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The date and time the transaction took place (timestamp) in Greenwich Mean Time (GMT).",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_uniq_sgntr_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 13 character alphanumeric and CASE SENSITIVE string generated from a hash of a 2 character assigned prefix and 11 digits of micro and nano second timestamp segments.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_usage_typ_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The manner in which the card was used.\n1: ATM\n2: POS-PINLESS\n3: POS-PIN\n4: DIGITAL",
+                      "fields": []
+                    },
+                    {
+                      "name": "vbv_rslt_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Indicates if VBV (Verified by Visa) was used in the transaction\n  Blank\nI: Information Only\nV: Verified",
+                      "fields": []
+                    },
+                    {
+                      "name": "trvl_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "\tThe Travel Code is a Visa specific Risk Data field that flows with other Risk Data to Falcon and Risk associated processes.\n   Blank\nA: Cardholder may be traveling, destination matches\nB: Cardholder may be traveling, destination unknown",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_acct_id1",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Identifies the account number, attached to the card record, involved for a single account transaction. It is the 'from' account in a transfer transaction.",
+                      "fields": []
+                    },
+                    {
+                      "name": "final_auth_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Incremental Authorizations involve an initial authorization with an initial Hold Amount and Hold Time, which are often updated with a greater Hold Time and Amount as cardholders authorize greater amounts on their cards",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mc_ris_score_val",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A value that indicates the degree of risk associated with the transaction. Higher values indicate higher authorization risk. Valid values: 01 - 99.\nNote: The VAA score is only available on authorizations.",
+                      "fields": []
+                    },
+                    {
+                      "name": "ris_rsn_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A code that represents the reason behind the Visa Risk Identification Service (VAA) Score\nIf no value in field, VDM Report builder will default to \"RIS Indicator does not Require for this Merchant\"    \n1 : Zero Floor Limit Required\n2 : Terminal can read/transmit Mag Stripe\n3 : Zero Floor Limit, Terminal can read/transmit Mag Stripe\n- : Invalid Value",
+                      "fields": []
+                    },
+                    {
+                      "name": "vcas_score",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A value that indicates the degree of risk associated with the transaction whenusing VCAS.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_tran_cnt",
+                      "mode": "NULLABLE",
+                      "type": "INTEGER",
+                      "description": "Sum of transactions",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_setlmt_amt",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "The amount of the settled transaction",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_cshbk_amt",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "The amount of cash-back received by a cardholder as part of a transaction only at POS (this does not include ATM transactions).",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_cshbk_cnt",
+                      "mode": "NULLABLE",
+                      "type": "INTEGER",
+                      "description": "The number of transactions in which the cardholder received cash-back as part of the transaction only at POS (this does not include ATM transactions).",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_local_tran_amt",
+                      "mode": "NULLABLE",
+                      "type": "INTEGER",
+                      "description": "The amount of funds requested by the cardholder in the local currency of the acquirer or source location of the transaction, not including transaction fee amounts.  Divide by 100 to match VDM output. Example: Value of 1919, in VDM it will be presented as 19.19",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_srchg_amt",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "The amount of the surcharge fee on the transaction",
+                      "fields": []
+                    },
+                    {
+                      "name": "swtch_fee_amt",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "non-Visa network fee charged to the issuer.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mc_cca_fee_amt",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "This field provides the Mastercard Currency Conversion Assessment (CCA) and/or Issuer Cross-border Assessment (ICA) fee for international transactions only. This is only available for Cirrus and Maestro issuer transactions.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_fx_fee_amt",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "The charge amount posted to the Issuer for a transaction made in foreign currency.  Applies to MasterCard",
+                      "fields": []
+                    },
+                    {
+                      "name": "issr_optnl_fee_amt",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "The Optional International Issuing Transaction (OIIT) fee associated with a transaction. The OIIT fee is based on the ISA fee assessed to the financial institution. The fee amount may equal the ISA fee or, at the option of the financial institution, include an up-charge.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_issr_intrchg_rvnu_fee_amt",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "Does not apply to authorizations\nThe interchange revenue amount associated with a transaction.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_issr_intrchg_expns_fee_amt",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "Does not apply to authorizations\nThe interchange expense amount associated with a transaction.",
+                      "fields": []
+                    },
+                    {
+                      "name": "net_interchange",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "Does not apply to authorizations\nThe Interchange Revenue amount minus the Interchange Expense amount.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_acqr_ntwk_grp_id",
+                      "mode": "NULLABLE",
+                      "type": "INTEGER",
+                      "description": "A grouping of Acquirer Network ID's. For example,\n- NYCE includes the following Network ID's: NYCE, NYCE Other Reciprocals, NYCE SUM Program, NYCE/KFTC Reciprocal\n- STAR includes the following Network ID's: STAR, STAR Surcharge Free\n- Visa includes the following Network ID's: Visa, Visa ATM, Visa Base II",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_issr_ntwk_grp_id",
+                      "mode": "NULLABLE",
+                      "type": "INTEGER",
+                      "description": "Not a valid field; please use Acquirer Network Group instead\nA grouping of Issuer Network ID's.  See Network Rollup",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_grp_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A VDM-defined high-level roll-up category based on the Merchant Category Code (MCC) associated with the transaction",
+                      "fields": []
+                    },
+                    {
+                      "name": "mrkt_seg_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A number uniquely identifying a sales segment based on Merchant Category Code (MCC).  \nSee Merchant_Groups Table\nExample:\n29-LODGING\n45-TRANSPORTATION\n32-MEDICAL/HEALTH SERVICES\n",
+                      "fields": []
+                    },
+                    {
+                      "name": "industry_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A number uniquely identifying a sales segment based on Merchant Market Segment. See Merchant_Groups table\nExample:\n7-SERVICE PROVIDERS\n10-TRAVEL & ENTERTAINMENT\n9-TRANSPORTATION",
+                      "fields": []
+                    },
+                    {
+                      "name": "tran_band_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Groups, or bands, or transactions by a specific amount range. \n1 - Less than or = $0.00\n2 - $0.01 to $25.00\n3 - $25.01 to $50.00\n4 - $50.01 to $75.00\n5 - $75.01 to $100.00\n6 - Greater than $100.00",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_tran_typ_pos_grp_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Rollup grouping of Transaction Type.",
+                      "fields": []
+                    }
+                  ],
                 "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
             }
         }
@@ -822,6 +1629,813 @@
                         "name": "FINANCIAL_ACCOUNT_NUMBER"
                     }
                 ],
+                "table_schema": [
+                    {
+                      "name": "dps_acct_id2",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Identifies the account number, attached to the card record, involved for a single account transaction. It is the 'to' account in a transfer transaction.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_acqr_bin_ctry_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Identifies the Acquring ISO Country Code.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_acqr_inst_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A number, up to nine digits, identifying the transaction acquirer.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_msg_rsn_cd_acqr_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 4-digit ISO code that indicates the reversal reason for a transaction, see Acq_Message_Reason tab\nExample: 1004-Terminal processed,  1389-Transaction blocked",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_acqr_ntwk_id_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The name (ID) for the network through which the transaction was acquired. See Network_Rollup tab\nExample: ILK - Interlink; MMS - Maestro; BII,BUX,VISA,VMS,VSA,VSC,VSN,VSV - VISA",
+                      "fields": []
+                    },
+                    {
+                      "name": "sndr_ref_num",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "An identification number up to 23-digits, assigned by the acquiring processor and included in a VisaNet clearing transaction.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_act_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 3-digit ISO code that indicates the reason why a transaction has been accepted, denied, or reversed. See Action_Code_Table tab\nExample: \n904 - Format error\n906 - Cutover in process \n909 - System malfunction\n000 - Approved\n116 - Declined for Not Sufficient Funds\n117 - Declined for Incorrect PIN",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_actn_rlup2_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A Visa Data Manager (Visa DPS reporting tool used for reporting and analysis) grouping of an action code (field DPS_ACTN_RLUP2_CD). See Action_Code_Table tab for details.\n1. Approved (included in both auth and settl files)\n2. Reversed (included in both auth and settl files)\n3. Denied (included in only auth files)\n4. Denied Reversal (included in only auth files)",
+                      "fields": []
+                    },
+                    {
+                      "name": "alp_acct_prod_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A one or two character code that identifies the global product type, applies to credit transactions processed by VisaNet. For example,\n- A: Visa Traditional\n- AX: American Express\n- E: Proprietary ATM\n- G2: Visa Business Check Card\n- M: MasterCard",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_advc_rvrsl_ind_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character ISO code that indicates whether the transaction is an advice,\npartial reversal, or full reversal. Indicators are as follows:\n- : Not an advice or reversal\n- A: Advice\n- P: Partial Reversal\n- R: Full Reversal",
+                      "fields": []
+                    },
+                    {
+                      "name": "auth_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A code that an issuer, its authorizing processor, or stand-in processor provides to indicate approval of a transaction. The code is returned in the authorization response.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_auth_by_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character code identifying the party that provided the transaction authorization response. Indicators are as follows:\nA: Acquirer or Acquirer Network\nI:  Issuer\nN:  Visa Debit Processing Service\nS:  Stand-in\nC:  See original\nO:  On-behalf of issuer STIP\nP:  Processor/issuer front-end",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_avs_rslt_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character ISO code that indicates the reason the transaction's Address Verification Service (AVS) check passed or failed.\nA: Address matches, but ZIP code does not match\nB: Street addresses match for international transaction. Postal code not verified due to incompatible formats.\nC: Street address and postal code not verified for international transaction due to incompatible formats.\nD: Street addresses and postal codes match for international transaction\nE: Error response for Merchant Category Code\nF: Address does compare and five-digit ZIP code does compare (UK only)\nG: Address information is unavailable; international transaction; non-AVS participant\nI: Address information not verified for international transaction\nM: Street addresses and postal codes match for international transaction\nN: Address and ZIP code do not match\nP: Postal codes match for international transaction. Street address not verified due to incompatible formats.\nR: Retry: system unavailable or timed out\nmore..",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_acct_rng6",
+                      "mode": "NULLABLE",
+                      "type": "INTEGER",
+                      "description": "Business Identification Number or Bank Identification Number, typically first six digits of card number, assigned by Visa (or other networks), to uniquely identify financial institutions.",
+                      "fields": []
+                    },
+                    {
+                      "name": "bus_appln_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Two-character code that provides additional information regarding the usage and application of the transaction\nSee Business_Application_ID tab",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_crd_acptr_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A unique code identifying the card acceptor that defines the point of sale for the transaction in both local and interchange environment",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_crd_exp_dt",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The expiration date, in YYYYMM format, of the card that was associated with the transaction.",
+                      "fields": []
+                    },
+                    {
+                      "name": "crd_id_mthd_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The method used to identify the cardholder. For example,\n- --: Invalid Value\n- 0: Not Specified (BASEI/SMS)\n- 1: Signature\n- 2: PIN\n- 3: No PIN Pad; Unattended Terminal\n- 4: Mail/Telephone or ECI\nNote: Applies only to the Visa, Interlink, and Plus networks.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_acct_num",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The primary account number (PAN) of the card that was associated with the transaction.",
+                      "fields": []
+                    },
+                    {
+                      "name": "cp_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "VDM defined field that indicates if the card was present at the point of service or not present (i.e. used online or over the phone).",
+                      "fields": []
+                    },
+                    {
+                      "name": "cntctless_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Indicator if the transaction was a Tap to Pay transaction by a Contactless card.",
+                      "fields": []
+                    },
+                    {
+                      "name": "cros_brdr_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "VDM defined field to indicate if the transaction occurred outside of the Issuer BIN Country Code.",
+                      "fields": []
+                    },
+                    {
+                      "name": "crypto_prch_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Indicator if transaction was used for purchase of Cryptocurrency.\nY or 7: Yes\nN: No",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_cvv_rslt_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character ISO code that indicates the result of the Card Verification Value\nF: Failed\nN: Not Checked\nP: Passed",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_cvv2_resp_typ_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character ISO code that indicates the result of the Card Verification Value 2 (CVV2) edit check.\nM: Matched\nN: CVV2 does not match\nS: CVV2 should be on card but merchant reported CVV2 is missing\nP: When the expiration date is missing, if the issuer has provided Visa with keys\nU: When the expiration date is missing, if the issuer did not provide Visa with keys",
+                      "fields": []
+                    },
+                    {
+                      "name": "dvc_prvsng_dvc_typ_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 2-character value that describes the device. Device Types are as follows:\n00: Unkown\n01:  Mobile Phone\n02:  Tablet\n03: Watch\n04:  Mobile Phone or Wallet\n99:  Unknown\n10:  Unknown",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_moto_eci_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "An ISO component that provides information about how the Visa and non-Visa network Electronic Commerce or Mail/Telephone Order transaction took place.  See ECI_MOTO_Code",
+                      "fields": []
+                    },
+                    {
+                      "name": "eci_moto_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "An ISO component that provides information about how the Visa network\nElectronic Commerce or Mail/Telephone Order transaction took place. For\nexample,\n- 1: Single transaction for a Mail/Telephone Order\n- 2: Recurring transaction\n- 8: Non-secure electronic commerce transaction",
+                      "fields": []
+                    },
+                    {
+                      "name": "ec_goods_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A one-character code that indicates if the transaction is e-commerce.\nN: No\nY: Yes",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_chip_fallbk_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "On a \"fallback\" transaction the EMV chip is unable to be processed, requiring the card to be swiped at the point-of-sale\n- Not applicable\n- 0: Not Fallback\n- 1: Fallback",
+                      "fields": []
+                    },
+                    {
+                      "name": "trk_svc_crd_typ_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A one-character code that indicates the capability of the card used in the transaction.\n :Undefined\n0: Undefined\nC: Chip Card\nM: Magstripe Card",
+                      "fields": []
+                    },
+                    {
+                      "name": "emv_tran_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A one-character code that indicates if the transaction involved EMV.\nY: Transaction is EMV, based on a POS Entry Mode of 05 or 95.\nN: Transaction is not EMV.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_fee_pgm_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A code that identifies the interchange fee program, if any, for which a transaction qualifies.See Fee_Program_Code tab\n101-U.S. Standard, Credit  ,\n 105-U.S. Electron Card , \n110-U.S. Corporate Card - Standard \netc..",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_dvc_form_fctr_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character ISO code that indicates the type of card used in the transaction.\nFor example,\n0: Full-size standard card\n1: Full-size contactless card\n5: Mobile device",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_proc_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Value defined by DPS used in routing of the transaction and reporting",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_isa_ind_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Set when an International Service Assessment (ISA) fee was imposed for a multi-currency purchase. \n:NO ISSUER ISA CHARGE , -:INVALID VALUE , A:AISC ISA ASSESSED , B:BASE PURC ACQ ISA ASSESSED , C:SINGLE CURRENCY ISA , D:SCUR PRCH INC ACCT FUND AISA ASSESSED , E:ENHANCED PUR ACQ ISA ASSESSED , R:ISSUER ISA REBATE , S:ISSUER ISA CHARGE , T:MCUR PRCH INC ACCT FUND ISA ASSESSED",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_issr_ntwk_id_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Not a valid field; please use Acquirer Network ID instead\nThe name (ID) for the network through which the transaction was sent to reach the issuing institution.\nNote: 'Not a Network' indicates there was no network match. For example, on-us (ONS) transactions or declined transactions for which no network routing occurred. See Network_Rollup",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_issr_ons_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character code that indicates whether or not an ATM transaction was on-us (i.e., whether the transaction acquiring and transaction approval was performed by the same financial institution).\nY: Indicates the transaction is on-us.\nN: Indicates the transaction is off-us",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_local_tran_ts",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The date and time the transaction took place (timestamp). This date and time reflect the time zone of the applicable merchant.",
+                      "fields": []
+                    },
+                    {
+                      "name": "mcc_bill_pay_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Indicates if the MCC has been defined as Bill-Pay Category.  See Merchant_Groups\nY: Yes\nN or NULL: No",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_catg_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 3- or 4-digit ISO code that indicates the type of merchant associated with the transaction. See Merchant_Groups table",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_nm_prsd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A VDM-defined roll-up category of the merchant identifier value, with Merchant Corporate Name being the top of the Heiarchy.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_ctry_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "INTEGER",
+                      "description": "Merchant Country Code supplied in the transaction",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_dba_nm",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A VDM-defined high-level roll-up category of the merchant identifier value, with Merchant DBA rolls up to a Merchant Coporate Name.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_descr_nm",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A description of the merchant involved in the transaction.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_nm",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Identifies the specific merchant name where the POS terminal is located.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_nrmlzd_nm",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A VDM-defined roll-up category of the merchant identifier value, with the Merchant Sub-DBA rolls up to Merchant DBA.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_vrfcn_val_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A unique numeric value assigned by Visa and the Acquirer that specifically identifies the merchant. Note: to match the VDM report builder, use the character string of 1,6.  substr(a11.MRCH_VRFCN_VAL,1,6)",
+                      "fields": []
+                    },
+                    {
+                      "name": "pin_present",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character code that indicates if a PIN was present in the transaction.\nN: No\nY: Yes",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_pin_verified_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character ISO code that indicatesthe result of the PIN Verification edit check.\n-: Not Applicable\nB: Verified and Bad\nG: Verified and Good\nN: Not verified by Debit Processing Service",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_posentry_mode_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 2-character ISO code that indicates the method in which the card number was entered. \n00: Unspecified\n01: Manual entry, no terminal (draft capture\n02: Magnetic stripe read\n04: Optical Character Recognition (OCR) read\n05: Integrated circuit card (ICC) read - CVV\n06: Key-entered\n 07,Contactless chip transaction using VSDC\n81,Stored - Mobile Device\n90: Full track read and transmitted - CVV da\n91: Contactless chip transaction using magne\n95: Integrated circuit card (ICC) read - CVV",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_pos_on_prms_ind_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character code that indicates whether or not the point-of-sale device used to acquire the transaction was on premise or off premise.\nblank: \nOn Premise\n1: Off Premise\nNot Defined",
+                      "fields": []
+                    },
+                    {
+                      "name": "pos_pin_cpbty_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character code that indicates the capability of the device used to acquire the transaction\n- : Unknown\n0: Unspecified\n1: PIN Entry Capability\n2: No PIN Entry Capability\n6: PIN Pad Inoperative",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_from_acct_typ_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The financial account type, attached to the card record and, included in the transaction message\n00:\tUnspecified \n09:\tOther       \n10:\tSavings     \n20:\tChecking    \n30:\tCredit      \n40:\tUniversal   \n50:\tInvestment  \n90:\tLoan        ",
+                      "fields": []
+                    },
+                    {
+                      "name": "posterm_cpbty_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The acceptance capabilities of the POS terminal\n UNSPECIFIED\n Invalid Value\n0: UNKNOWN\n1: MANUAL/NO TERMINAL\n2: MAGNETIC STRIPE READER\n3: BAR CODE READER\n4: OPTICAL CHARACTER RECOGNITION READER\n5: INTEGRATED CIRCUIT CARD READER\n6: KEY ENTRY\n7: MICR READ&IMAGE-CPBL(POS CHK SVC)US ONLY\n8: CONTACTLESS\n9: KEY ENTRY/FILE\nN: NOT PROVIDED IN ORIGINAL TRAN\nS: MICR READ\nT: CONTACTLESS\nU: CONTACTLESS VIA MAG STRIPE RULES",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_proc_ts",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The time (Mountain Time) a transaction was processed by Visa DPS.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_spcl_tran_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A Visa DPS-defined code applicable to tokenized transactions.\nB -  Account Verification Request\nC -  Cloud Based Payment, also known as Host Card Emulation (HCE) Payment\nT -  Tokenized Transaction\nV -  VbV (Verified by Visa) Enrollment Authorization Request\nNot Applicable",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_to_acct_typ_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The 'to' account number in a transfer transaction (populated for Visa AP-client transactions).",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_prod_typ_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The card product type used for reporting. Examples of product types are as follows:\nC:\tCredit\nD:\tDebit\nM:\tCombo Credit/Debit\nP:\tPrepaid\nN:\tNot Defined",
+                      "fields": []
+                    },
+                    {
+                      "name": "vau_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Merchants send authorization request through their acquirers including the Visa Account Updater (VAU) indicator. VisaNet determines Real Time VAU eligibility based on defined criteria. If eligible, VisaNet sends inquiry to VAU. If not, transaction proceeds to authorization request. \n0: No\n1: Yes",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_issr_rpt_inst_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Value defined by DPS used in routing of the transaction and reporting, derived by VDM. ",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_ntwk_rtrvl_ref_num",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A document reference number supplied by the system retaining the original source document and used to assist in locating that document or a copy of the document. This value remains unchanged throughout the life of the transaction",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_setlmt_curr_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Visa DPS Settlement Currency assigned to the transaction",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_setlmt_dt",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Date transaction settled at DPS. ",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_stip_rsn_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 4-digit ISO code that indicates the reason for which stand-in processing (STIP) occurred. See STIP_Reason_Codes tab\nFor example,\n- 1001: Issuer signed off\n- 1376: No communication keys available for use\n- 1378: ATM over dispense",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_addr_txt",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The street address where the terminal is located",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_city",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The city where the terminal is located.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_term_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The terminal identification number, as assigned by the terminal owner",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_pstl_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The alpha-numeric postal code where the terminal is located. In the US, this is referred to as zip code.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_st_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The US state or Canadian province where the terminal is located. See State_Rollup tab\nIn the case of a blank or - value for the Terminal State Desc, use the Merchant State Code or Merchant Country field for additional insights",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_st_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The US state or Canadian province code where the terminal is located.",
+                      "fields": []
+                    },
+                    {
+                      "name": "tokn_asrnc_lvl_val",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Conditionally sent by the acquirer, during provisioning, for token create messages.",
+                      "fields": []
+                    },
+                    {
+                      "name": "tokn_expirn_dt",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The expiration date of the token.",
+                      "fields": []
+                    },
+                    {
+                      "name": "tokn_num",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The token number associated with the card",
+                      "fields": []
+                    },
+                    {
+                      "name": "dvc_prvsng_refnc_num",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The token reference number assigned in the provision message",
+                      "fields": []
+                    },
+                    {
+                      "name": "tokn_reqstr_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A Visa-assigned identifier indicating the party that requested the token.  See Token Requestor ID Lookup",
+                      "fields": []
+                    },
+                    {
+                      "name": "tokn_sta_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character code that describes the status of the token.\nA:  Active for Payment\nD:  Permanently Disabled\nI: Inactive, Not Active Yet\nS: Temporarily Suspended",
+                      "fields": []
+                    },
+                    {
+                      "name": "tokn_typ_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A character code that describes the token type.\nC: Card on file\nS: Secure element\nH: Cloud-based payment/ HCE\nE: E-Commerce Enabler",
+                      "fields": []
+                    },
+                    {
+                      "name": "toknzn_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 1-character code that indicates if a token was associated with the transaction.\nN: No\nY: Yes",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_tran_clsfn_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A classification of transactions, as follows:\nA: Authorization\nAD: Adjustment\nCL: Clearing\nCM: Completion\nF: Financial\nFO: Financial Over-dispense\nNF: Non-financial\nPA: Pre-authorization\nRE: Resubmission\nTN: Token Notification",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_tran_clsfn_grp_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A VDM-defined grouping of transaction classifications by the following categories:\nA: \tAuthorization = Transaction Classification = A, PA, NF, F\nF: \tFinancial = AD, CL, CM, F, FO, RE\nN: \tNon-Financial = NF, TN\nO: \tOther",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_tran_curr_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A code that indicates the local currency of the acquirer or source location of the transaction. For example,\n- 124: Canada\n- 840: United States of America",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_tran_dr_cr_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A value that indicates whether the transaction amount is a debit or credit.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_tran_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A Visa-assigned value uniquely identifying a transaction.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_tran_typ_cd_enr",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 2-digit ISO code that indicates the type of transaction performed by the cardholder.  See Transaction_Type Table\nExample: \n00-Purchases   \n01-Cash Withdrawals  \n02- Debit Adjustments          ",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_trnsmn_ts",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The date and time the transaction took place (timestamp) in Greenwich Mean Time (GMT).",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_uniq_sgntr_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A 13 character alphanumeric and CASE SENSITIVE string generated from a hash of a 2 character assigned prefix and 11 digits of micro and nano second timestamp segments.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_usage_typ_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "The manner in which the card was used.\n1: ATM\n2: POS-PINLESS\n3: POS-PIN\n4: DIGITAL",
+                      "fields": []
+                    },
+                    {
+                      "name": "vbv_rslt_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Indicates if VBV (Verified by Visa) was used in the transaction\n  Blank\nI: Information Only\nV: Verified",
+                      "fields": []
+                    },
+                    {
+                      "name": "trvl_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "\tThe Travel Code is a Visa specific Risk Data field that flows with other Risk Data to Falcon and Risk associated processes.\n   Blank\nA: Cardholder may be traveling, destination matches\nB: Cardholder may be traveling, destination unknown",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_acct_id1",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Identifies the account number, attached to the card record, involved for a single account transaction. It is the 'from' account in a transfer transaction.",
+                      "fields": []
+                    },
+                    {
+                      "name": "final_auth_ind",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Incremental Authorizations involve an initial authorization with an initial Hold Amount and Hold Time, which are often updated with a greater Hold Time and Amount as cardholders authorize greater amounts on their cards",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mc_ris_score_val",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A value that indicates the degree of risk associated with the transaction. Higher values indicate higher authorization risk. Valid values: 01 - 99.\nNote: The VAA score is only available on authorizations.",
+                      "fields": []
+                    },
+                    {
+                      "name": "ris_rsn_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A code that represents the reason behind the Visa Risk Identification Service (VAA) Score\nIf no value in field, VDM Report builder will default to \"RIS Indicator does not Require for this Merchant\"    \n1 : Zero Floor Limit Required\n2 : Terminal can read/transmit Mag Stripe\n3 : Zero Floor Limit, Terminal can read/transmit Mag Stripe\n- : Invalid Value",
+                      "fields": []
+                    },
+                    {
+                      "name": "vcas_score",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A value that indicates the degree of risk associated with the transaction whenusing VCAS.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_tran_cnt",
+                      "mode": "NULLABLE",
+                      "type": "INTEGER",
+                      "description": "Sum of transactions",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_setlmt_amt",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "The amount of the settled transaction",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_cshbk_amt",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "The amount of cash-back received by a cardholder as part of a transaction only at POS (this does not include ATM transactions).",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_cshbk_cnt",
+                      "mode": "NULLABLE",
+                      "type": "INTEGER",
+                      "description": "The number of transactions in which the cardholder received cash-back as part of the transaction only at POS (this does not include ATM transactions).",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_local_tran_amt",
+                      "mode": "NULLABLE",
+                      "type": "INTEGER",
+                      "description": "The amount of funds requested by the cardholder in the local currency of the acquirer or source location of the transaction, not including transaction fee amounts.  Divide by 100 to match VDM output. Example: Value of 1919, in VDM it will be presented as 19.19",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_srchg_amt",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "The amount of the surcharge fee on the transaction",
+                      "fields": []
+                    },
+                    {
+                      "name": "swtch_fee_amt",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "non-Visa network fee charged to the issuer.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mc_cca_fee_amt",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "This field provides the Mastercard Currency Conversion Assessment (CCA) and/or Issuer Cross-border Assessment (ICA) fee for international transactions only. This is only available for Cirrus and Maestro issuer transactions.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_fx_fee_amt",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "The charge amount posted to the Issuer for a transaction made in foreign currency.  Applies to MasterCard",
+                      "fields": []
+                    },
+                    {
+                      "name": "issr_optnl_fee_amt",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "The Optional International Issuing Transaction (OIIT) fee associated with a transaction. The OIIT fee is based on the ISA fee assessed to the financial institution. The fee amount may equal the ISA fee or, at the option of the financial institution, include an up-charge.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_issr_intrchg_rvnu_fee_amt",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "Does not apply to authorizations\nThe interchange revenue amount associated with a transaction.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_issr_intrchg_expns_fee_amt",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "Does not apply to authorizations\nThe interchange expense amount associated with a transaction.",
+                      "fields": []
+                    },
+                    {
+                      "name": "net_interchange",
+                      "mode": "NULLABLE",
+                      "type": "NUMERIC",
+                      "description": "Does not apply to authorizations\nThe Interchange Revenue amount minus the Interchange Expense amount.",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_acqr_ntwk_grp_id",
+                      "mode": "NULLABLE",
+                      "type": "INTEGER",
+                      "description": "A grouping of Acquirer Network ID's. For example,\n- NYCE includes the following Network ID's: NYCE, NYCE Other Reciprocals, NYCE SUM Program, NYCE/KFTC Reciprocal\n- STAR includes the following Network ID's: STAR, STAR Surcharge Free\n- Visa includes the following Network ID's: Visa, Visa ATM, Visa Base II",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_issr_ntwk_grp_id",
+                      "mode": "NULLABLE",
+                      "type": "INTEGER",
+                      "description": "Not a valid field; please use Acquirer Network Group instead\nA grouping of Issuer Network ID's.  See Network Rollup",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_mrch_grp_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A VDM-defined high-level roll-up category based on the Merchant Category Code (MCC) associated with the transaction",
+                      "fields": []
+                    },
+                    {
+                      "name": "mrkt_seg_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A number uniquely identifying a sales segment based on Merchant Category Code (MCC).  \nSee Merchant_Groups Table\nExample:\n29-LODGING\n45-TRANSPORTATION\n32-MEDICAL/HEALTH SERVICES\n",
+                      "fields": []
+                    },
+                    {
+                      "name": "industry_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "A number uniquely identifying a sales segment based on Merchant Market Segment. See Merchant_Groups table\nExample:\n7-SERVICE PROVIDERS\n10-TRAVEL & ENTERTAINMENT\n9-TRANSPORTATION",
+                      "fields": []
+                    },
+                    {
+                      "name": "tran_band_id",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Groups, or bands, or transactions by a specific amount range. \n1 - Less than or = $0.00\n2 - $0.01 to $25.00\n3 - $25.01 to $50.00\n4 - $50.01 to $75.00\n5 - $75.01 to $100.00\n6 - Greater than $100.00",
+                      "fields": []
+                    },
+                    {
+                      "name": "dps_tran_typ_pos_grp_cd",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "Rollup grouping of Transaction Type.",
+                      "fields": []
+                    }
+                  ],
                 "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
             }
         }
