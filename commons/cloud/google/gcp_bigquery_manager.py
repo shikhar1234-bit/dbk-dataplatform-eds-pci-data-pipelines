@@ -4,7 +4,7 @@ from google.cloud.bigquery.client import Client, Table
 from google.cloud.bigquery.table import RowIterator
 from google.cloud.bigquery import LoadJobConfig, WriteDisposition, ParquetOptions
 from commons.logger import logger
-from typing import Union
+from typing import Union, List, Any
 
 log = logger.get_logger(__name__)
 SUPPORTED_FORMATS = ['NEWLINE_DELIMITED_JSON', 'PARQUET', 'CSV']
