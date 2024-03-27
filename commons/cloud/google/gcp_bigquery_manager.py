@@ -217,7 +217,7 @@ class GCPBigqueryManager:
         :param schema: table schema
         """
         table = self.get_table(dataset_name, table_name)
-        if table:
+        if not schema and table:
             schema = table.schema
         config = self.get_loadjobconfig(table, disposition, fileformat, autodetect, schema)
         log.info("loading data to table %s.%s", dataset_name, table_name)
