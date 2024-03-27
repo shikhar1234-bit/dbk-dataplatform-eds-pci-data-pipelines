@@ -4,7 +4,7 @@ from google.cloud.bigquery.client import Client, Table
 from google.cloud.bigquery.table import RowIterator
 from google.cloud.bigquery import LoadJobConfig, WriteDisposition, ParquetOptions
 from commons.logger import logger
-from typing import Union
+from typing import Union, List, Any
 
 log = logger.get_logger(__name__)
 SUPPORTED_FORMATS = ['NEWLINE_DELIMITED_JSON', 'PARQUET', 'CSV']
@@ -155,13 +155,14 @@ class GCPBigqueryManager:
         return table
 
     def get_loadjobconfig(self, table: Table, disposition: WriteDisposition, fileformat: str,
-                          autodetect: bool) -> LoadJobConfig:
+                          autodetect: bool, table_schema:List[Any]) -> LoadJobConfig:
         """
         Get load job config
         :param table:
         :param disposition:
         :param fileformat:
         :param autodetect:
+        :param table_schema:
         :return: load job config
         """
         if fileformat not in SUPPORTED_FORMATS:
@@ -176,7 +177,6 @@ class GCPBigqueryManager:
             )
         else:
             # create a table using schema
-            table_schema = table.schema
             match fileformat:
                 case 'NEWLINE_DELIMITED_JSON':
                     config = LoadJobConfig(
@@ -205,7 +205,7 @@ class GCPBigqueryManager:
 
     def load_to_bq_uri(self, dataset_name: str, table_name: str, disposition: Union[WriteDisposition, str],
                        fileformat: str,
-                       uri: str, autodetect: bool = False):
+                       uri: str, autodetect: bool = False, schema: list = None):
         """
         This function loads data from uri provided
         :param dataset_name: name of dataset
@@ -214,9 +214,12 @@ class GCPBigqueryManager:
         :param fileformat: file format of file
         :param uri: uri of the file
         :param autodetect: auto-detect schema check
+        :param schema: table schema
         """
         table = self.get_table(dataset_name, table_name)
-        config = self.get_loadjobconfig(table, disposition, fileformat, autodetect)
+        if not schema and table:
+            schema = table.schema
+        config = self.get_loadjobconfig(table, disposition, fileformat, autodetect, schema)
         log.info("loading data to table %s.%s", dataset_name, table_name)
         load_job = self.client.load_table_from_uri(
             source_uris=uri,

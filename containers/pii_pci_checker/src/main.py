@@ -38,8 +38,10 @@ def load_file_to_bigquery(bigquery_manager: GCPBigqueryManager, args: Namespace)
     """
     entity_name = args.TARGET_FILE_PATH.split('/')[2]
     temp_table_name = f"temp_{entity_name}_{''.join(random.choice(string.ascii_lowercase) for _ in range(5))}"
+    schema = args.CLOUDDLP_CONFIG.get('table_schema',None)
+    autodetect = False if schema else True
     bigquery_manager.load_to_bq_uri(DATASET, temp_table_name, 'WRITE_TRUNCATE', args.CLOUDDLP_CONFIG['file_format'],
-                                    f'gs://{args.BUCKET_NAME}/{args.TARGET_FILE_PATH}', True)
+                                    f'gs://{args.BUCKET_NAME}/{args.TARGET_FILE_PATH}', autodetect, schema)
     return temp_table_name
 
 
