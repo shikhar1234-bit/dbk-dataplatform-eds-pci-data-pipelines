@@ -632,6 +632,7 @@
                     {"name": "CREDIT_CARD_NUMBER"},
                     {"name": "FINANCIAL_ACCOUNT_NUMBER"}
                 ],
+                "field_delimiter": "|",
                 "table_schema": [
                     {
                       "name": "CHD_ACCOUNT_NUMBER",
