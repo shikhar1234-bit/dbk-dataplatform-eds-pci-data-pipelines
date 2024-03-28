@@ -401,6 +401,7 @@
             },
             "clouddlp_config": {
                 "file_format": "CSV",
+                "field_delimiter": "|",
                 "info_types": [
                     {
                         "name": "CREDIT_CARD_NUMBER"

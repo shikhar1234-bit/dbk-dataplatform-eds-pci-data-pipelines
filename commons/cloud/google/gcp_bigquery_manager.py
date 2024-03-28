@@ -154,15 +154,15 @@ class GCPBigqueryManager:
             log.info('{%s}.{%s} does not exist!', dataset_name, table_name)
         return table
 
-    def get_loadjobconfig(self, table: Table, disposition: WriteDisposition, fileformat: str,
-                          autodetect: bool, table_schema:List[Any]) -> LoadJobConfig:
+    def get_loadjobconfig(self, disposition: WriteDisposition, fileformat: str,
+                          autodetect: bool, table_schema: List[Any], field_delimiter: str) -> LoadJobConfig:
         """
         Get load job config
-        :param table:
         :param disposition:
         :param fileformat:
         :param autodetect:
         :param table_schema:
+        :param field_delimiter:
         :return: load job config
         """
         if fileformat not in SUPPORTED_FORMATS:
@@ -199,13 +199,14 @@ class GCPBigqueryManager:
                         schema=table_schema,
                         skip_leading_rows=1,
                         write_disposition=disposition,
-                        source_format=fileformat
+                        source_format=fileformat,
+                        field_delimiter=field_delimiter
                     )
         return config
 
     def load_to_bq_uri(self, dataset_name: str, table_name: str, disposition: Union[WriteDisposition, str],
                        fileformat: str,
-                       uri: str, autodetect: bool = False, schema: list = None):
+                       uri: str, field_delimiter: str, autodetect: bool = False, schema: list = None):
         """
         This function loads data from uri provided
         :param dataset_name: name of dataset
@@ -213,13 +214,14 @@ class GCPBigqueryManager:
         :param disposition: load method to table
         :param fileformat: file format of file
         :param uri: uri of the file
+        :param field_delimiter: field delimiter
         :param autodetect: auto-detect schema check
         :param schema: table schema
         """
         table = self.get_table(dataset_name, table_name)
         if not schema and table:
             schema = table.schema
-        config = self.get_loadjobconfig(table, disposition, fileformat, autodetect, schema)
+        config = self.get_loadjobconfig(disposition, fileformat, autodetect, schema, field_delimiter)
         log.info("loading data to table %s.%s", dataset_name, table_name)
         load_job = self.client.load_table_from_uri(
             source_uris=uri,
