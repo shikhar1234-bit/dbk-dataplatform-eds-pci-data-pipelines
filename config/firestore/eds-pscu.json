@@ -634,1218 +634,1069 @@
                 ],
                 "field_delimiter": "|",
                 "table_schema": [
-                    {
+                  {
                       "name": "CHD_ACCOUNT_NUMBER",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_SYSTEM_NO",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_PRIN_BANK",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_AGENT_BANK",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DATE_FIRST_ACT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDHD_CHG_OFF_DATE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDHD_DATE_LAST_DELINQUENT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DATE_LAST_MON_TRAN",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_ORGN_ACCT_DT",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DATE_LAST_PAYMENT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_OPEN_DATE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_NO_PLASTICS",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CHECKING_ACCT_NO",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CLIENT_NUMBER",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CROSS_REFERENCE_ACCT_NO",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DEBIT_ACTIVE",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDHD_DATE_LAST_DR",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_START_DATE_OF_DELQ",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_EPMT_UNIQ_ID",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_COFF_REASON_CODE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_INTERNAL_STATUS",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_EXTERNAL_STATUS",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DATE_STATUS_CHG",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_GROSS_ACTIVE",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DATE_LAST_SALE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_BASIC_ACTIVE",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_TYPE_LAST_NONMON",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_ORGN_ACCT",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_PYMN_DUE_DT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_RENEWAL_CODE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_RANDOM_DIGITS",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_SAVINGS_ACCT_NO",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_SUB_ACCT_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CURRENT_BALANCE",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DEL_NO_CYCLES",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DEL_NO_DAYS",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDHD_VD_NMO_DELIN",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_AMT_LAST_PAYMENT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDHD_CHG_OFF_AMT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CRLINE_CHANGE_AMT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDAP_MUF_CASH_INTSC",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LIFE_CYCLES_DELQ_CT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LIFE_1_CYCLE_DELQ_CT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LIFE_2_CYCLE_DELQ_CT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LIFE_3_CYCLE_DELQ_CT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LIFE_4_CYCLE_DELQ_CT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LIFE_5_CYCLE_DELQ_CT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LIFE_6_CYCLE_DELQ_CT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LIFE_7_CYCLE_DELQ_CT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_MRCH_INT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDHD_PAYMENT_HISTORY",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CITY",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_ADDRESS_FLAG",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_ADDR_LINE_1",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_ADDR_LINE_2",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_ZIP_CODE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_STATE",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DECEASED_FLAG",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DATE_LAST_PLASTIC",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DATE_OF_BIRTH",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CB_SCORE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_TELEPHONE_NUMBER",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_SOC_SECURITY_NO",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_SOLICITATION_FLAG",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_SECONDARY_DATE_OF_BIRTH",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_SECONDARY_SOC_SEC_NO",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_ANNUAL_CHARGE_FLAG",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_ANNUAL_CHG_DATE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_ANN_RATE_CASH",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CASH_CRDT_LINE_AM",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CASH_CREDIT_LINE_CHG_DT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CREDIT_LINE",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_TYPE_CRED_LINE_CHG",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CR_LINE_DATE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DATE_LAST_REVIEW",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CURR_PRICING_STRATEGY",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CURR_PRICE_STRATEGY_DATE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CYCL_PRCN_PORT_ID",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_BEHAVIOR_SCORE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_STMT_HOLD_FLAG",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_ANN_RATE_MRCH",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_REISSUE_CONTROL",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CB_ID",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CB_SCORE_DATE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CREDIT_SCORE",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_FRAUD_ASSG_STRATEGY",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_FRAUD_STRAT_CHANGE_DATE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_FRAUD_SUSPEND_STRATEGY",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_FRAUD_SUSP_STRATEGY_DATE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_FRAUD_SUSP_STRAT_STRT_DT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_ACCT_TRANSFER_DATE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CYCLE_CODE_99",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CORRESPOND_FLAG",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_NEW_XREF_NO_1",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_NEW_XREF_NO_2",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DATE_LOST_STOLEN",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_PYMT_ONLY_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_ADB",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LAST_STATEMENTED_BAL",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_HIST_LS_BAL",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_FLAP_BALANCE",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LAST_CALC_BONUS_AMT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LS_AMT_CASH_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LS_CASH_APR",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_TEMP_DEF_AVE_CASH",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LS_NO_CASH",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_CASH_INT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_ITEM_CHG",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_CASH_BPD",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_TEMP_CASH",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_CYC_CASH",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_ANNUAL_CHARGES_BILLED",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_MIN_CHG",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_MISC_CHGS",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_OVERLIMIT_CHG",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_LATE_CHRG_CNSC_CT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_OVRL_CHRG_CNSC_CT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_CREDIT_INT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_CR_LIFE_CHG",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDPS_CLI_PREMIUM_1",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DATE_LAST_STMT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_UNPD_FRGN_CHRG_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_CASH_IPP",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_FLAP_INT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LS_MRCH_APR",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDHD_LS_MDSE_ADB_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LS_NO_SALE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_SALE_ITEM_CHGS",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_CYC_MRCH",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_BILLED_PAY_DUE",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_UNPD_OVRL_CHRG_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LS_AMT_PAYMENT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LS_NO_PAYMENT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LS_PRICING_STRATEGY",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_MUF_UNPD_ANNL_CHRG_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_MUF_UNPD_LATE_CHRG_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_MUF_UNPD_MSCL_CHRG_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_MUF_UNPD_OVRL_CHRG_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_REBATE_AMT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LS_AMT_RETURN",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LS_NO_RETURN",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LAST_REVOLV_AMT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LS_AMT_SALE_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DAYS_LAST_STMT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DEL_LS_NO_CYCLES",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_ANN_FEE_CHARGED",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_AVLB_CRDT_AMT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CURR_PRICING_PORTFOLIO",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DEL_AMT_1",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DEL_AMT_2",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DEL_AMT_3",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DEL_AMT_4",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DEL_AMT_5",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DEL_AMT_6",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DEL_AMT_7",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DEL_AMT_8",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDLS_LATE_CHG",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_LATE_CHRG_RLJL_DT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_ANN_RATE_CRDINT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CR_SCORE_DATE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CRRN_ANNL_CASH_RT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CRRN_ANNL_MRCH_RT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_DATE_LAST_NONMON",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_EXPIRATION_DATE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_PRINCIPAL_NAME",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_SPOUSE_NAME",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDHD_YTD_NET_AMT_CASH",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDHD_YTD_NET_AMT_PURCH",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDHD_YTD_NET_NO_CASH",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDHD_YTD_NET_NO_PURCH",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDHD_YTD_BILLED_MRCH_INT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHDHD_YTD_BILLED_CASH_INT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_CMPN_ID",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    }
-                  ],
+                      "description": ""
+                  },
+                  {
+                      "name": "CHD_ACCOUNT_NUMBER_masked",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": ""
+                  },
+                  {
+                      "name": "CHD_CROSS_REFERENCE_ACCT_NO_masked",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": ""
+                  },
+                  {
+                    "name": "CHD_NEW_XREF_NO_1_masked",
+                    "mode": "NULLABLE",
+                    "type": "STRING",
+                    "description": ""
+                  },
+                  {
+                    "name": "CHD_NEW_XREF_NO_2_masked",
+                    "mode": "NULLABLE",
+                    "type": "STRING",
+                    "description": ""
+                  }
+              ],
                 "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
             }
         }
@@ -2058,334 +1909,301 @@
             },
             "clouddlp_config": {
                 "file_format": "CSV",
+                "field_delimiter": "|",
                 "info_types": [
                     {"name": "CREDIT_CARD_NUMBER"},
                     {"name": "FINANCIAL_ACCOUNT_NUMBER"}
                 ],
                 "table_schema":[
-                    {
+                  {
                       "name": "RDT_CHD_ACCOUNT_NUMBER",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RTI_REG_TICKET_AUTH_AMOUNT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_DECLINE_REASON",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_EXPN_DCLN_RESN_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_POS_ENTR_MODE_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_ATM_FLAG",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_CURR_MARKUP_FEE",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_TOTL_DFP_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_ENTRY_REF_NUMBER",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_FLAP_PROMOTION_ID",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_FGN_TRAN_AMT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_FRGN_CURR_CODE",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_US_EQUIV_AMT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_DETL_ICHG_FEE_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_LS_IVA_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_MAIL_PHONE_IND",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_PREPAID_CARD_IND",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_MRCH_ACCOUNT_NUMBER",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_MRCH_AGENT_NO",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_MRCH_CITY",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_MRCH_ISO3_CTRY_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_LOYALTY_MRCH_TYPE",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_MRCH_NAME",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_MRCH_PRIN_BANK",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_RIS_IND",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_MRCH_RIS_IND",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_MRCH_SIC_CODE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_MRCH_STATE",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_ITEM_ADDITIONAL_AMT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "REC_CODE_KEY",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_TRANSACTION_CODE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_NO_POST_REASON",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_PI_TYPE_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_RETAIL_FLAP_ID",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_RWRD_ID",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_TERM_ID",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_TRMN_OWNR_ID",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_TRANSACTION_AMOUNT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_TRANSACTION_DATE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_CENTURY_JULIAN_POST_DATE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RTI_REG_VISA_TID_ID",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "TKN_WLLT_ID",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_MERCHANT_DESCR",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_CARD_ACCEPTOR_CODE",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_AUTHORIZATION_NO",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "RDT_ENTERED_CHD_ACCT_NO",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    }
-                  ],
+                      "description": ""
+                  },
+                  {
+                    "name": "RDT_CHD_ACCOUNT_NUMBER_masked",
+                    "mode": "NULLABLE",
+                    "type": "STRING",
+                    "description": ""
+                  },
+                  {
+                    "name": "RDT_ENTERED_CHD_ACCT_NO_masked",
+                    "mode": "NULLABLE",
+                    "type": "STRING",
+                    "description": ""
+                  }
+              ],
                 "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
             }
             
@@ -2639,455 +2457,397 @@
                     {"name": "FINANCIAL_ACCOUNT_NUMBER"}
                 ],
                 "table_schema": [
-                    {
+                  {
                       "name": "CHD_ACCOUNT_NUMBER",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Identifier of the account.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Identifier of the account."
+                  },
+                  {
                       "name": "CHD_CMPN_ID",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Identifier of the company number associated with the Commercial Card account.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Identifier of the company number associated with the Commercial Card account."
+                  },
+                  {
                       "name": "CHD_CUST_FLG_1",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code representing client-defined information.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code representing client-defined information."
+                  },
+                  {
                       "name": "CHD_CUST_FLG_2",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code representing client-defined information.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code representing client-defined information."
+                  },
+                  {
                       "name": "CHD_CUST_FLG_3",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code representing client-defined information.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code representing client-defined information."
+                  },
+                  {
                       "name": "CHD_CUST_FLG_4",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code representing client-defined information.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code representing client-defined information."
+                  },
+                  {
                       "name": "CHD_MISCELLANEOUS_FIELD_1",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Client-defined text.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Client-defined text."
+                  },
+                  {
                       "name": "CHD_MISCELLANEOUS_FIELD_2",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Client-defined text.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Client-defined text."
+                  },
+                  {
                       "name": "CHD_MISCELLANEOUS_FIELD_3",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Client-defined text.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Client-defined text."
+                  },
+                  {
                       "name": "CHD_MISCELLANEOUS_FIELD_4",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Client-defined text.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Client-defined text."
+                  },
+                  {
                       "name": "CHD_MISCELLANEOUS_FIELD_5",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Client-defined text.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Client-defined text."
+                  },
+                  {
                       "name": "CHD_MISCELLANEOUS_FIELD_6",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Client-defined text.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Client-defined text."
+                  },
+                  {
                       "name": "CHD_MISCELLANEOUS_FIELD_7",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Client-defined text.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Client-defined text."
+                  },
+                  {
                       "name": "CHD_MISCELLANEOUS_FIELD_8",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Client-defined text.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Client-defined text."
+                  },
+                  {
                       "name": "CHD_MISC_FIELD_9",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Client-defined text.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Client-defined text."
+                  },
+                  {
                       "name": "CHD_MISC_FIELD_10",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Client-defined text.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Client-defined text."
+                  },
+                  {
                       "name": "CHD_MISC_FIELD_11_TX",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Client-defined text.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Client-defined text."
+                  },
+                  {
                       "name": "CHD_MISC_FIELD_12_TX",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Client-defined text.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Client-defined text."
+                  },
+                  {
                       "name": "CHD_MISC_FIELD_13_TX",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Text associated with the Miscellaneous 13 field.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Text associated with the Miscellaneous 13 field."
+                  },
+                  {
                       "name": "CHD_PROCESSING_LEVEL",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code determining the current pricing strategy the issuer uses to process an account.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code determining the current pricing strategy the issuer uses to process an account."
+                  },
+                  {
                       "name": "CHD_SC_1",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "First Issuer-defined code determining special conditions on an account record.",
-                      "fields": []
-                    },
-                    {
+                      "description": "First Issuer-defined code determining special conditions on an account record."
+                  },
+                  {
                       "name": "CHD_SC_2",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Second Issuer-defined code determining special conditions on an account record.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Second Issuer-defined code determining special conditions on an account record."
+                  },
+                  {
                       "name": "CHD_SC_3",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Third Issuer-defined code determining special conditions on an account record.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Third Issuer-defined code determining special conditions on an account record."
+                  },
+                  {
                       "name": "CHD_SC_4",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Fourth Issuer-defined code determining special conditions on an account record.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Fourth Issuer-defined code determining special conditions on an account record."
+                  },
+                  {
                       "name": "CHD_SC_5",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Fifth Issuer-defined code determining special conditions on an account record.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Fifth Issuer-defined code determining special conditions on an account record."
+                  },
+                  {
                       "name": "CHD_SC_6",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Sixth Issuer-defined code determining special conditions on an account record.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Sixth Issuer-defined code determining special conditions on an account record."
+                  },
+                  {
                       "name": "CHD_SC_7",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Seventh Issuer-defined code determining special conditions on an account record.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Seventh Issuer-defined code determining special conditions on an account record."
+                  },
+                  {
                       "name": "CHD_SC_8",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Eighth Issuer-defined code determining special conditions on an account record.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Eighth Issuer-defined code determining special conditions on an account record."
+                  },
+                  {
                       "name": "CHD_UD_AD_MESSAGE_FLAG",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": "Code representing client defined information.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code representing client defined information."
+                  },
+                  {
                       "name": "CHD_UD_APPROVAL_OFFICER_CODE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": "Identifier of the financial institution's officer who approved the application.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Identifier of the financial institution's officer who approved the application."
+                  },
+                  {
                       "name": "CHD_UD_ATTRITION_INDEX",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": "Identifier of the Issuer-defined attrition index.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Identifier of the Issuer-defined attrition index."
+                  },
+                  {
                       "name": "CHD_UD_BANK_RELATION_CODE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": "Issuer-defined bank relation code.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Issuer-defined bank relation code."
+                  },
+                  {
                       "name": "CHD_UD_FINANCIAL_INSTITUTION",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": "Issuer-defined identifier of the financial institution.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Issuer-defined identifier of the financial institution."
+                  },
+                  {
                       "name": "CHD_UD_GEO_CODE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": "Code determining how to segment the portfolio (for example, based on geographic or demographic criteria).",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code determining how to segment the portfolio (for example, based on geographic or demographic criteria)."
+                  },
+                  {
                       "name": "CHD_UD_LIFESTYLE_IND",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": "Client-defined numeric code representing a lifestyle type.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Client-defined numeric code representing a lifestyle type."
+                  },
+                  {
                       "name": "CHD_UD_PRODUCT_TYPE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": "Issuer-defined code representing the type of product.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Issuer-defined code representing the type of product."
+                  },
+                  {
                       "name": "CHD_UD_PROFITABILITY_INDEX",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": "Code representing the profitability index used.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code representing the profitability index used."
+                  },
+                  {
                       "name": "CHD_UD_RISK_SCORE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": "Code representing the client-defined risk score.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code representing the client-defined risk score."
+                  },
+                  {
                       "name": "CHD_UD_RPT1",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code representing the first financial reporting level of the Commercial Card account.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code representing the first financial reporting level of the Commercial Card account."
+                  },
+                  {
                       "name": "CHD_UD_RPT2",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code representing the second financial reporting level of the Commercial Card account.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code representing the second financial reporting level of the Commercial Card account."
+                  },
+                  {
                       "name": "CHD_UD_RPT3",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code representing the third financial reporting level of the Commercial Card account.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code representing the third financial reporting level of the Commercial Card account."
+                  },
+                  {
                       "name": "CHD_UD_RPT4",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code representing the fourth financial reporting level of the Commercial Card account.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code representing the fourth financial reporting level of the Commercial Card account."
+                  },
+                  {
                       "name": "CHD_UD_SOURCE_CODE",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Issuer-defined code representing the source of the account.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Issuer-defined code representing the source of the account."
+                  },
+                  {
                       "name": "CHD_UPC_1",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code determining client-defined allocation table decision elements (First code).",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code determining client-defined allocation table decision elements (First code)."
+                  },
+                  {
                       "name": "CHD_UPC_2",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code determining client-defined allocation table decision elements (Second code).",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code determining client-defined allocation table decision elements (Second code)."
+                  },
+                  {
                       "name": "CHD_UPC_3",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code determining client-defined allocation table decision elements (Third code).",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code determining client-defined allocation table decision elements (Third code)."
+                  },
+                  {
                       "name": "CHD_UPC_4",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code determining client-defined allocation table decision elements (Fourth code).",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code determining client-defined allocation table decision elements (Fourth code)."
+                  },
+                  {
                       "name": "CHD_UPC_5",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code determining client-define allocation table decision elements (Fifth code).",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code determining client-define allocation table decision elements (Fifth code)."
+                  },
+                  {
                       "name": "CHD_UPC_6",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code determining client-defined allocation table decision elements (Sixth code).",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code determining client-defined allocation table decision elements (Sixth code)."
+                  },
+                  {
                       "name": "CHD_UPC_7",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code determining client-defined allocation table decision elements (Seventh code).",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code determining client-defined allocation table decision elements (Seventh code)."
+                  },
+                  {
                       "name": "CHD_UPC_8",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code determining client-defined allocation table decision elements (Eighth code).",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code determining client-defined allocation table decision elements (Eighth code)."
+                  },
+                  {
                       "name": "CHD_UPC_9",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code determining client-defined allocation table decision elements (Ninth code).",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code determining client-defined allocation table decision elements (Ninth code)."
+                  },
+                  {
                       "name": "CHD_UPC_10",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code determining client-defined allocation table decision elements (Tenth code).",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code determining client-defined allocation table decision elements (Tenth code)."
+                  },
+                  {
                       "name": "CHD_UPC_11",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code determining client-defined allocation table decision elements (Eleventh code).",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code determining client-defined allocation table decision elements (Eleventh code)."
+                  },
+                  {
                       "name": "CHD_UPC_12",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code determining client-defined allocation table decision elements (Twelfth code).",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code determining client-defined allocation table decision elements (Twelfth code)."
+                  },
+                  {
                       "name": "CHD_UPC_13",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code determining client-defined allocation table decision elements (Thirteenth code).",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code determining client-defined allocation table decision elements (Thirteenth code)."
+                  },
+                  {
                       "name": "CHD_UPC_14",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code determining client-defined allocation table decision elements (Fourteenth code).",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code determining client-defined allocation table decision elements (Fourteenth code)."
+                  },
+                  {
                       "name": "CHD_UPC_15",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code determining client-defined allocation table decision elements (Fifteenth code).",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code determining client-defined allocation table decision elements (Fifteenth code)."
+                  },
+                  {
                       "name": "CHD_UPC_16",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code determining client-defined allocation table decision elements (Sixteenth code).",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code determining client-defined allocation table decision elements (Sixteenth code)."
+                  },
+                  {
                       "name": "CHD_UPC_17",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": "Code determining client-defined allocation table decision elements (Seventeenth code).",
-                      "fields": []
-                    },
-                    {
+                      "description": "Code determining client-defined allocation table decision elements (Seventeenth code)."
+                  },
+                  {
                       "name": "CHD_UPC_19_NR",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": "Number associated with the Pricing Control Code 19 field.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Number associated with the Pricing Control Code 19 field."
+                  },
+                  {
                       "name": "CHD_UPC_20_NR",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": "Number associated with the Pricing Control Code 20 field.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Number associated with the Pricing Control Code 20 field."
+                  },
+                  {
                       "name": "CHD_UPC_21_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": "Number associated with the Pricing Control Code 21 amount.",
-                      "fields": []
-                    },
-                    {
+                      "description": "Number associated with the Pricing Control Code 21 amount."
+                  },
+                  {
                       "name": "CHD_UPC_22_NR",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": "Number associated with the Pricing Control Code 22 field.",
-                      "fields": []
-                    }
-                  ],
+                      "description": "Number associated with the Pricing Control Code 22 field."
+                  },
+                  {
+                    "name": "CHD_ACCOUNT_NUMBER_masked",
+                    "mode": "NULLABLE",
+                    "type": "STRING",
+                    "description": ""
+                  }
+              ],
                 "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
             }
             
@@ -3266,280 +3026,247 @@
                     {"name": "FINANCIAL_ACCOUNT_NUMBER"}
                 ],
                 "table_schema": [
-                    {
+                  {
                       "name": "CHD_ACCOUNT_NUMBER",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_ID",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_TYPE",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_TRANSACTION_AMT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_TRAN_DATE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_EFFECTIVE_DATE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_DELAY_INT_END_DATE",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_ANN_INT_RATE",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_GOTO_APR",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_PROMOTIONAL_ID",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_LS_ANN_APR",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_BLNC_TYPE_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_PB_MUF_TYPE_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_CRRN_BLNC_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_CTD_PRIN",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_OLD_PRIN",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_BINT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_CURR_UNPAID_INTSC",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_DISPUTE_AMOUNT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_REPORTABLE_INT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_AP_UNPD_LATE_CHRG_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_AP_UNPD_MSCL_CHRG_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_AP_UNPD_ITEM_CHRG_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAPLS_FLAP_ADB_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAPLS_ACCRUED_UNBILLED_INT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAPLS_BLNC_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_PRTC_BLNC_DT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_VRBL_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_GOTO_VRBL_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_ORIG_ANN_INT_RATE",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_CURR_TOTAL_DELQ",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_ASSC_FLAP_ID",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_PRTC_BLNC_ID",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_PB_TRMS_EFFC_DT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_TERM_FREZ_DT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_SSPN_BASE_INT_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_LS_FRST_PERD_ADB_AM",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_LS_FRST_PERD_APR_RT",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "FLAP_ORIG_DAILY_INT_RATE",
                       "mode": "NULLABLE",
                       "type": "NUMERIC",
-                      "description": null,
-                      "fields": []
-                    }
-                  ],
+                      "description": ""
+                  },
+                  {
+                    "name": "CHD_ACCOUNT_NUMBER_masked",
+                    "mode": "NULLABLE",
+                    "type": "STRING",
+                    "description": ""
+                  }
+              ],
                 "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
             }
             
@@ -3708,266 +3435,193 @@
                     {"name": "FINANCIAL_ACCOUNT_NUMBER"}
                 ],
                 "table_schema": [
-                    {
+                  {
                       "name": "CHD_ACCOUNT_NUMBER",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Account number needed to link back to card",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "REDEEMABLE_BAL",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Total amount of bonus points or rebates that is available to be redeemed for this program.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "CCYYMM_NEXT_DISTR",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Next date rewards will be distributed from this bonus program.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "BON_DUE_TO_EXPIRE",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of the bonus that will expire on the bonus expiration date.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "CCYYMM_WILL_EXPIRE",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Expiration date for points earned from the bonus program.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "BON_BONUS_PROGRAM",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Name of the bonus program.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "LS_ANNV_RWRD_AM",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of the anniversary reward that was awarded to the customer on the most recent statement.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "LS_ADJUST_BONUS",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of bonus adjustments as of the most recent statement.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "LS_BASE_ADJUST",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount used to make adjustments to the base against which rewards are calculated as of the most recent statement.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "LS_BASE",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Base amount used to calculate bonuses on the rewards program as of the most recent statement.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "LS_EARNED_REDEEM",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of bonus earned as of the most recent statement.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "LS_ENDING_REDEEMED",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Last statement amount of net bonus that is available for distribution or redemption.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "LS_EXPIRED",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of bonus that expired because bonuses were not redeemed or distributed as of the most recent statement.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "LS_FORFEITED",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of bonus that was forfeited because of status or lost bonus as of the most recent statement.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "LS_OVERAGE",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of calculated bonus (plus or minus cycle-to-date adjustment bonus) that exceeds the maximum bonus amount as of the most recent statement.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "LS_REDEEMED",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of total redeemed or distributed bonus on the most recent statement.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "LS_ENRL_FEE_AM",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of the enrollment fee assessed on the most recent statement.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "LS_ENRL_RWRD_AM",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of the enrollment reward awarded on the most recent statement.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "LS_INCN_RWRD_AM",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of the incentive reward awarded to the customer on the most recent statement.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "CCYYMMDD_LS_DT",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Date of the most recent statement in the Rewards system.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "LS_ROLL_IN_AMT",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of the cycle-to-date roll in on the most recent statement.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "LS_ROLL_OUT_AMT",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of the cycle-to-date roll out on the most recent statement.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "LS_TRAD_IN_AM",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of the cycle-to-date rewards traded to other rewards programs on the most recent statement.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "LS_TRAD_OUT_AM",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of the cycle-to-date rewards traded out of rewards programs on the most recent statement.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "TOT_EARNED_REDEEM",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Total amount of bonus points or rebate amount earned for this program.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "TOT_REDEEMED",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Total amount of bonus points or rebate amount redeemed for this program.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "PTD_ANNV_RWRD_AM",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of anniversary rewards awarded to the account holder during the life of the program.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "BON_PTD_ENRL_FEE_AM",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of enrollment fees assessed to the account holder during the life of the program.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "PTD_ENRL_RWRD_AM",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of enrollment Rewards awarded to the account holder during the life of the program.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "PTD_INCN_RWRD_AM",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of incentive rewards awarded to the account holder during the life of the program.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "PTD_ROLL_IN_AMT",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of roll in during the life of the program.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "PTD_ROLL_OUT_AM",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of roll out during the life of the program.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "PTD_TRAD_IN_AM",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of rewards traded to other rewards programs during the life of the program.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "PTD_TRAD_OUT_AM",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of rewards traded out of rewards programs during the life of the program.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "BON_TOT_EXPIRED",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of rewards that have expired during the life of the program.",
-                      "fields": []
-                    },
-                    {
+                      "type": "STRING"
+                  },
+                  {
                       "name": "BON_TOT_FOREFEITED",
                       "mode": "NULLABLE",
-                      "type": "STRING",
-                      "description": "Amount of rewards the account holder has forfeited during the life of the program.",
-                      "fields": []
-                    },
-                    {
-                      "name": "archive_file_path",
-                      "mode": "REQUIRED",
-                      "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    }
-                  ],
+                      "type": "STRING"
+                  },
+                  {
+                    "name": "CHD_ACCOUNT_NUMBER_masked",
+                    "mode": "NULLABLE",
+                    "type": "STRING",
+                    "description": ""
+                  }
+              ],
                 "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
             }
             
@@ -4228,427 +3882,379 @@
                     {"name": "FINANCIAL_ACCOUNT_NUMBER"}
                 ],
                 "table_schema": [
-                    {
+                  {
                       "name": "PINS_OUT_KEY_FULL_ACCOUNT",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_TYPE_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_PI_ID",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_ASSG_CRTN_DT",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_PLST_GNRT_LAST_DT",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_PIN_LAST_CHNG_DT",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_PIN_MALR_LAST_DT",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_EXPR_DT",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_PLST_CT",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_PIN_VRFY_NR",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_PSTN_TYPE_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_PIN_TRNS_FLAG_IN",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_SCRT_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_PLST_TYPE_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_PLST_RPLC_IN",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_PIN_PRHB_IN",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_PHTC_USE_INDC_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_PRSN_EMBS_TX",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_LAST_PLST_NNMN_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_LAST_PLST_NNMN_DT",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_PI_TYPE_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_PLST_RPLC_DT",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_PRIR_EXPR_DT",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PINS_OUT_PI_RPLC_SQNC_NR",
                       "mode": "NULLABLE",
                       "type": "INTEGER",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PRST_OUT_LOST_STLN_DT",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PRST_OUT_ACTV_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PRST_OUT_PI_STTS_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PRST_OUT_STTS_RESN_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PRST_OUT_TMPR_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PRST_OUT_PI_FRAD_STGY_DT",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "PRST_OUT_PI_FRAD_STGY_ID",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ADST_OUT_ADDR_TYPE_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ADST_OUT_CTGR_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ADST_OUT_ADDR_FRMT_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ADST_OUT_EFFC_BEGN_DT",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ADST_OUT_EFFC_END_DT",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ADST_OUT_LINE_1_TX",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ADST_OUT_LINE_2_TX",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ADST_OUT_CITY_NM",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ADST_OUT_SBDV_1_TX",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ADST_OUT_PSTL_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ADST_OUT_MAIL_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ADST_OUT_MAIL_CD_FLAG_IN",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ADST_OUT_DLVR_PONT_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ADST_OUT_VALD_ADDR_IN",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ADST_OUT_RLTN_TYPE_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ADST_OUT_EXPR_RESN_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ADST_OUT_HSTR_RTNT_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ADST_OUT_VLDT_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ADST_OUT_FDR_STAT_CNTY_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CURL_OUT_CRBR_RPRT_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ACCB_OUT_CBCE_SPCL_CMMN_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ACCB_OUT_CBCE_CMPL_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ACCB_OUT_CBCE_FCRA_CMPL_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ACCB_OUT_CBCE_FCBA_CMPL_CD",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CUST_OUT_CUST_NM",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CUST_OUT_BRTH_DT",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "ALTC_OUT_ALTR_CUST_ID",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "MMBR_SQNC_NR",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    },
-                    {
+                      "description": ""
+                  },
+                  {
                       "name": "CHD_EXTERNAL_ID",
                       "mode": "NULLABLE",
                       "type": "STRING",
-                      "description": null,
-                      "fields": []
-                    }
-                  ],
+                      "description": ""
+                  },
+                  {
+                    "name": "PINS_OUT_KEY_FULL_ACCOUNT_masked",
+                    "mode": "NULLABLE",
+                    "type": "STRING",
+                    "description": ""
+                  },
+                  {
+                    "name": "PINS_OUT_PI_ID_masked",
+                    "mode": "NULLABLE",
+                    "type": "STRING",
+                    "description": ""
+                  }
+              ],
                 "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
                 }
         }
