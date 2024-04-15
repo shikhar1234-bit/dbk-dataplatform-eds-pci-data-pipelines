@@ -13,7 +13,7 @@ from commons.cloud.google.gcp_cloud_logging_manager import GCPCloudLoggingManage
 import time
 import traceback
 
-CLOUD_LOGGER_NAME = "midas-cloud-logging"
+CLOUD_LOGGER_NAME = "pci-cloud-logging"
 PROCESSING_STATE = "DATA_VERIFICATION"
 
 log = logger.get_logger(__name__)
@@ -38,8 +38,11 @@ def load_file_to_bigquery(bigquery_manager: GCPBigqueryManager, args: Namespace)
     """
     entity_name = args.TARGET_FILE_PATH.split('/')[2]
     temp_table_name = f"temp_{entity_name}_{''.join(random.choice(string.ascii_lowercase) for _ in range(5))}"
+    schema = args.CLOUDDLP_CONFIG.get('table_schema', None)
+    autodetect = False if schema else True
     bigquery_manager.load_to_bq_uri(DATASET, temp_table_name, 'WRITE_TRUNCATE', args.CLOUDDLP_CONFIG['file_format'],
-                                    f'gs://{args.BUCKET_NAME}/{args.TARGET_FILE_PATH}', True)
+                                    f'gs://{args.BUCKET_NAME}/{args.TARGET_FILE_PATH}',
+                                    args.CLOUDDLP_CONFIG['field_delimiter'], autodetect, schema)
     return temp_table_name
 
 
@@ -85,7 +88,7 @@ def main():
         if response_file_uri is not None:
             error_message = f"File gs://{args.BUCKET_NAME}/{args.TARGET_FILE_PATH} has non-obfuscated sensitive information - {response_file_uri}"
             log.info('cloud logger error msg - %s', error_message)
-            cloud_logger.log_failure(time.time() - start_time, error_message, traceback.format_exc(),status='WARNING')
+            cloud_logger.log_failure(time.time() - start_time, error_message, traceback.format_exc(), status='WARNING')
         # delete temporary table
         delete_bigquery_temptable(bigquery_manager, args, temp_table_name)
         if args.LOGGING_CONFIG is not None:

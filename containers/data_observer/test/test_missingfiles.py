@@ -34,10 +34,12 @@ def setup_teardown():
     def copy_files(path):
         for local_file in glob.glob(path + '/**'):
             if not os.path.isfile(local_file):
+                bucket_blob = bucket.blob(local_file + '/')
+                bucket_blob.upload_from_string('', content_type='application/x-www-form-urlencoded;charset=UTF-8')
                 copy_files(local_file)
             else:
-                blob = bucket.blob(local_file)
-                blob.upload_from_filename(local_file)
+                bucket_blob = bucket.blob(local_file)
+                bucket_blob.upload_from_filename(local_file)
     copy_files(LOCAL_PATH)
     yield
     blobs = bucket.list_blobs(prefix=LOCAL_PATH)

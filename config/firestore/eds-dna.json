@@ -5,17 +5,32 @@
             "post_process_config": {
                 "obfuscate_columns": [
                     {
+                        "column_name": "CARDNBR",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "EXTCARDNBR",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
                         "column_name": "CARDNBR_masked",
                         "type": "MASKING",
                         "details": {
-                            "unmasked_characters_from_start_length" : 0,
                             "unmasked_characters_from_end_length" : 4,
                             "masking_character" : "*"
                         }
                     },
                     {
                         "column_name": "EXTCARDNBR_masked",
-                        "type": "HASHING",
+                        "type": "MASKING",
                         "details": {
                             "unmasked_characters_from_end_length" : 4,
                             "masking_character" : "*"
@@ -28,15 +43,7 @@
                         "column_type": "str"
                     },
                     {
-                        "column_name": "EXTCARDNBR",
-                        "column_type": "str"
-                    },
-                    {
                         "column_name": "CARDNBR_masked",
-                        "column_type": "str"
-                    },
-                    {
-                        "column_name": "EXTCARDNBR_masked",
                         "column_type": "str"
                     }
                 ],
@@ -183,6 +190,14 @@
                             "algorithm": "SHA-2",
                             "bit_length": 256
                         }
+                    },
+                    {
+                        "column_name": "EXTACCTNBR_masked",
+                        "type": "MASKING",
+                        "details": {
+                            "unmasked_characters_from_end_length" : 4,
+                            "masking_character" : "*"
+                        }
                     }
                 ],
                 "output_data": {
@@ -252,7 +267,13 @@
                         "type": "struct"
                     },
                     "compression": "SNAPPY"
-                }
+                },
+                "copy_columns": [
+                    {
+                        "column_name": "EXTACCTNBR_masked",
+                        "reference_column_name": "EXTACCTNBR"
+                    }
+                ]
             },
             "logging_config": {
                 "vendor_name": "DNA",
