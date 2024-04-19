@@ -34,7 +34,7 @@ class GCPBigqueryManager:
         :param table_name: The bigquery table name
         :return: number of rows in table
         """
-        query = f"SELECT COUNT(*) as count FROM {project_name}.{dataset_name}.{table_name}"
+        query = f"SELECT COUNT(*) as count FROM `{project_name}.{dataset_name}.{table_name}`"
         results = self.execute_bq_query(query)
         count = list(results)[0]["count"]
         return count
