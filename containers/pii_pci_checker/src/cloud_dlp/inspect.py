@@ -75,6 +75,7 @@ class Inspect(CloudDlp):
         """
         if not self.bigquery_manager.table_has_data(self.args.PROJECT_NAME, DATASET, clouddlp_response_table):
             return None
+        
         response_file_name = f'{clouddlp_response_table}.json'
         response_cloud_path = f"{'/'.join(self.args.TARGET_FILE_PATH.split('/')[:-1])}/{response_file_name}"
         response_uri = f'gs://{self.args.CLOUDDLP_CONFIG["response_bucket_name"].format(GCP_PROJECT_ID=self.args.PROJECT_NAME)}/{response_cloud_path}'
