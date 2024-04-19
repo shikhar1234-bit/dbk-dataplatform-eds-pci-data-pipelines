@@ -42,7 +42,7 @@ def load_file_to_bigquery(bigquery_manager: GCPBigqueryManager, args: Namespace)
     autodetect = False if schema else True
     bigquery_manager.load_to_bq_uri(DATASET, temp_table_name, 'WRITE_TRUNCATE', args.CLOUDDLP_CONFIG['file_format'],
                                     f'gs://{args.BUCKET_NAME}/{args.TARGET_FILE_PATH}',
-                                    args.CLOUDDLP_CONFIG['field_delimiter'], autodetect, schema)
+                                    args.CLOUDDLP_CONFIG.get('field_delimiter'), autodetect, schema)
     return temp_table_name
 
 
