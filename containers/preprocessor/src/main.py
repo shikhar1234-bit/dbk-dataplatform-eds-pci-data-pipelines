@@ -131,6 +131,7 @@ def main():
             cloud_logger.log_failure(time.time() - start_time, error_message, traceback.format_exc())
         log.error("Error in running preprocessor", exc_info=True)
         sys.exit(1)
+        
 
 
 if __name__ == '__main__':
