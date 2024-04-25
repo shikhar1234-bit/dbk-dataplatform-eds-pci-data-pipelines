@@ -2433,7 +2433,6 @@
             }
             
         }
-
     },
     {
         "cardholder_user_defined": {
@@ -2728,21 +2727,21 @@
                     {
                       "name": "CHD_MISCELLANEOUS_FIELD_1",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "STRING",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "CHD_MISCELLANEOUS_FIELD_2",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "STRING",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "CHD_MISCELLANEOUS_FIELD_3",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "STRING",
                       "description": "",
                       "fields": []
                     },
@@ -2784,14 +2783,14 @@
                     {
                       "name": "CHD_MISC_FIELD_9",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "STRING",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "CHD_MISC_FIELD_10",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "STRING",
                       "description": "",
                       "fields": []
                     },
@@ -2854,7 +2853,7 @@
                     {
                       "name": "CHD_SC_5",
                       "mode": "NULLABLE",
-                      "type": "BOOLEAN",
+                      "type": "STRING",
                       "description": "",
                       "fields": []
                     },
@@ -3130,13 +3129,19 @@
                       "type": "INTEGER",
                       "description": "",
                       "fields": []
+                    },
+                    {
+                      "name": "CHD_ACCOUNT_NUMBER_masked",
+                      "mode": "NULLABLE",
+                      "type": "STRING",
+                      "description": "",
+                      "fields": []
                     }
                   ],
                 "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
             }
             
         }
-
     },
     {
         "cardholder_promotion": {
@@ -3335,7 +3340,7 @@
                     {
                       "name": "FLAP_TRANSACTION_AMT",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
@@ -3349,7 +3354,7 @@
                     {
                       "name": "FLAP_EFFECTIVE_DATE",
                       "mode": "NULLABLE",
-                      "type": "STRING",
+                      "type": "INTEGER",
                       "description": "",
                       "fields": []
                     },
@@ -3363,133 +3368,133 @@
                     {
                       "name": "FLAP_ANN_INT_RATE",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_GOTO_APR",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_PROMOTIONAL_ID",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "STRING",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_LS_ANN_APR",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_BLNC_TYPE_CD",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "STRING",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_PB_MUF_TYPE_CD",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "STRING",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_CRRN_BLNC_AM",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_CTD_PRIN",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_OLD_PRIN",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_BINT",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_CURR_UNPAID_INTSC",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_DISPUTE_AMOUNT",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_REPORTABLE_INT",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_AP_UNPD_LATE_CHRG_AM",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_AP_UNPD_MSCL_CHRG_AM",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_AP_UNPD_ITEM_CHRG_AM",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAPLS_FLAP_ADB_AM",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAPLS_ACCRUED_UNBILLED_INT",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAPLS_BLNC_AM",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
@@ -3503,35 +3508,35 @@
                     {
                       "name": "FLAP_VRBL_CD",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "BOOLEAN",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_GOTO_VRBL_CD",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "BOOLEAN",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_ORIG_ANN_INT_RATE",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_CURR_TOTAL_DELQ",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_ASSC_FLAP_ID",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "STRING",
                       "description": "",
                       "fields": []
                     },
@@ -3552,35 +3557,35 @@
                     {
                       "name": "FLAP_TERM_FREZ_DT",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "STRING",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_SSPN_BASE_INT_CD",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "STRING",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_LS_FRST_PERD_ADB_AM",
                       "mode": "NULLABLE",
-                      "type": "STRING",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_LS_FRST_PERD_APR_RT",
                       "mode": "NULLABLE",
-                      "type": "STRING",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
                     {
                       "name": "FLAP_ORIG_DAILY_INT_RATE",
                       "mode": "NULLABLE",
-                      "type": "STRING",
+                      "type": "FLOAT",
                       "description": "",
                       "fields": []
                     },
@@ -4611,7 +4616,7 @@
                     {
                       "name": "ALTC_OUT_ALTR_CUST_ID",
                       "mode": "NULLABLE",
-                      "type": "INTEGER",
+                      "type": "STRING",
                       "description": "",
                       "fields": []
                     },
@@ -4623,7 +4628,7 @@
                       "fields": []
                     },
                     {
-                      "name": "CHD_EXTERNAL_ID",
+                      "name": "CHD_EXTERNAL_ID__",
                       "mode": "NULLABLE",
                       "type": "STRING",
                       "description": "",
