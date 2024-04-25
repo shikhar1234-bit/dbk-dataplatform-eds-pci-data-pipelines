@@ -76,6 +76,7 @@ class MaskingColumnsObfuscator(BaseObfuscator):
                      masking_character):
         if not isinstance(column, str):
             return None
+        column = column.strip()
         if len(column) <= 4:
             return column
 
