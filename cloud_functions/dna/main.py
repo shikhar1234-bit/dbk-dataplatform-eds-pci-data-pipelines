@@ -27,7 +27,7 @@ SUCCESSFUL_EXECUTION = 'SUCCESSFUL_EXECUTION'
 INVALID_FILE = 'INVALID_FILE'
 
 firestore_client = firestore.Client()
-datasource_names = ["cardagreement", "acctextorgid"]
+datasource_names = ["cardagreement", "acctextorgid", "cardtxn"]
 
 
 def get_config_from_firestore(firestore_collection_name: str, firestore_document_name: str) -> Dict[str, Any]:
