@@ -1867,7 +1867,7 @@
                     "fields": []
                   },
                   {
-                    "name": "CHD_NEW_XREF_NO_2_masked__",
+                    "name": "CHD_NEW_XREF_NO_2_masked",
                     "mode": "NULLABLE",
                     "type": "STRING",
                     "description": null,
@@ -2149,7 +2149,7 @@
                     "fields": []
                   },
                   {
-                    "name": "RDT_EN_T_RY_REF__NUMBER",
+                    "name": "RDT_ENTRY_REF_NUMBER",
                     "mode": "NULLABLE",
                     "type": "STRING",
                     "description": null,
@@ -2184,7 +2184,7 @@
                     "fields": []
                   },
                   {
-                    "name": "RDT_DETL_ICHG__FEE_AM",
+                    "name": "RDT_DETL_ICHG_FEE_AM",
                     "mode": "NULLABLE",
                     "type": "FLOAT",
                     "description": null,
