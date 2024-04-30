@@ -290,5 +290,464 @@
                 "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
             }
         }
+    },
+    {
+        "cardtxn": {
+            "pre_process_config": {},
+            "post_process_config": {
+                "obfuscate_columns": [
+                    {
+                        "column_name": "CARDTXNNBR",
+                        "type": "HASHING",
+                        "details": {
+                            "algorithm": "SHA-2",
+                            "bit_length": 256
+                        }
+                    },
+                    {
+                        "column_name": "CARDTXNNBR_masked",
+                        "type": "MASKING",
+                        "details": {
+                            "unmasked_characters_from_end_length" : 4,
+                            "masking_character" : "*"
+                        }
+                    }
+                ],
+                "cast_columns": [
+                    {
+                        "column_name": "CARDTXNNBR",
+                        "column_type": "str"
+                    },
+                    {
+                        "column_name": "CARDTXNNBR_masked",
+                        "column_type": "str"
+                    }
+                ],
+                "output_data": {
+                    "format": "PARQUET",
+                    "compression": "SNAPPY",
+                    "coalesce": true
+                },
+                "input_data": {
+                    "format": "PARQUET",
+                    "schema": {
+                        "fields": [
+                            {
+                                "metadata": {},
+                                "name": "CARDTXNNBR",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "PARENTCARDTXNNBR",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "ISOTXNCD",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "AGREENBR",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "MEMBERNBR",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "TRANSMISSIONDATETIME",
+                                "nullable": true,
+                                "type": "timestamp"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "LOCALTXNDATE",
+                                "nullable": true,
+                                "type": "timestamp"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "LOCALTXNTIME",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "TERMSEQNBR",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "TRACEAUDITNBR",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "PROCESSTYPCD",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "FROMACCTTYPCD",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "TOACCTTYPCD",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "FROMACCTNBR",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "TOACCTNBR",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "TXNAMT",
+                                "nullable": true,
+                                "type": "decimal"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "AUTHAMT",
+                                "nullable": true,
+                                "type": "decimal"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "TXNFEEAMT",
+                                "nullable": true,
+                                "type": "decimal"
+                            },
+                    
+                            {
+                                "metadata": {},
+                                "name": "PINOFFSET",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "RESPONSECD",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "REVERSALREASONCD",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "ADVICEREASONCD",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "POSTINGERRORTYPCD",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "STOREFORWARDYN",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "SETTLEDATE",
+                                "nullable": true,
+                                "type": "timestamp"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "NETWORKID",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "ACQUIREINSTID",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                    
+                            {
+                                "metadata": {},
+                                "name": "TERMINALID",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "EXTRTXNDESCNBR",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "MANAGEMENTCD",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "DATELASTMAINT",
+                                "nullable": true,
+                                "type": "timestamp"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "CARDTXNPARAM",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "EXTCARDNBR",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "AUTHLIFECYCLE",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "RETREFNBR",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "CALENDARDATE",
+                                "nullable": true,
+                                "type": "timestamp"
+                            },
+                    
+                            {
+                                "metadata": {},
+                                "name": "ACTIVITYDATE",
+                                "nullable": true,
+                                "type": "timestamp"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "RTXNSOURCETYPCD",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "ATMSWITCHCD",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "ELAPSEDTIME",
+                                "nullable": true,
+                                "type": "decimal"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "SICCD",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "SICSUBCD",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "NAICSCD",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "PINNEDYN",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                    
+                            {
+                                "metadata": {},
+                                "name": "DEPOSITHOLDDAYS",
+                                "nullable": true,
+                                "type": "long"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "FOREIGNTRANAMT",
+                                "nullable": true,
+                                "type": "decimal"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "FOREIGNEXCHRATE",
+                                "nullable": true,
+                                "type": "decimal"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "ENTRYMODE",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "ACQUIRERCURRENCY",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "ACQUIRERAMT",
+                                "nullable": true,
+                                "type": "decimal"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "ISSUERCURRENCY",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "NTWKRISKSCORE",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "AUTHID",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                    
+                            {
+                                "metadata": {},
+                                "name": "CVVCAPTURE",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "PREAUTHCARDTXNNBR",
+                                "nullable": true,
+                                "type": "integer"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "CASHBACKAMT",
+                                "nullable": true,
+                                "type": "decimal"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "EXTTXNCAT",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "EXTREVERSALTRANID",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "EXTCOUNTRYCODE",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                    
+                            {
+                                "metadata": {},
+                                "name": "EXTSUPPORTPHONE",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "EXTREFUNDREASON",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "EXTREVERSALDESC",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "EXTTXNID",
+                                "nullable": true,
+                                "type": "string"
+                            },
+                            {
+                                "metadata": {},
+                                "name": "EXTTRACEID",
+                                "nullable": true,
+                                "type": "string"
+                            }
+                        ],
+                        "type": "struct"
+                    },
+                    "compression": "SNAPPY"
+                },
+                "copy_columns": [
+                    {
+                        "column_name": "CARDTXNNBR_masked",
+                        "reference_column_name": "CARDTXNNBR"
+                    }
+                ]
+            },
+            "logging_config": {
+                "vendor_name": "DNA",
+                "vendor_type": "CORE",
+                "component": "PCI_GENERIC_PIPELINE",
+                "datasource_name": "CARDTXN"
+            },
+            "clouddlp_config": {
+                "file_format": "PARQUET",
+                "info_types": [
+                    {"name": "CREDIT_CARD_NUMBER"},
+                    {"name": "FINANCIAL_ACCOUNT_NUMBER"}
+                ],
+                "response_bucket_name": "{GCP_PROJECT_ID}-us-clouddlp"
+            }
+        }
     }
 ]
