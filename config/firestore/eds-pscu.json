@@ -2340,7 +2340,7 @@
                   {
                     "name": "RDT_TERM_ID",
                     "mode": "NULLABLE",
-                    "type": "INTEGER",
+                    "type": "STRING",
                     "description": null,
                     "fields": []
                   },
@@ -4628,7 +4628,7 @@
                       "fields": []
                     },
                     {
-                      "name": "CHD_EXTERNAL_ID__",
+                      "name": "CHD_EXTERNAL_ID",
                       "mode": "NULLABLE",
                       "type": "STRING",
                       "description": "",
@@ -4642,7 +4642,7 @@
                       "fields": []
                     },
                     {
-                      "name": "PINS_OUT_PI_ID_masked__",
+                      "name": "PINS_OUT_PI_ID_masked",
                       "mode": "NULLABLE",
                       "type": "STRING",
                       "description": "",
