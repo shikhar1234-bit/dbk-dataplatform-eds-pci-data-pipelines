@@ -3,7 +3,7 @@ from jsonschema import validate
 from data_transformer.hashing_column_config_schema import hashing_columns_schema
 from data_transformer.base_obfuscator import BaseObfuscator
 from commons.logger import logger
-from pyspark.sql.functions import sha1, sha2, md5, hash
+from pyspark.sql.functions import sha1, sha2, md5, hash, trim, col, concat, lit
 
 log = logger.get_logger(__name__)
 
@@ -76,6 +76,7 @@ class HashingColumnsObfuscator(BaseObfuscator):
             details: algorithm to use for obfuscation like md5 or sha2 etc
         """
         algorithm = details['algorithm']
+        self.dataframe = self.dataframe.withColumn(col_name, trim(col(col_name)))
         match algorithm:
             case 'SHA-1':
                 self.dataframe = self.dataframe.withColumn(col_name, sha1(col_name))

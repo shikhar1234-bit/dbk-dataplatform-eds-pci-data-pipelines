@@ -3,7 +3,7 @@ from jsonschema import validate
 from data_transformer.mask_column_config_schema import masking_columns_schema
 from data_transformer.base_obfuscator import BaseObfuscator
 from commons.logger import logger
-from pyspark.sql.functions import lit, udf
+from pyspark.sql.functions import lit, udf, trim, col
 from pyspark.sql.types import StringType
 
 log = logger.get_logger(__name__)
@@ -76,7 +76,6 @@ class MaskingColumnsObfuscator(BaseObfuscator):
                      masking_character):
         if not isinstance(column, str):
             return None
-        column = column.strip()
         if len(column) <= 4:
             return column
 
@@ -93,6 +92,7 @@ class MaskingColumnsObfuscator(BaseObfuscator):
         unmasked_characters_from_start_length = details.get("unmasked_characters_from_start_length", 0)
         unmasked_characters_from_end_length = details.get("unmasked_characters_from_end_length", 0)
         masking_character = details.get("masking_character", "*")
+        self.dataframe = self.dataframe.withColumn(col_name, trim(col(col_name)))
         self.dataframe = self.dataframe.withColumn(col_name, self.mask_columns(col_name,
                                                                                lit(unmasked_characters_from_start_length),
                                                                                lit(unmasked_characters_from_end_length),
