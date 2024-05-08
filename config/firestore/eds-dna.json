@@ -426,19 +426,19 @@
                                 "metadata": {},
                                 "name": "TXNAMT",
                                 "nullable": true,
-                                "type": "decimal"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
                                 "name": "AUTHAMT",
                                 "nullable": true,
-                                "type": "decimal"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
                                 "name": "TXNFEEAMT",
                                 "nullable": true,
-                                "type": "decimal"
+                                "type": "decimal(38,18)"
                             },
                     
                             {
@@ -573,7 +573,7 @@
                                 "metadata": {},
                                 "name": "ELAPSEDTIME",
                                 "nullable": true,
-                                "type": "decimal"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
@@ -610,13 +610,13 @@
                                 "metadata": {},
                                 "name": "FOREIGNTRANAMT",
                                 "nullable": true,
-                                "type": "decimal"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
                                 "name": "FOREIGNEXCHRATE",
                                 "nullable": true,
-                                "type": "decimal"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
@@ -634,7 +634,7 @@
                                 "metadata": {},
                                 "name": "ACQUIRERAMT",
                                 "nullable": true,
-                                "type": "decimal"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
@@ -665,13 +665,13 @@
                                 "metadata": {},
                                 "name": "PREAUTHCARDTXNNBR",
                                 "nullable": true,
-                                "type": "integer"
+                                "type": "long"
                             },
                             {
                                 "metadata": {},
                                 "name": "CASHBACKAMT",
                                 "nullable": true,
-                                "type": "decimal"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
