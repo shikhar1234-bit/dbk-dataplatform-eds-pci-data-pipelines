@@ -10,6 +10,7 @@ from airflow.providers.google.cloud.operators import dataproc
 from airflow.models import Pool
 from airflow.operators.python_operator import PythonOperator
 from google.cloud import storage
+from spark_config import get_dataproc_spark_config
 
 namespace = os.environ["K_NAMESPACE"]
 service_account_name = os.environ["KSA_NAME"]
@@ -25,19 +26,6 @@ try:
     tag = Variable.get("DOCKER_IMAGE_TAG")
 except:
     tag = os.environ["DOCKER_IMAGE_TAG"]
-
-CLUSTER_CONFIG = dataproc.ClusterGenerator(
-    project_id=gcp_project_id,
-    image_version="2.1-debian11",
-    service_account=f"composer2-worker@{gcp_project_id}.iam.gserviceaccount.com",
-    master_machine_type=Variable.get("DATAPROC_MASTER_MACHINE_TYPE", "n2-standard-4"),
-    worker_machine_type=Variable.get("DATAPROC_WORKER_MACHINE_TYPE", "n2-standard-2"),
-    num_masters=int(Variable.get("DATAPROC_MASTER_NUM_INSTANCES", 1)),
-    num_workers=int(Variable.get("DATAPROC_WORKER_NUM_INSTANCES", 2)),
-    subnetwork_uri=os.getenv("SUBNETWORK_URI"),
-    internal_ip_only=True,
-    idle_delete_ttl=600
-).make()
 
 dag_id = "pscu_pci_dag"
 args = {"owner": "airflow", "retries": Variable.get("DAG_RETRIES", 7), "retry_delay": datetime.timedelta(minutes=5)}
@@ -154,7 +142,7 @@ run_preprocessor = kubernetes_pod_operator.KubernetesPodOperator(
 create_dataproc_cluster = dataproc.DataprocCreateClusterOperator(
     task_id='create_dataproc_cluster',
     cluster_name=unique_cluster_name,
-    cluster_config=CLUSTER_CONFIG,
+    cluster_config=get_dataproc_spark_config(),
     region=cluster_region,
     dag=dag
 )
