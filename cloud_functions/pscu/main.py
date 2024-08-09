@@ -1,7 +1,7 @@
 import json
 import os
 import time
-
+import uuid
 import google.auth
 from google.auth.transport.requests import AuthorizedSession
 from google.cloud import firestore, storage
@@ -67,9 +67,11 @@ def create_config(config: Dict[str, Any], event_data: Dict[str, str]) -> None:
     config["target_bucket_name"] = f"{bucket_name}-obfuscated"
     config["landing_file_path"] = event_data.get("name")
     file_path = event_data.get("name").split("/", 1)[1]
+    uuid_value = uuid.uuid4().hex
+    staging_file_path = f'{file_path}/{uuid_value}'
     config["archive_file_path"] = f"archive/{file_path}"
     config["processed_file_path"] = f"processed/{file_path}"
-    config["staging_file_path"] = f"staging/{file_path}"
+    config["staging_file_path"] = staging_file_path
     config["target_file_path"] = f"target/{file_path}"
     config["logging_config"]["workflow_identifier"] = ""
     config["logging_config"]["file_path"] = f"gs://{event_data.get('bucket')}/archive/{file_path}"
