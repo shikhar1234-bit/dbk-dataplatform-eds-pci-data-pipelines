@@ -80,7 +80,7 @@ def create_config(config: Dict[str, Any], event_data: Dict[str, str]) -> None:
     config["logging_config"]["details"]["file_date"] = event_data.get("name").split("/")[3]
     config["logging_config"]["fi_id"] = event_data.get("name").split("/")[1]
     global logging_config
-    logging_config = config["logging_config"]
+    logging_config = config["logging_config"] 
 
 
 def trigger_dag(payload: Dict[str, Any]) -> requests.Response:
