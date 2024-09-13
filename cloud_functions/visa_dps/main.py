@@ -101,7 +101,7 @@ def handler(cloud_event):
     config["landing_file_path"] = landing_file_path
     file_path = landing_file_path.split("/", 1)[1]
     uuid_value = uuid.uuid4().hex
-    staging_file_path = f'{file_path}/{uuid_value}'
+    staging_file_path = f'staging/{file_path}/{uuid_value}'
     config["archive_file_path"] = f"archive/{file_path}"
     config["processed_file_path"] = f"processed/{file_path}"
     config["staging_file_path"] = staging_file_path
