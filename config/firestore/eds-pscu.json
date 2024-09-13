@@ -37,6 +37,22 @@
                         }
                     },
                     {
+                      "column_name": "CHD_SOC_SECURITY_NO",
+                      "type": "HASHING",
+                      "details": {
+                          "algorithm": "SHA-2",
+                          "bit_length": 256
+                      }
+                    },
+                    {
+                      "column_name": "CHD_SECONDARY_SOC_SEC_NO",
+                      "type": "HASHING",
+                      "details": {
+                          "algorithm": "SHA-2",
+                          "bit_length": 256
+                      }
+                    },
+                    {
                         "column_name": "CHD_ACCOUNT_NUMBER_masked",
                         "type": "MASKING",
                         "details": {
@@ -67,6 +83,22 @@
                             "unmasked_characters_from_end_length" : 4,
                             "masking_character" : "*"
                         }
+                    },
+                    {
+                      "column_name": "CHD_SOC_SECURITY_NO_masked",
+                      "type": "MASKING",
+                      "details": {
+                          "unmasked_characters_from_end_length" : 4,
+                          "masking_character" : "*"
+                      }
+                    },
+                    {
+                      "column_name": "CHD_SECONDARY_SOC_SEC_NO_masked",
+                      "type": "MASKING",
+                      "details": {
+                          "unmasked_characters_from_end_length" : 4,
+                          "masking_character" : "*"
+                      }
                     }
                 ],
                 "input_data": {
@@ -617,6 +649,14 @@
                     {
                         "column_name": "CHD_NEW_XREF_NO_2_masked",
                         "reference_column_name": "CHD_NEW_XREF_NO_2"
+                    },
+                    {
+                      "column_name": "CHD_SOC_SECURITY_NO_masked",
+                      "reference_column_name": "CHD_SOC_SECURITY_NO"
+                    },
+                    {
+                      "column_name": "CHD_SECONDARY_SOC_SEC_NO_masked",
+                      "reference_column_name": "CHD_SECONDARY_SOC_SEC_NO"
                     }
                 ]
             },
@@ -1071,7 +1111,7 @@
                   {
                     "name": "CHD_SOC_SECURITY_NO",
                     "mode": "NULLABLE",
-                    "type": "INTEGER",
+                    "type": "STRING",
                     "description": null,
                     "fields": []
                   },
@@ -1092,7 +1132,7 @@
                   {
                     "name": "CHD_SECONDARY_SOC_SEC_NO",
                     "mode": "NULLABLE",
-                    "type": "INTEGER",
+                    "type": "STRING",
                     "description": null,
                     "fields": []
                   },
@@ -1868,6 +1908,20 @@
                   },
                   {
                     "name": "CHD_NEW_XREF_NO_2_masked",
+                    "mode": "NULLABLE",
+                    "type": "STRING",
+                    "description": null,
+                    "fields": []
+                  },
+                  {
+                    "name": "CHD_SOC_SECURITY_NO_masked",
+                    "mode": "NULLABLE",
+                    "type": "STRING",
+                    "description": null,
+                    "fields": []
+                  },
+                  {
+                    "name": "CHD_SECONDARY_SOC_SEC_NO_masked",
                     "mode": "NULLABLE",
                     "type": "STRING",
                     "description": null,
