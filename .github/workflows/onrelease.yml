@@ -16,6 +16,7 @@ permissions:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    environment: prd
     steps:     
       - name: Check if it's a release tag push
         run: |
