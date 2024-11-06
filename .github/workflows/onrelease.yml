@@ -14,9 +14,8 @@ permissions:
   id-token: write
   contents: read
 jobs:
-  build-and-deploy:
+  prepare-tag:
     runs-on: ubuntu-latest
-    environment: prd
     steps:     
       - name: Check if it's a release tag push
         run: |
@@ -27,6 +26,12 @@ jobs:
                 echo "This is not a release tag push."
                 exit 1
             fi
+
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment: prd
+    needs: prepare-tag
+    steps:     
       - name: Checkout the DE pipeline code 
         uses: actions/checkout@v3
 
