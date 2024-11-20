@@ -14,6 +14,7 @@ import requests
 import traceback
 from google.cloud import logging as cloud_logging
 
+
 logging_config = {}
 storage_client = storage.Client()
 cloud_logging_client = cloud_logging.Client()

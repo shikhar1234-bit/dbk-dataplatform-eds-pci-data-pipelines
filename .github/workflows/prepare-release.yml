@@ -47,9 +47,14 @@ jobs:
           files: cloud_functions/**
           dir_names: true
           dir_names_max_depth: 2
+      
+      - name: Print changed files in cloud_functions directory
+        if: steps.changed-cf.outputs.all_changed_and_modified_files != ''
+        run: |
+         echo ${{steps.changed-cf.outputs.all_changed_and_modified_files}}      
   
       - name: Deploy cloud functions
-        if:  ${{ steps.changed-cf.outputs.all_changed_files != '' }}
+        if:  ${{ steps.changed-cf.outputs.all_changed_and_modified_files != '' }}
         run: |
             project_id=${{ env.projectId }}
 
@@ -73,15 +78,20 @@ jobs:
           files: containers/**
           dir_names: true
           dir_names_max_depth: 2  
+       
+      - name: Print changed files in containers directory
+        if: steps.changed-containers.outputs.all_changed_and_modified_files != ''
+        run: |
+         echo ${{steps.changed-containers.outputs.all_changed_and_modified_files}}      
   
       - name: Authenticating docker with gcp
         run: gcloud auth configure-docker us-central1-docker.pkg.dev --project ${{ env.projectId }} --quiet
   
       - name: Build and Push Docker Image
-        if: ${{ steps.changed-containers.outputs.all_changed_files }}
+        if: ${{ steps.changed-containers.outputs.all_changed_and_modified_files }}
         run: |
           artifact_repo="us-central1-docker.pkg.dev/${{ env.projectId }}/dbk-pci-datapipeline"
-          for container in ${{ steps.changed-containers.outputs.all_changed_files }};do
+          for container in ${{ steps.changed-containers.outputs.all_changed_and_modified_files }};do
             echo "running for $container"
             cd "${{ github.workspace }}/$container"
             image_name=$(echo $container | awk -F'/' '{print $2}')
@@ -104,13 +114,18 @@ jobs:
           files: dags/**
           dir_names: true
           dir_names_max_depth: 2
+      
+      - name: Print changed files in dags directory
+        if: steps.changed-dags.outputs.all_changed_and_modified_files != ''
+        run: |
+          echo ${{steps.changed-dags.outputs.all_changed_and_modified_files}}          
 
       - name: Deploy Dags to composer
-        if:  ${{ steps.changed-dags.outputs.all_changed_files != '' }}
+        if:  ${{ steps.changed-dags.outputs.all_changed_and_modified_files != '' }}
         run: |
             project_id=${{ env.projectId }}
             dag_bucket=$(gcloud composer environments list --project $project_id --locations ${{ env.composerClusterLocation }} --format="get(config.dagGcsPrefix)"|xargs)
-            for file in ${{ steps.changed-dags.outputs.all_changed_files }};do
+            for file in ${{ steps.changed-dags.outputs.all_changed_and_modified_files }};do
               vendor=$(echo $file | awk -F/ '{print$2}')
               if [ -d "dags/$vendor" ]; then
                 echo "Deploying dags to project $project_id for $vendor"
@@ -125,9 +140,14 @@ jobs:
           files: |
             commons/**
             spark/**
+   
+      - name: Print changed files in commons and spark directory
+        if: steps.changed-dataproc-files.outputs.all_changed_and_modified_files != ''
+        run: |
+         echo ${{steps.changed-dataproc-files.outputs.all_changed_and_modified_files}} 
 
       - name: copy files for dataproc cluster
-        if:  ${{ steps.changed-dataproc-files.outputs.all_changed_files != '' }}
+        if:  ${{ steps.changed-dataproc-files.outputs.all_changed_and_modified_files != '' }}
         run: |
             project_id=${{ env.projectId }}
             pyspark_bucket="$project_id-us-pyspark-jobs"
@@ -139,14 +159,19 @@ jobs:
         uses: tj-actions/changed-files@v35
         with:
           files: config/firestore/**
+     
+      - name: Print changed files in config/firestore directory
+        if: steps.changed-fs-config.outputs.all_changed_and_modified_files != ''
+        run: |
+         echo ${{steps.changed-fs-config.outputs.all_changed_and_modified_files}}     
 
       - name: Install dependencies for firestore config update
-        if:  ${{ steps.changed-fs-config.outputs.all_changed_files != '' }}
+        if:  ${{ steps.changed-fs-config.outputs.all_changed_and_modified_files != '' }}
         run: |
             pip3 install google-cloud-storage google-cloud-firestore
             
       - name: Update Firestore Config
-        if:  ${{ steps.changed-fs-config.outputs.all_changed_files != '' }}
+        if:  ${{ steps.changed-fs-config.outputs.all_changed_and_modified_files != '' }}
         run: |
             project_id=${{ env.projectId }}
             python3 util/push_firestore_config.py --folder_path config/firestore --gcp_project_id $project_id

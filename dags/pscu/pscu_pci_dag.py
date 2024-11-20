@@ -12,6 +12,7 @@ from airflow.operators.python_operator import PythonOperator
 from google.cloud import storage
 from spark_config import get_dataproc_spark_config
 
+
 namespace = os.environ["K_NAMESPACE"]
 service_account_name = os.environ["KSA_NAME"]
 gcp_project_id = os.getenv("GCP_PROJECT")
