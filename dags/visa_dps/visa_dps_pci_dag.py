@@ -10,7 +10,7 @@ from airflow.models import Variable
 from google.cloud import storage
 from airflow.providers.google.cloud.operators import dataproc
 from airflow.models import Pool
-from airflow.providers.cncf.kubernetes.operators import kubernetes_pod as kubernetes_pod_operator
+from airflow.providers.cncf.kubernetes.operators.pod import KubernetesPodOperator
 from spark_config import get_dataproc_spark_config
 
 namespace = os.environ["K_NAMESPACE"]
@@ -170,7 +170,7 @@ end = DummyOperator(task_id="end_task", trigger_rule=TriggerRule.ALL_SUCCESS, da
 archive_image = f"{image_repo_location}/gcs_copy:{tag}"
 archive_script_path = "./src/main.py"
 
-run_archive = kubernetes_pod_operator.KubernetesPodOperator(
+run_archive = KubernetesPodOperator(
     task_id="archive_task",
     name="archive_task",
     startup_timeout_seconds=300,
@@ -242,7 +242,7 @@ attach_header_trailer_records = PythonOperator(
 pii_pci_checker_image = f"{image_repo_location}/pii_pci_checker:{tag}"
 pii_pci_checker_script_path = "./src/main.py"
 
-pii_pci_checker = kubernetes_pod_operator.KubernetesPodOperator(
+pii_pci_checker = KubernetesPodOperator(
     task_id="pii_pci_checker",
     name="pii_pci_checker",
     startup_timeout_seconds=300,

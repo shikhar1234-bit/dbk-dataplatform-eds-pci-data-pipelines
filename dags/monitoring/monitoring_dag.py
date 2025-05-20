@@ -5,7 +5,7 @@ from airflow import DAG
 from airflow.operators.dummy_operator import DummyOperator
 from airflow.utils.trigger_rule import TriggerRule
 from airflow.models import Variable
-from airflow.providers.cncf.kubernetes.operators import kubernetes_pod as kubernetes_pod_operator
+from airflow.providers.cncf.kubernetes.operators.pod import KubernetesPodOperator
 
 
 # CONSTANTS
@@ -65,7 +65,7 @@ monitoring_image = f"{image_repo_location}/data_observer:{tag}"
 archive_script_path = "./src/main.py"
 
 
-monitoring_task = kubernetes_pod_operator.KubernetesPodOperator(
+monitoring_task = KubernetesPodOperator(
     task_id=f"monitoring_task",
     name=f"monitoring_task",
     startup_timeout_seconds=300,

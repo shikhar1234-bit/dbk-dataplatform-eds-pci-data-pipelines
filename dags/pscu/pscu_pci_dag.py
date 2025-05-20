@@ -4,7 +4,7 @@ import json
 from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.dummy_operator import DummyOperator
-from airflow.providers.cncf.kubernetes.operators import kubernetes_pod as kubernetes_pod_operator
+from airflow.providers.cncf.kubernetes.operators.pod import KubernetesPodOperator
 from airflow.utils.trigger_rule import TriggerRule
 from airflow.providers.google.cloud.operators import dataproc
 from airflow.models import Pool
@@ -93,7 +93,7 @@ def rename_and_copy_file(**kwargs):
 archive_image = f"{image_repo_location}/gcs_copy:{tag}"
 archive_script_path = "./src/main.py"
 
-run_archive = kubernetes_pod_operator.KubernetesPodOperator(
+run_archive = KubernetesPodOperator(
     task_id="archive_task",
     name="archive_task",
     startup_timeout_seconds=300,
@@ -118,7 +118,7 @@ run_archive = kubernetes_pod_operator.KubernetesPodOperator(
 preprocessor_image = f"{image_repo_location}/preprocessor:{tag}"
 preprocessor_script_path = "./src/main.py"
 
-run_preprocessor = kubernetes_pod_operator.KubernetesPodOperator(
+run_preprocessor = KubernetesPodOperator(
     task_id="preprocessor_task",
     name="preprocessor_task",
     startup_timeout_seconds=300,
@@ -182,7 +182,7 @@ rename_and_copy_file = PythonOperator(
 pii_pci_checker_image = f"{image_repo_location}/pii_pci_checker:{tag}"
 pii_pci_checker_script_path = "./src/main.py"
 
-pii_pci_checker = kubernetes_pod_operator.KubernetesPodOperator(
+pii_pci_checker = KubernetesPodOperator(
     task_id="pii_pci_checker",
     name="pii_pci_checker",
     startup_timeout_seconds=300,

@@ -3,7 +3,7 @@ import os
 from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.dummy_operator import DummyOperator
-from airflow.providers.cncf.kubernetes.operators import kubernetes_pod as kubernetes_pod_operator
+from airflow.providers.cncf.kubernetes.operators.pod import KubernetesPodOperator
 from airflow.utils.trigger_rule import TriggerRule
 
 namespace = os.environ["K_NAMESPACE"]
@@ -35,7 +35,7 @@ end = DummyOperator(task_id="end_task", trigger_rule=TriggerRule.ALL_SUCCESS, da
 data_downloader_image = f"{image_repo_location}/external_source_to_gcs:{tag}"
 data_downloader_script_path = "./src/main.py"
 
-data_downloader = kubernetes_pod_operator.KubernetesPodOperator(
+data_downloader = KubernetesPodOperator(
     task_id="data_downloader",
     name="data_downloader",
     startup_timeout_seconds=300,
