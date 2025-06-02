@@ -5,3 +5,4 @@ venv
 .DS_Store
 .test_reports
 .coverage_reports
+venv/

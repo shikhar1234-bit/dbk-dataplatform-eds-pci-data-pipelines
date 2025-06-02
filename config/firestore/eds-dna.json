@@ -37,16 +37,6 @@
                         }
                     }
                 ],
-                "cast_columns": [
-                    {
-                        "column_name": "CARDNBR",
-                        "column_type": "str"
-                    },
-                    {
-                        "column_name": "CARDNBR_masked",
-                        "column_type": "str"
-                    }
-                ],
                 "output_data": {
                     "format": "PARQUET",
                     "compression": "SNAPPY",
@@ -60,7 +50,7 @@
                                 "metadata": {},
                                 "name": "AGREENBR",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
@@ -96,7 +86,7 @@
                                 "metadata": {},
                                 "name": "NEXTMEMBERNBR",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
@@ -108,31 +98,31 @@
                                 "metadata": {},
                                 "name": "OWNERORGNBR",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
                                 "name": "OWNERPERSNBR",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
                                 "name": "PREFIX",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
                                 "name": "PREVIOUSAGREENBR",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
                                 "name": "SERVCHGACCTNBR",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
@@ -213,7 +203,7 @@
                                 "metadata": {},
                                 "name": "ACCTNBR",
                                 "nullable": false,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
@@ -231,7 +221,7 @@
                                 "metadata": {},
                                 "name": "EXTORGNBR",
                                 "nullable": false,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
@@ -313,12 +303,6 @@
                         }
                     }
                 ],
-                "cast_columns": [
-                    {
-                        "column_name": "CARDTXNNBR",
-                        "column_type": "str"
-                    }
-                ],
                 "output_data": {
                     "format": "PARQUET",
                     "compression": "SNAPPY",
@@ -332,31 +316,31 @@
                                 "metadata": {},
                                 "name": "CARDTXNNBR",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
                                 "name": "PARENTCARDTXNNBR",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
                                 "name": "ISOTXNCD",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
                                 "name": "AGREENBR",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
                                 "name": "MEMBERNBR",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
@@ -374,49 +358,49 @@
                                 "metadata": {},
                                 "name": "LOCALTXNTIME",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
                                 "name": "TERMSEQNBR",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
                                 "name": "TRACEAUDITNBR",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
                                 "name": "PROCESSTYPCD",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
                                 "name": "FROMACCTTYPCD",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
                                 "name": "TOACCTTYPCD",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
                                 "name": "FROMACCTNBR",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
                                 "name": "TOACCTNBR",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
@@ -502,7 +486,7 @@
                                 "metadata": {},
                                 "name": "EXTRTXNDESCNBR",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
@@ -600,7 +584,7 @@
                                 "metadata": {},
                                 "name": "DEPOSITHOLDDAYS",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
@@ -661,7 +645,7 @@
                                 "metadata": {},
                                 "name": "PREAUTHCARDTXNNBR",
                                 "nullable": true,
-                                "type": "long"
+                                "type": "decimal(38,18)"
                             },
                             {
                                 "metadata": {},
