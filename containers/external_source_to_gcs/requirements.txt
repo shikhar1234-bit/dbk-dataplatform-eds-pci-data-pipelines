@@ -1,4 +1,4 @@
-setuptools==75.6.0
+setuptools==80.7.1
 jsonschema==4.17.3
 pytest==7.2.1
 google-cloud-storage==2.7.0
