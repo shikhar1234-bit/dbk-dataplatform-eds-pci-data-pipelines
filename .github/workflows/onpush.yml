@@ -218,6 +218,7 @@ jobs:
                 kubectl create namespace $kNamespace
                 kubectl create serviceaccount $ksaName -n $kNamespace
                 kubectl annotate serviceaccount $ksaName  --namespace $kNamespace iam.gke.io/gcp-service-account=$gsaName@$projectId.iam.gserviceaccount.com 
+                kubectl delete clusterrolebinding $kClusterAdminUser
                 kubectl create clusterrolebinding $kClusterAdminUser  --clusterrole cluster-admin --serviceaccount=$envDefaultnamespace:default --namespace=$kNamespace
               fi
 
