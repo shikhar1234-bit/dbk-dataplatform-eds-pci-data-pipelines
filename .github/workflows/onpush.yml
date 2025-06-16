@@ -198,9 +198,7 @@ jobs:
             echo $envDefaultnamespace
             if gcloud iam service-accounts get-iam-policy $gsaName@$projectId.iam.gserviceaccount.com --flatten=bindings --filter=bindings.role:roles/iam.workloadIdentityUser | grep -i $kNamespace >/dev/null; then
               echo "Service account already created"
-              kubectl delete clusterrolebinding dev-admin -n $kNamespace
-              sleep 15
-              if kubectl get clusterrolebinding -n $kNamespace -o json | jq -e --arg kClusterAdminUser "$kClusterAdminUser" '.items[]  | select(.roleRef.name|test("cluster-admin")) | select(.metadata.name==$kClusterAdminUser)' >/dev/null; then
+              if kubectl get clusterrolebinding -n $kNamespace -o json | jq -e --arg kClusterAdminUser "$kClusterAdminUser" --arg envDefaultnamespace "$envDefaultnamespace" '.items[] | select(.roleRef.name | test("cluster-admin")) | select(.metadata.name == $kClusterAdminUser) | select(.subjects[]?.namespace == $envDefaultnamespace)' >/dev/null; then
                 FLAG="false"
               else 
                 FLAG="true"
