@@ -161,6 +161,7 @@ jobs:
             echo $projectId
           
             gkeClusterName=`gcloud composer environments describe $composerClusterName --location $composerClusterLocation --project $projectId | grep gkeCluster | awk -F/ '{print substr($NF,1)}'`
+            echo $gkeClusterName
            
             gcloud container clusters get-credentials $gkeClusterName --region $composerClusterLocation --project $projectId
           
@@ -169,7 +170,7 @@ jobs:
             if gcloud iam service-accounts get-iam-policy $gsaName@$projectId.iam.gserviceaccount.com --flatten=bindings --filter=bindings.role:roles/iam.workloadIdentityUser | grep -i $kNamespace >/dev/null; then
               echo "Service account already created"
               
-              if kubectl get clusterrolebinding -n $kNamespace -o json | jq -e --arg kClusterAdminUser "$kClusterAdminUser" '.items[]  | select(.roleRef.name|test("cluster-admin")) | select(.metadata.name==$kClusterAdminUser)' >/dev/null; then
+              if kubectl get clusterrolebinding -n $kNamespace -o json | jq -e --arg kClusterAdminUser "$kClusterAdminUser" --arg envDefaultnamespace "$envDefaultnamespace" '.items[] | select(.roleRef.name | test("cluster-admin")) | select(.metadata.name == $kClusterAdminUser) | select(.subjects[]?.namespace == $envDefaultnamespace)' >/dev/null; then
                 FLAG="false"
               else 
                 FLAG="true"
@@ -186,7 +187,8 @@ jobs:
                 fi
                 kubectl create namespace $kNamespace
                 kubectl create serviceaccount $ksaName -n $kNamespace
-                kubectl annotate serviceaccount $ksaName  --namespace $kNamespace iam.gke.io/gcp-service-account=$gsaName@$projectId.iam.gserviceaccount.com 
+                kubectl annotate serviceaccount $ksaName  --namespace $kNamespace iam.gke.io/gcp-service-account=$gsaName@$projectId.iam.gserviceaccount.com
+                kubectl delete clusterrolebinding $kClusterAdminUser
                 kubectl create clusterrolebinding $kClusterAdminUser  --clusterrole cluster-admin --serviceaccount=$envDefaultnamespace:default --namespace=$kNamespace
               fi
 
