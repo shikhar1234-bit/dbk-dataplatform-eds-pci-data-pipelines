@@ -210,7 +210,6 @@ jobs:
               if [ "$FLAG" == "true" ]; then
                 echo "creating cluster role binding"
 
-
                 if kubectl get namespace $kNamespace >/dev/null 2>&1; then
                   echo "Namespace $kNamespace already exists. Deleting..."
                   kubectl delete namespace "$kNamespace"
