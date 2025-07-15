@@ -2,7 +2,10 @@ from google.cloud.storage import Client, Blob
 from commons.logger import logger
 import os
 
+from google.api_core.retry import Retry
+
 log = logger.get_logger(__name__)
+
 
 class GCPStorageManager:
     """
@@ -18,6 +21,12 @@ class GCPStorageManager:
         :param client: Storage client object
         """
         self.client: Client = client
+        self.custom_retry=Retry(
+            initial=2.0,  # Start with 2 seconds delay
+            maximum=256.0,  # Cap retries at 256 seconds delay
+            multiplier=2.0,  # Keep exponential growth
+            deadline=600.0  # Allow up to 10 minutes for retries
+        )
 
     def move(self, source_bucket_name: str, source_blob_name: str, target_bucket_name: str,
              target_blob_name: str):
@@ -41,7 +50,7 @@ class GCPStorageManager:
         """
         bucket = self.client.bucket(bucket_name)
         blob = bucket.blob(blob_name)
-        blob.delete()
+        blob.delete(retry=self.custom_retry)
         log.info("blob %s/%s deleted", bucket_name, blob_name)
 
     def copy(self, source_bucket_name: str, source_blob_name: str, target_bucket_name: str,
@@ -60,7 +69,7 @@ class GCPStorageManager:
         target_bucket = self.client.bucket(target_bucket_name)
         log.info("Trying to copy blob %s in bucket %s to blob %s in bucket %s", source_blob_name,
                  source_bucket_name, target_blob_name, target_bucket_name)
-        blob_copy = source_bucket.copy_blob(source_blob, target_bucket, target_blob_name)
+        blob_copy = source_bucket.copy_blob(source_blob, target_bucket, target_blob_name,retry=self.custom_retry)
         log.info("Blob %s in bucket %s copied to blob %s in bucket %s", source_blob_name, source_bucket_name,
                  blob_copy.name, target_bucket_name)
 
@@ -85,7 +94,7 @@ class GCPStorageManager:
         :return: A string containing file data.
         """
         file_object = self.__get_file_object(bucket_name, cloud_path)
-        return file_object.download_as_string().decode()
+        return file_object.download_as_string(retry=self.custom_retry).decode()
 
     def download(self, bucket_name: str, cloud_path: str, local_filepath: str) -> str:
         """
@@ -99,7 +108,7 @@ class GCPStorageManager:
         log.info("Downloading file from bucket name %s and cloud path %s", bucket_name, cloud_path)
         log.info("Writing file into %s", local_filepath)
         file_object = self.__get_file_object(bucket_name, cloud_path)
-        file_object.download_to_filename(local_filepath)
+        file_object.download_to_filename(local_filepath,retry=self.custom_retry)
         return local_filepath
 
     def download_multiple(self, bucket_name: str, cloud_path_prefix: str, local_filepath_prefix: str,
@@ -132,4 +141,4 @@ class GCPStorageManager:
         log.info("Copying file %s to google storage %s/%s", file_path, bucket_name, cloud_path)
         bucket = self.client.bucket(bucket_name)
         blob = bucket.blob(cloud_path)
-        blob.upload_from_filename(file_path, timeout=600)
+        blob.upload_from_filename(file_path, retry=self.custom_retry)
